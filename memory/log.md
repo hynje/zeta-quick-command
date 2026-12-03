@@ -29,3 +29,4 @@
 - 최종 리뷰(opus) 후 Important 4건 수정(aef2c56), 테스트 59개. 남은 사소한 개선 7건은 CHANGELOG 대신 다음 할 일 후보. 실사용 확인 대기.
 - 사용자 실사용 확인(실제 zeta 채팅방): iframe 안에서 `/` 팝업·버튼 줄 동작함. 발견 3건 수정 — 버튼 줄 폭(빈 textarea 가 좁아짐 → 프레임 폭 기준 left 12px, 오른쪽 170px 비움), 선택 항목 자동 스크롤, mouseenter 가 방향키 선택을 빼앗던 문제(→ mousemove). 테스트 64개.
 - 사용자 실사용 2차: InfoBox 삽입 후 버튼 줄이 커진 입력창을 가림 → ResizeObserver + rAF 재배치. 리뷰 사소한 개선도 처리(인용·목록 토글, ⋯ 바깥 클릭 닫기, InfoBox 아이콘, 속성 안 {{user}}, host_permissions 에서 pingpong 제거 — content script 만 쓰므로 불필요). matches 는 경로 변경 대비 `frame.pingpong.ai/*` 유지. 테스트 71개.
+- 사용자 2차 확인: InfoBox 후 버튼 줄 위치, 여러 줄, 인용·목록 토글, ⋯ 메뉴 닫기 모두 정상.
