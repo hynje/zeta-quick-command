@@ -39,3 +39,28 @@ describe("renderPreview — zeta 서식 (micromark + GFM)", () => {
     expect(html).not.toContain("<br");
   });
 });
+
+describe("renderPreview — InfoBox 와 {{user}}", () => {
+  it("InfoBox 코드 블록은 라벨/값·구역이 있는 카드", () => {
+    const html = renderPreview("```InfoBox\n시간: 밤\n[민지]\n기분: 좋음\n```");
+    expect(html).toContain("zqc-infobox");
+    expect(html).toContain('<span class="zqc-ib-label">시간</span>');
+    expect(html).toContain('<span class="zqc-ib-value">밤</span>');
+    expect(html).toContain('<div class="zqc-ib-section">민지</div>');
+    expect(html).not.toContain("language-InfoBox");
+  });
+  it("닫는 펜스가 없어도 카드로 보인다", () => {
+    const html = renderPreview("```InfoBox\n시간: 밤");
+    expect(html).toContain("zqc-infobox");
+    expect(html).toContain("밤");
+  });
+  it(": 없는 줄은 값만 있는 줄", () =>
+    expect(renderPreview("```InfoBox\n메모 없음\n```")).toContain(
+      '<div class="zqc-ib-row"><span class="zqc-ib-value">메모 없음</span></div>',
+    ));
+  it("InfoBox 안 HTML 도 이스케이프 유지", () =>
+    expect(renderPreview("```InfoBox\n이름: <b>\n```")).toContain("&lt;b&gt;"));
+  it("{{user}} 는 강조", () =>
+    expect(renderPreview("{{user}}는 웃었다")).toContain('<span class="zqc-user">{{user}}</span>'));
+  it("일반 코드 블록은 카드가 아니다", () => expect(renderPreview("```\na: b\n```")).not.toContain("zqc-infobox"));
+});

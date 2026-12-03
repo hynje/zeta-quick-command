@@ -11,8 +11,29 @@ function softBreaks(html: string): string {
   return html.replace(/<p>([\s\S]*?)<\/p>/g, (_, body: string) => `<p>${body.replace(/\n/g, "<br />\n")}</p>`);
 }
 
+/** InfoBox 본문(이미 이스케이프됨) → 상태창 카드. `[이름]` 은 구역, `라벨: 값` 은 한 줄 */
+function renderInfoBox(body: string): string {
+  const rows = body
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const sec = /^\[(.+)\]$/.exec(line);
+      if (sec) return `<div class="zqc-ib-section">${sec[1]}</div>`;
+      const i = line.indexOf(":");
+      if (i === -1) return `<div class="zqc-ib-row"><span class="zqc-ib-value">${line}</span></div>`;
+      const label = line.slice(0, i).trim();
+      const value = line.slice(i + 1).trim();
+      return `<div class="zqc-ib-row"><span class="zqc-ib-label">${label}</span> <span class="zqc-ib-value">${value}</span></div>`;
+    });
+  return `<details class="zqc-infobox" open><summary class="zqc-infobox-title">상태창</summary>${rows.join("")}</details>`;
+}
+
 export function renderPreview(text: string): string {
   // HTML 태그·위험한 링크는 micromark 기본값대로 이스케이프/차단
   const html = micromark(text, { extensions: [gfm()], htmlExtensions: [gfmHtml()] });
-  return softBreaks(html);
+  return softBreaks(html)
+    .replace(/<pre><code class="language-InfoBox">([\s\S]*?)<\/code><\/pre>/g, (_, body: string) => renderInfoBox(body))
+    .split("{{user}}")
+    .join('<span class="zqc-user">{{user}}</span>');
 }
