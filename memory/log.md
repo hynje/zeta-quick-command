@@ -32,3 +32,6 @@
 - 사용자 2차 확인: InfoBox 후 버튼 줄 위치, 여러 줄, 인용·목록 토글, ⋯ 메뉴 닫기 모두 정상.
 - main 에 fast-forward 병합. push 는 도구 셸에 GitHub 인증이 없어 사용자에게 요청.
 - 사용자가 GitHub Desktop 으로 push 완료 (main == origin/main). 새 세션용으로 `memory/project.md` 전면 정리.
+
+## 2026-12-03 (3)
+- 새 세션 시작. 정리: 병합 끝난 로컬 브랜치 `feat/zeta-preview` 삭제, `.git/stale-*-lock`·`.git/tmTjiQy`(빈 파일)·`~/Documents/.zqc-project.tgz` 휴지통으로 이동.
