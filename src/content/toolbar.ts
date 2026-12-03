@@ -14,8 +14,8 @@ const LEFT = 12;
 export function toolbarBox(viewportWidth: number): { left: number; maxWidth: number } {
   return { left: LEFT, maxWidth: Math.max(120, viewportWidth - LEFT - RIGHT_RESERVED) };
 }
-/** 서식 페이지는 폭이 넉넉해도 버튼 줄에 앞 7개까지만, 나머지는 `⋯` 메뉴로 */
-const FIXED_COUNT = 7;
+/** 서식 페이지는 폭이 넉넉해도 버튼 줄에 앞 8개까지만, 나머지는 `⋯` 메뉴로 */
+const FIXED_COUNT = 8;
 
 /** 페이지 전환 버튼 아이콘 (선 그림, 글자색을 따라감) — 이모지 목록의 😊 와 헷갈리지 않게 컬러 이모지 대신 SVG */
 const SVG = (body: string) =>

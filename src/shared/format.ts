@@ -10,7 +10,7 @@ export interface Edit {
   selEnd: number;
 }
 
-/** 앞 7개는 버튼 줄에 항상 보이고, 나머지는 `⋯ 더보기` 로 */
+/** 앞 8개는 버튼 줄에 항상 보이고, 나머지는 `⋯ 더보기` 로 */
 export const FORMAT_BUTTONS: { kind: FormatKind; label: string; title: string }[] = [
   { kind: "bold", label: "B", title: "볼드 **텍스트**" },
   { kind: "italic", label: "I", title: "상황 설명(기울임) *텍스트*" },

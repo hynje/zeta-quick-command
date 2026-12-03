@@ -23,10 +23,20 @@ export interface Expansion {
   cursor: number;
 }
 
+const strip = (s: string, mark: string) => s.split(mark).join("");
+
+/**
+ * 템플릿을 펼친다. 커서는 {cursor} 자리(없으면 끝).
+ * 단, 내용 없이 적용하면(`/act` → Tab) 바로 내용을 쓸 수 있게 첫 {input} 자리(`*|*`)에 커서를 둔다.
+ */
 export function expand(template: string, input: string): Expansion {
   const text = template.split("{input}").join(input);
+  const clean = strip(text, "{cursor}");
+  const inputAt = template.indexOf("{input}");
+  if (!input && inputAt !== -1) {
+    return { text: clean, cursor: strip(template.slice(0, inputAt), "{cursor}").length };
+  }
   const idx = text.indexOf("{cursor}");
-  const clean = text.split("{cursor}").join("");
   return { text: clean, cursor: idx === -1 ? clean.length : idx };
 }
 

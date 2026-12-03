@@ -9,6 +9,20 @@ describe("expand", () => {
   it("{cursor} 가 없으면 끝에 커서", () => {
     expect(expand("*{input}*", "a")).toEqual({ text: "*a*", cursor: 3 });
   });
+
+  it("내용 없이 적용하면 {cursor} 대신 {input} 자리(기호 사이)에 커서", () => {
+    expect(expand("*{input}*{cursor}", "")).toEqual({ text: "**", cursor: 1 });
+    expect(expand("*('{input}')*{cursor}", "")).toEqual({ text: "*('')*", cursor: 3 });
+    expect(expand("*시간이 흘러 {input}.*\n{cursor}", "")).toEqual({ text: "*시간이 흘러 .*\n", cursor: 8 });
+  });
+
+  it("내용이 없어도 {input} 이 없는 템플릿은 {cursor} 그대로", () => {
+    expect(expand("---\n{cursor}", "")).toEqual({ text: "---\n", cursor: 4 });
+  });
+
+  it("{cursor} 가 {input} 앞에 있어도 위치 계산이 맞다", () => {
+    expect(expand('"{cursor}" *{input}*', "")).toEqual({ text: '"" **', cursor: 4 });
+  });
 });
 
 describe("sanitize", () => {
