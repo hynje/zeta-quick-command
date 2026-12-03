@@ -17,6 +17,14 @@ export function toolbarBox(viewportWidth: number): { left: number; maxWidth: num
 /** 서식 페이지는 폭이 넉넉해도 버튼 줄에 앞 7개까지만, 나머지는 `⋯` 메뉴로 */
 const FIXED_COUNT = 7;
 
+/** 페이지 전환 버튼 아이콘 (선 그림, 글자색을 따라감) — 이모지 목록의 😊 와 헷갈리지 않게 컬러 이모지 대신 SVG */
+const SVG = (body: string) =>
+  `<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+/** 이모지 페이지로: 웃는 얼굴 */
+const EMOJI_ICON = SVG('<circle cx="8" cy="8" r="6.3"/><path d="M5.3 9.6q2.7 2.6 5.4 0"/><circle cx="5.9" cy="6.4" r=".5" fill="currentColor"/><circle cx="10.1" cy="6.4" r=".5" fill="currentColor"/>');
+/** 서식 페이지로: 밑줄 친 A */
+const FORMAT_ICON = SVG('<path d="M4.5 11.5 8 2.5l3.5 9M5.8 8.2h4.4M3 14h10"/>');
+
 export type ToolbarPage = "format" | "emoji";
 export type ToolbarPick = { type: "format"; kind: FormatKind } | { type: "emoji"; char: string };
 
@@ -38,7 +46,7 @@ export class Toolbar {
   constructor() {
     this.root = document.createElement("div");
     this.root.className = "zqc-toolbar";
-    // 줄 | ⋯ | ▸(맨 오른쪽 고정) | 메뉴(위로 띄움)
+    // 줄 | ⋯ | 페이지 전환(맨 오른쪽 고정) | 메뉴(위로 띄움)
     this.root.innerHTML =
       '<div class="zqc-tb-bar"></div>' +
       '<button type="button" class="zqc-tb-btn zqc-tb-more" title="더보기">⋯</button>' +
@@ -84,6 +92,13 @@ export class Toolbar {
     if (this.target && this.isOpen) this.place(this.target);
   }
 
+  /** 전환 버튼: 다음에 갈 페이지의 아이콘을 보여 준다 */
+  private setPageButton(icon: string, to: string): void {
+    this.pageBtn.innerHTML = icon;
+    this.pageBtn.title = to;
+    this.pageBtn.setAttribute("aria-label", to);
+  }
+
   /** 지금 페이지의 버튼을 줄과 메뉴에 모두 그려 두고, 폭에 따라 어느 쪽에 보일지 fit 에서 정한다 */
   private render(): void {
     this.more.classList.remove("zqc-open");
@@ -93,14 +108,12 @@ export class Toolbar {
       btns = FORMAT_BUTTONS.map((b, i) =>
         `<button type="button" class="zqc-tb-btn" data-i="${i}" data-kind="${b.kind}" title="${escapeHtml(b.title)}">${escapeHtml(b.label)}</button>`);
       barCount = FIXED_COUNT;
-      this.pageBtn.textContent = "▸";
-      this.pageBtn.title = "이모지";
+      this.setPageButton(EMOJI_ICON, "이모지");
     } else {
       btns = this.emojis.map((c, i) =>
         `<button type="button" class="zqc-tb-btn zqc-tb-emoji" data-i="${i}" data-emoji="${escapeHtml(c)}">${escapeHtml(c)}</button>`);
       barCount = btns.length;
-      this.pageBtn.textContent = "◂";
-      this.pageBtn.title = "서식";
+      this.setPageButton(FORMAT_ICON, "서식");
     }
     this.bar.innerHTML = btns.slice(0, barCount).join("");
     this.more.innerHTML = btns.join("");
@@ -147,7 +160,7 @@ export class Toolbar {
     const barBtns = [...this.bar.querySelectorAll<HTMLElement>(".zqc-tb-btn")];
     const menuBtns = [...this.more.querySelectorAll<HTMLElement>(".zqc-tb-btn")];
     barBtns.forEach((b) => (b.style.display = ""));
-    // ⋯ 와 ▸ 는 항상 보이게 자리를 먼저 뺀다
+    // ⋯ 와 페이지 전환 버튼은 항상 보이게 자리를 먼저 뺀다
     const moreBtn = this.root.querySelector<HTMLElement>(".zqc-tb-more")!;
     moreBtn.style.display = "";
     const reserved = moreBtn.offsetWidth + this.pageBtn.offsetWidth + 20;

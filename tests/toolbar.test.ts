@@ -62,15 +62,17 @@ describe("Toolbar", () => {
     expect(picked).toEqual([{ type: "format", kind: "bold" }]);
   });
 
-  it("맨 오른쪽 ▸ 로 이모지 페이지, ◂ 로 서식 페이지로 돌아온다", () => {
+  it("맨 오른쪽 이모지 아이콘으로 이모지 페이지, 서식 아이콘으로 서식 페이지로 돌아온다", () => {
     const tb = new Toolbar();
     tb.showFor(input(500));
     const page = tb.root.querySelector<HTMLButtonElement>(".zqc-tb-page")!;
     expect(tb.root.lastElementChild?.previousElementSibling).toBe(page); // 메뉴(absolute) 바로 앞 = 줄의 맨 오른쪽
-    expect(page.textContent).toBe("▸");
+    expect(page.title).toBe("이모지");
+    expect(page.querySelector("svg")).not.toBeNull();
     page.click();
     expect(tb.page).toBe("emoji");
-    expect(page.textContent).toBe("◂");
+    expect(page.title).toBe("서식");
+    expect(page.querySelector("svg")).not.toBeNull();
     expect(tb.root.querySelector(".zqc-tb-bar [data-kind]")).toBeNull();
     expect([...tb.root.querySelectorAll(".zqc-tb-bar [data-emoji]")].map((b) => b.textContent)).toContain("😊");
     page.click();

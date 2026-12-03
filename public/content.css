@@ -70,6 +70,6 @@
 .zqc-tb-emoji { width: 28px; padding: 0; font-size: 16px; line-height: 28px; text-align: center; }
 .zqc-tb-menu.zqc-tb-grid { flex-direction: row; flex-wrap: wrap; max-width: 196px; }
 .zqc-tb-menu.zqc-tb-grid .zqc-tb-btn { text-align: center; }
-.zqc-tb-page { color: #c9c0ff; font-size: 16px; }
+.zqc-tb-page { display: inline-flex; align-items: center; justify-content: center; color: #c9c0ff; }
 .zqc-infobox-title { display: flex; align-items: center; gap: 6px; }
 .zqc-ib-icon { flex: none; color: rgba(255, 255, 255, .7); }
