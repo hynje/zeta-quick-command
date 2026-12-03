@@ -42,3 +42,4 @@
 - 사용자: 기본 명령어 `/both` 제거, 코드 블록 버튼 라벨 `코드` → ```, InfoBox·{{user}} 버튼 제거(applyFormat 종류·로직도 삭제, 미리보기 렌더링은 유지). 고정 8개 = B I S H ─ ❝ BI 확대.
 - README 전면 최신화: 설치·기본 명령어 표·커서 규칙·서식/이모지/설정 사용법·저장 목록 주의·권한과 저장 데이터·알려진 제한·구조 상세.
 - `feat/emoji-palette` → `main` fast-forward 병합(사용자 요청). check 통과. push 는 사용자(GitHub Desktop).
+- 로컬 브랜치 `feat/emoji-palette` 삭제(사용자 요청).

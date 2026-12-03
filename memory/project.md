@@ -45,7 +45,7 @@ AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그�
 - 사용자 확인 방법: `npm run build` → `chrome://extensions` 에서 ↻ → zeta 탭 새로고침
 
 ## 다음 할 일 (후보)
-0. v0.3.0 — `main` 에 병합 완료(테스트 85개). 남은 것: 사용자가 GitHub Desktop 으로 main push, 실제 zeta 에서 이모지 페이지·커서·버튼 구성 확인. 로컬 브랜치 `feat/emoji-palette` 는 병합 끝나 삭제 가능
+0. v0.3.0 — `main` 에 병합 완료(테스트 85개). 남은 것: 사용자가 GitHub Desktop 으로 main push, 실제 zeta 에서 이모지 페이지·커서·버튼 구성 확인.
 1. 입력창이 textarea 인지 확정(지금 동작으로 보아 textarea 로 추정). contenteditable 이면 선택 감싸기 미지원
 2. `@캐릭터`/`@` 가 내 메시지에서 어떻게 보이는지 확인 후 미리보기 반영
 3. ROADMAP 1단계 남은 것: Enter 가로채기 순서, SPA 이동·모바일 폭 팝업 위치
