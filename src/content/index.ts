@@ -132,7 +132,7 @@ document.addEventListener("focusout", (e) => {
 
 const reposition = () => {
   if (palette.isOpen && target) palette.placeNear(target);
-  if (toolbar.isOpen && focused) toolbar.showFor(focused);
+  toolbar.reposition();
 };
 window.addEventListener("resize", reposition);
 window.addEventListener("scroll", reposition, true);

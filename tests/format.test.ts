@@ -61,3 +61,8 @@ describe("applyFormat — 리뷰 수정", () => {
     expect(applyFormat("단어 다음", 0, 3, "bold")).toEqual({ text: "**단어** 다음", selStart: 2, selEnd: 4 }));
   it("선택 앞 공백도 감싸지 않는다", () => expect(applyFormat("가 나", 1, 3, "italic").text).toBe("가 *나*"));
 });
+
+describe("applyFormat — 인용·목록 토글", () => {
+  it("이미 인용인 줄은 해제", () => expect(applyFormat(">가", 1, 1, "quote").text).toBe("가"));
+  it("이미 목록인 줄은 해제", () => expect(applyFormat("* 가", 2, 2, "list").text).toBe("가"));
+});

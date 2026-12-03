@@ -8,8 +8,7 @@
   ],
   "host_permissions": [
     "https://zeta-ai.io/*",
-    "https://*.zeta-ai.io/*",
-    "https://frame.pingpong.ai/*"
+    "https://*.zeta-ai.io/*"
   ],
   "content_scripts": [
     {

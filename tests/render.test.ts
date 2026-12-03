@@ -64,3 +64,13 @@ describe("renderPreview — InfoBox 와 {{user}}", () => {
     expect(renderPreview("{{user}}는 웃었다")).toContain('<span class="zqc-user">{{user}}</span>'));
   it("일반 코드 블록은 카드가 아니다", () => expect(renderPreview("```\na: b\n```")).not.toContain("zqc-infobox"));
 });
+
+describe("renderPreview — 리뷰 후속", () => {
+  it("{{user}} 는 HTML 속성 안에서는 바꾸지 않는다", () => {
+    const html = renderPreview("![a{{user}}b](http://x/y.png)");
+    expect(html).toContain('alt="a{{user}}b"');
+    expect(html).not.toContain('alt="a<span');
+  });
+  it("InfoBox 카드에 보드 아이콘", () =>
+    expect(renderPreview("```InfoBox\na: b\n```")).toContain('class="zqc-ib-icon"'));
+});

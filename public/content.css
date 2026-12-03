@@ -66,3 +66,5 @@
 .zqc-tb-menu.zqc-open { display: flex; }
 .zqc-tb-menu .zqc-tb-btn { text-align: left; }
 .zqc-tb-bar { display: flex; gap: 4px; min-width: 0; }
+.zqc-infobox-title { display: flex; align-items: center; gap: 6px; }
+.zqc-ib-icon { flex: none; color: rgba(255, 255, 255, .7); }

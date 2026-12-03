@@ -84,8 +84,9 @@ export function applyFormat(text: string, selStart: number, selEnd: number, kind
   }
   switch (kind) {
     case "heading": return linePrefix(text, s, e, cycleHeading);
-    case "quote": return linePrefix(text, s, e, (l) => ">" + l);
-    case "list": return linePrefix(text, s, e, (l) => "* " + l);
+    // 이미 붙어 있으면 해제(토글)
+    case "quote": return linePrefix(text, s, e, (l) => (l.startsWith(">") ? l.slice(1) : ">" + l));
+    case "list": return linePrefix(text, s, e, (l) => (l.startsWith("* ") ? l.slice(2) : "* " + l));
     case "enlarge": {
       const endIdx = text.indexOf("\n", e);
       const at = endIdx === -1 ? text.length : endIdx;

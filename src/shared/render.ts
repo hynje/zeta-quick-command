@@ -11,6 +11,17 @@ function softBreaks(html: string): string {
   return html.replace(/<p>([\s\S]*?)<\/p>/g, (_, body: string) => `<p>${body.replace(/\n/g, "<br />\n")}</p>`);
 }
 
+/** zeta 상태창 카드 왼쪽의 보드 아이콘 */
+const BOARD_ICON =
+  '<svg class="zqc-ib-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">' +
+  '<rect x="2" y="2" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>' +
+  '<path d="M5 6h6M5 8.5h6M5 11h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+
+/** {{user}} 강조 — 태그(속성) 안은 건드리지 않고 글자 부분만 */
+function highlightUser(html: string): string {
+  return html.replace(/(<[^>]*>)|\{\{user\}\}/g, (m, tag?: string) => tag ?? '<span class="zqc-user">{{user}}</span>');
+}
+
 /** InfoBox 본문(이미 이스케이프됨) → 상태창 카드. `[이름]` 은 구역, `라벨: 값` 은 한 줄 */
 function renderInfoBox(body: string): string {
   const rows = body
@@ -26,14 +37,12 @@ function renderInfoBox(body: string): string {
       const value = line.slice(i + 1).trim();
       return `<div class="zqc-ib-row"><span class="zqc-ib-label">${label}</span> <span class="zqc-ib-value">${value}</span></div>`;
     });
-  return `<details class="zqc-infobox" open><summary class="zqc-infobox-title">상태창</summary>${rows.join("")}</details>`;
+  return `<details class="zqc-infobox" open><summary class="zqc-infobox-title">${BOARD_ICON}상태창</summary>${rows.join("")}</details>`;
 }
 
 export function renderPreview(text: string): string {
   // HTML 태그·위험한 링크는 micromark 기본값대로 이스케이프/차단
   const html = micromark(text, { extensions: [gfm()], htmlExtensions: [gfmHtml()] });
-  return softBreaks(html)
-    .replace(/<pre><code class="language-InfoBox">([\s\S]*?)<\/code><\/pre>/g, (_, body: string) => renderInfoBox(body))
-    .split("{{user}}")
-    .join('<span class="zqc-user">{{user}}</span>');
+  return highlightUser(softBreaks(html)
+    .replace(/<pre><code class="language-InfoBox">([\s\S]*?)<\/code><\/pre>/g, (_, body: string) => renderInfoBox(body)));
 }

@@ -18,8 +18,13 @@ const FIXED_COUNT = 7;
 
 export class Toolbar {
   onPick: (kind: FormatKind) => void = () => {};
-  private root: HTMLDivElement;
+  readonly root: HTMLDivElement;
   private more: HTMLDivElement;
+  private target: Element | null = null;
+  private frame = 0;
+  /** 입력창이 여러 줄로 커지거나 줄어들면 위치를 다시 잡는다 (zeta 는 입력 후 비동기로 크기를 바꿈) */
+  private resizeObs: ResizeObserver | null =
+    typeof ResizeObserver === "function" ? new ResizeObserver(() => this.reposition()) : null;
 
   constructor() {
     this.root = document.createElement("div");
@@ -44,7 +49,20 @@ export class Toolbar {
       this.more.classList.remove("zqc-open");
       this.onPick(b.dataset.kind as FormatKind);
     });
+    // ⋯ 메뉴는 바깥을 누르면 닫는다
+    document.addEventListener("mousedown", (e) => {
+      if (!this.root.contains(e.target as Node)) this.more.classList.remove("zqc-open");
+    }, true);
     (document.body ?? document.documentElement).appendChild(this.root);
+  }
+
+  /** 다음 프레임에 한 번만 다시 배치 (스크롤·크기 변화가 몰려도 한 번만 측정) */
+  reposition(): void {
+    if (this.frame || !this.target || !this.isOpen) return;
+    this.frame = requestAnimationFrame(() => {
+      this.frame = 0;
+      if (this.target && this.isOpen) this.place(this.target);
+    });
   }
 
   get isOpen(): boolean {
@@ -54,6 +72,15 @@ export class Toolbar {
   /** 입력창 바로 위, 채팅 프레임 왼쪽 끝에 붙인다. 폭은 오른쪽 zeta 아이콘 자리를 비운 만큼 */
   showFor(target: Element): void {
     this.root.classList.add("zqc-open");
+    if (this.target !== target) {
+      if (this.target) this.resizeObs?.unobserve(this.target);
+      this.target = target;
+      this.resizeObs?.observe(target);
+    }
+    this.place(target);
+  }
+
+  private place(target: Element): void {
     const r = target.getBoundingClientRect();
     const { left, maxWidth } = toolbarBox(window.innerWidth);
     Object.assign(this.root.style, { left: `${left}px`, maxWidth: `${maxWidth}px` });
@@ -81,6 +108,8 @@ export class Toolbar {
   }
 
   hide(): void {
+    if (this.target) this.resizeObs?.unobserve(this.target);
+    this.target = null;
     this.root.classList.remove("zqc-open");
     this.more.classList.remove("zqc-open");
   }
