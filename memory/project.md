@@ -6,7 +6,7 @@ _마지막 갱신: 2026-12-03 (v0.2.0 작업)_
 AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그램.
 대화 명령어를 빠르게 입력하고, 넣기 전에 결과를 미리 볼 수 있게 한다.
 
-## 현재 버전: v0.2.0 (브랜치 `feat/zeta-preview`, main 미병합)
+## 현재 버전: v0.2.0 (main 에 병합, 2026-12-03)
 - 미리보기: micromark + GFM (zeta 와 같은 라이브러리), InfoBox 카드, `{{user}}` 강조, 보라 말풍선 모양. `"대사"`·OOC 꾸밈 제거
 - 입력창 위 서식 버튼 줄 (`src/shared/format.ts` + `src/content/toolbar.ts`), `@`·`/` 중 숨김, 설정 `zqcSettings.toolbar`
 - manifest: `frame.pingpong.ai` + `all_frames` (zeta 채팅 iframe)
@@ -56,7 +56,7 @@ AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그�
 1. (완료 2026-12-03) 실제 zeta 채팅방에서 팝업·버튼 줄 동작 확인, 발견 3건 수정 — 수정본 재확인 필요
 2. iframe 안 입력창이 textarea 가 아니면 `editor.ts` 수정
 3. `@캐릭터`/`@` 가 내 메시지에서 어떻게 보이는지 확인 후 미리보기 반영
-4. 브랜치 `feat/zeta-preview` 병합·push (사용자 결정)
+4. (완료) main 병합 — push 는 사용자 터미널에서 (도구 셸엔 GitHub 인증 없음)
 
 ## 열린 질문
 - (답 받음) 사용자가 zeta 서식 목록을 줌 → `memory/zeta-syntax.md`. 목적은 "미리보기를 zeta 화면과 똑같이" 로 확정. 구현 방식 논의 중
