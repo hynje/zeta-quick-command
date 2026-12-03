@@ -22,14 +22,24 @@ export function getCaret(el: Editable): number {
   return isField(el) ? el.selectionStart ?? el.value.length : getText(el).length;
 }
 
+/** 선택 범위 [시작, 끝]. contenteditable 은 끝 기준(선택 없음)으로 처리 */
+export function getSelection(el: Editable): [number, number] {
+  if (isField(el)) {
+    const end = el.value.length;
+    return [el.selectionStart ?? end, el.selectionEnd ?? end];
+  }
+  const end = getText(el).length;
+  return [end, end];
+}
+
 /** React 등 프레임워크가 변경을 인식하도록 네이티브 setter + input 이벤트 사용 */
-export function replaceText(el: Editable, next: string, caret: number): void {
+export function replaceText(el: Editable, next: string, caret: number, caretEnd = caret): void {
   el.focus();
   if (isField(el)) {
     const proto = el instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
     Object.getOwnPropertyDescriptor(proto, "value")!.set!.call(el, next);
     el.dispatchEvent(new Event("input", { bubbles: true }));
-    el.setSelectionRange(caret, caret);
+    el.setSelectionRange(caret, caretEnd);
   } else {
     window.getSelection()?.selectAllChildren(el);
     document.execCommand("insertText", false, next);

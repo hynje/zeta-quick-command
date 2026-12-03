@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_COMMANDS } from "../src/shared/commands";
-import { findToken, matchCommands } from "../src/content/token";
+import { findToken, isMentionAtCaret, matchCommands } from "../src/content/token";
 
 const at = (text: string) => findToken(text, text.length);
 
@@ -42,4 +42,12 @@ describe("matchCommands", () => {
     expect(matchCommands(DEFAULT_COMMANDS, at("/s ")!)).toEqual([]);
     expect(matchCommands(DEFAULT_COMMANDS, at("/say 안녕")!).map((c) => c.name)).toEqual(["say"]);
   });
+});
+
+describe("isMentionAtCaret (zeta @ 서술자 선택 중인지)", () => {
+  it("@ 만 친 상태", () => expect(isMentionAtCaret("@", 1)).toBe(true));
+  it("공백 뒤 @이름 입력 중", () => expect(isMentionAtCaret("안녕 @박", 5)).toBe(true));
+  it("단어 중간의 @ 는 아님", () => expect(isMentionAtCaret("a@b", 3)).toBe(false));
+  it("@이름 뒤 다른 단어 입력 중이면 아님", () => expect(isMentionAtCaret("@박 안녕", 5)).toBe(false));
+  it("빈 입력", () => expect(isMentionAtCaret("", 0)).toBe(false));
 });

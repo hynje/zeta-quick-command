@@ -25,3 +25,35 @@ export function onCommandsChanged(cb: (list: Command[]) => void): void {
     /* 확장 컨텍스트가 무효화된 경우(업데이트 직후 등) 무시 */
   }
 }
+
+// 기타 설정 (입력창 위 서식 버튼 줄 표시 여부 등)
+export const SETTINGS_KEY = "zqcSettings";
+
+export interface Settings {
+  toolbar: boolean;
+}
+
+export const DEFAULT_SETTINGS: Settings = { toolbar: true };
+
+export async function loadSettings(): Promise<Settings> {
+  try {
+    const res = await chrome.storage.sync.get(SETTINGS_KEY);
+    return { ...DEFAULT_SETTINGS, ...(res[SETTINGS_KEY] ?? {}) };
+  } catch {
+    return { ...DEFAULT_SETTINGS };
+  }
+}
+
+export function saveSettings(s: Settings): Promise<void> {
+  return chrome.storage.sync.set({ [SETTINGS_KEY]: s });
+}
+
+export function onSettingsChanged(cb: (s: Settings) => void): void {
+  try {
+    chrome.storage.onChanged.addListener((changes) => {
+      if (changes[SETTINGS_KEY]) cb({ ...DEFAULT_SETTINGS, ...(changes[SETTINGS_KEY].newValue ?? {}) });
+    });
+  } catch {
+    /* 확장 컨텍스트가 무효화된 경우 무시 */
+  }
+}

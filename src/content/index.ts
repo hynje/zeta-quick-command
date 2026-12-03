@@ -1,20 +1,55 @@
 import { Command, DEFAULT_COMMANDS, expand } from "../shared/commands";
-import { loadCommands, onCommandsChanged } from "../shared/storage";
-import { Editable, getCaret, getText, isEditable, replaceText } from "./editor";
+import { applyFormat } from "../shared/format";
+import { DEFAULT_SETTINGS, loadCommands, loadSettings, onCommandsChanged, onSettingsChanged, Settings } from "../shared/storage";
+import { Editable, getCaret, getSelection, getText, isEditable, replaceText } from "./editor";
 import { Palette } from "./palette";
-import { findToken, matchCommands, Token } from "./token";
+import { Toolbar } from "./toolbar";
+import { findToken, isMentionAtCaret, matchCommands, Token } from "./token";
 
 let commands: Command[] = DEFAULT_COMMANDS.slice();
 loadCommands().then((list) => (commands = list));
 onCommandsChanged((list) => (commands = list));
 
+let settings: Settings = { ...DEFAULT_SETTINGS };
+loadSettings().then((s) => {
+  settings = s;
+  refreshToolbar();
+});
+onSettingsChanged((s) => {
+  settings = s;
+  refreshToolbar();
+});
+
 const palette = new Palette();
+const toolbar = new Toolbar();
 let target: Editable | null = null;
 let token: Token | null = null;
+/** 서식 버튼 줄이 붙어 있는 입력창 */
+let focused: Editable | null = null;
+
+/** 버튼 줄 표시 여부: 설정이 켜져 있고, `/` 팝업이 닫혀 있고, zeta 의 `@` 서술자 선택 중이 아닐 때 */
+function refreshToolbar(): void {
+  const el = focused;
+  if (!el || !settings.toolbar || palette.isOpen || isMentionAtCaret(getText(el), getCaret(el))) {
+    toolbar.hide();
+    return;
+  }
+  toolbar.showFor(el);
+}
+
+toolbar.onPick = (kind) => {
+  const el = focused;
+  if (!el) return;
+  const [s, e] = getSelection(el);
+  const r = applyFormat(getText(el), s, e, kind);
+  replaceText(el, r.text, r.selStart, r.selEnd);
+  refreshToolbar();
+};
 
 function close(): void {
   token = null;
   palette.hide();
+  refreshToolbar();
 }
 
 function update(el: Editable): void {
@@ -45,8 +80,26 @@ palette.onPick = (i) => {
 };
 
 document.addEventListener("input", (e) => {
-  if (isEditable(e.target)) update(e.target);
+  if (isEditable(e.target)) {
+    update(e.target);
+    focused = e.target;
+    refreshToolbar();
+  }
 }, true);
+
+document.addEventListener("focusin", (e) => {
+  if (isEditable(e.target)) {
+    focused = e.target;
+    refreshToolbar();
+  }
+}, true);
+
+// 커서만 옮긴 경우(@ 앞뒤로 이동 등)에도 표시 여부 다시 판단
+for (const type of ["keyup", "click"]) {
+  document.addEventListener(type, (e) => {
+    if (e.target === focused) refreshToolbar();
+  }, true);
+}
 
 document.addEventListener("keydown", (e) => {
   if (!palette.isOpen || e.target !== target || e.isComposing) return;
@@ -64,8 +117,19 @@ document.addEventListener("keydown", (e) => {
 
 document.addEventListener("focusout", (e) => {
   if (e.target === target) setTimeout(close, 100);
+  if (e.target === focused) {
+    setTimeout(() => {
+      if (document.activeElement !== focused) {
+        focused = null;
+        toolbar.hide();
+      }
+    }, 100);
+  }
 }, true);
 
-const reposition = () => palette.isOpen && target && palette.placeNear(target);
+const reposition = () => {
+  if (palette.isOpen && target) palette.placeNear(target);
+  if (toolbar.isOpen && focused) toolbar.showFor(focused);
+};
 window.addEventListener("resize", reposition);
 window.addEventListener("scroll", reposition, true);

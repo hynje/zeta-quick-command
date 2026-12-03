@@ -38,3 +38,8 @@ export function matchCommands(commands: Command[], tok: Token): Command[] {
     return tok.nameDone ? n === tok.name : n.startsWith(tok.name);
   });
 }
+
+/** 커서 앞 단어가 `@` 로 시작하는지 = zeta 가 서술자 선택 줄을 띄운 상태 */
+export function isMentionAtCaret(text: string, caret: number): boolean {
+  return /(^|\s)@\S*$/.test(text.slice(0, caret));
+}

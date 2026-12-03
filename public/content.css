@@ -43,3 +43,26 @@
 .zqc-ib-label { color: #fff; font-weight: 700; }
 .zqc-ib-value { color: rgba(255, 255, 255, .7); }
 .zqc-user { color: #c9c0ff; }
+
+/* 입력창 위 서식 바로가기 버튼 줄 */
+.zqc-toolbar {
+  position: fixed; z-index: 2147483646; display: none; flex-wrap: nowrap; gap: 4px; padding: 4px;
+  background: #1f1f24; border: 1px solid #3a3a44; border-radius: 10px; box-shadow: 0 4px 16px rgba(0, 0, 0, .3);
+  font: 13px/1 -apple-system, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+.zqc-toolbar.zqc-open { display: flex; }
+.zqc-tb-btn {
+  flex: none; min-width: 28px; height: 28px; padding: 0 6px; border: 0; border-radius: 6px;
+  background: transparent; color: #eee; font: inherit; cursor: pointer;
+}
+.zqc-tb-btn:hover { background: #3a3a44; }
+.zqc-tb-btn[data-kind="bold"] { font-weight: 700; }
+.zqc-tb-btn[data-kind="italic"] { font-style: italic; }
+.zqc-tb-btn[data-kind="strike"] { text-decoration: line-through; }
+.zqc-tb-menu {
+  display: none; position: absolute; right: 0; bottom: calc(100% + 4px); flex-direction: column; gap: 2px; padding: 4px;
+  background: #1f1f24; border: 1px solid #3a3a44; border-radius: 10px;
+}
+.zqc-tb-menu.zqc-open { display: flex; }
+.zqc-tb-menu .zqc-tb-btn { text-align: left; }
+.zqc-tb-bar { display: flex; gap: 4px; min-width: 0; }

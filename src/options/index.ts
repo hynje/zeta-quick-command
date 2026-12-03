@@ -1,6 +1,6 @@
 import { Command, DEFAULT_COMMANDS, expand, sanitize } from "../shared/commands";
 import { renderPreview } from "../shared/render";
-import { loadCommands, saveCommands } from "../shared/storage";
+import { loadCommands, loadSettings, saveCommands, saveSettings } from "../shared/storage";
 
 const listEl = document.getElementById("list")!;
 const statusEl = document.getElementById("status")!;
@@ -59,3 +59,11 @@ document.getElementById("save")!.addEventListener("click", async () => {
 });
 
 loadCommands().then(render);
+
+// 서식 버튼 줄 켜기/끄기: 바꾸는 즉시 저장
+const toolbarOpt = document.getElementById("opt-toolbar") as HTMLInputElement;
+loadSettings().then((s) => (toolbarOpt.checked = s.toolbar));
+toolbarOpt.addEventListener("change", async () => {
+  await saveSettings({ ...(await loadSettings()), toolbar: toolbarOpt.checked });
+  flash(toolbarOpt.checked ? "서식 버튼을 켰습니다 ✓" : "서식 버튼을 껐습니다 ✓");
+});
