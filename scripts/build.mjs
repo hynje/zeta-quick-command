@@ -21,6 +21,7 @@ const options = {
   format: "iife",
   target: "chrome110",
   sourcemap: watch ? "inline" : false,
+  minify: !watch,
   logLevel: "info",
   plugins: [{ name: "public", setup(b) { b.onEnd(copyPublic); } }],
 };
