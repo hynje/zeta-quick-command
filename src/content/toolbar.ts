@@ -2,8 +2,17 @@
 import { FORMAT_BUTTONS, FormatKind } from "../shared/format";
 import { escapeHtml } from "../shared/render";
 
-/** 입력창 오른쪽 위 zeta 아이콘 4개(신고·수정·마법봉·되돌리기) 자리 */
-const RIGHT_RESERVED = 200;
+/** 입력창 오른쪽 위 zeta 아이콘 4개(신고·수정·마법봉·되돌리기) 자리 — 2026-12-03 실제 화면 기준 */
+const RIGHT_RESERVED = 170;
+const LEFT = 12;
+
+/**
+ * 버튼 줄 위치·최대 폭. zeta 입력창(textarea)은 비어 있으면 아주 좁아지므로 입력창 폭이 아니라
+ * 채팅 프레임(뷰포트) 폭 기준으로 왼쪽 끝에 붙인다.
+ */
+export function toolbarBox(viewportWidth: number): { left: number; maxWidth: number } {
+  return { left: LEFT, maxWidth: Math.max(120, viewportWidth - LEFT - RIGHT_RESERVED) };
+}
 /** 폭이 넉넉해도 버튼 줄에는 앞 7개까지만, 나머지는 `⋯` 메뉴로 */
 const FIXED_COUNT = 7;
 
@@ -42,12 +51,12 @@ export class Toolbar {
     return this.root.classList.contains("zqc-open");
   }
 
-  /** 입력창 위 왼쪽에 붙인다. 폭은 오른쪽 zeta 아이콘 자리를 비운 만큼 */
+  /** 입력창 바로 위, 채팅 프레임 왼쪽 끝에 붙인다. 폭은 오른쪽 zeta 아이콘 자리를 비운 만큼 */
   showFor(target: Element): void {
     this.root.classList.add("zqc-open");
     const r = target.getBoundingClientRect();
-    const maxWidth = Math.max(120, r.width - RIGHT_RESERVED);
-    Object.assign(this.root.style, { left: `${Math.max(4, r.left)}px`, maxWidth: `${maxWidth}px` });
+    const { left, maxWidth } = toolbarBox(window.innerWidth);
+    Object.assign(this.root.style, { left: `${left}px`, maxWidth: `${maxWidth}px` });
     this.fit(maxWidth);
     const h = this.root.offsetHeight;
     let top = r.top - h - 6;

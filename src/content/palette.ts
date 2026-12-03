@@ -71,12 +71,17 @@ export class Palette {
         e.preventDefault(); // 입력창 포커스 유지
         this.onPick(i);
       });
-      item.addEventListener("mouseenter", () => {
+      // mouseenter 는 다시 그린 항목이 가만히 있는 마우스 아래에 생길 때도 발생해 방향키 선택을 빼앗으므로,
+      // 마우스를 실제로 움직였을 때만 선택을 바꾼다
+      item.addEventListener("mousemove", () => {
+        if (this.selected === i) return;
         this.selected = i;
         this.draw();
       });
       this.list.appendChild(item);
     });
+    // 선택 항목이 목록 밖에 있으면 보이게 스크롤
+    this.list.children[this.selected]?.scrollIntoView({ block: "nearest" });
     const c = this.current;
     if (c) this.preview.innerHTML = renderPreview(expand(c.template, this.input || "…").text);
     this.root.classList.add("zqc-open");

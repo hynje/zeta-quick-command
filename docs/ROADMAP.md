@@ -13,7 +13,7 @@
 - [ ] Enter 가로채기가 zeta 의 전송 단축키보다 먼저 동작하는지
 - [ ] 페이지 이동(SPA 라우팅)·모바일 폭에서 팝업 위치
 - [x] zeta 의 실제 서식 규칙 확인 후 미리보기 스타일(`render.ts`, `content.css`)을 zeta 와 같게 맞추기 (v0.2.0)
-- [x] 채팅·입력창이 `frame.pingpong.ai` iframe 안에 있음 확인 → manifest 에 추가, `all_frames` (v0.2.0, 실사용 확인 대기)
+- [x] 채팅·입력창이 `frame.pingpong.ai` iframe 안에 있음 확인 → manifest 에 추가, `all_frames` (v0.2.0, 사용자가 실제 채팅방에서 팝업·버튼 줄 동작 확인)
 - [x] 입력창 위 서식 바로가기 버튼 줄 (v0.2.0)
 - [ ] 발견된 이슈를 `src/content/editor.ts` 에 사이트 전용 처리로 반영
 

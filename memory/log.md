@@ -27,3 +27,4 @@
 - v0.2.0 구현(브랜치 `feat/zeta-preview`, 직접 구현): 작업 1–5 완료. 테스트 52개. 확인용 localhost 페이지에서 미리보기 모양·버튼 줄 동작 눈으로 확인. 실제 zeta iframe 안 동작은 사용자 확인 대기.
 - 발견: `**{{user}}**는` 처럼 닫는 `**` 앞이 기호·뒤가 글자면 볼드 안 됨(CommonMark 규칙, zeta 도 동일할 것) → README 예시 수정.
 - 최종 리뷰(opus) 후 Important 4건 수정(aef2c56), 테스트 59개. 남은 사소한 개선 7건은 CHANGELOG 대신 다음 할 일 후보. 실사용 확인 대기.
+- 사용자 실사용 확인(실제 zeta 채팅방): iframe 안에서 `/` 팝업·버튼 줄 동작함. 발견 3건 수정 — 버튼 줄 폭(빈 textarea 가 좁아짐 → 프레임 폭 기준 left 12px, 오른쪽 170px 비움), 선택 항목 자동 스크롤, mouseenter 가 방향키 선택을 빼앗던 문제(→ mousemove). 테스트 64개.
