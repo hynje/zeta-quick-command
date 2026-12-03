@@ -26,3 +26,4 @@
 - 설계 확정(서식 버튼 포함). 계획: `docs/superpowers/plans/2026-12-03-zeta-preview.md` (작업 5개). 진행 방법 선택 대기.
 - v0.2.0 구현(브랜치 `feat/zeta-preview`, 직접 구현): 작업 1–5 완료. 테스트 52개. 확인용 localhost 페이지에서 미리보기 모양·버튼 줄 동작 눈으로 확인. 실제 zeta iframe 안 동작은 사용자 확인 대기.
 - 발견: `**{{user}}**는` 처럼 닫는 `**` 앞이 기호·뒤가 글자면 볼드 안 됨(CommonMark 규칙, zeta 도 동일할 것) → README 예시 수정.
+- 최종 리뷰(opus) 후 Important 4건 수정(aef2c56), 테스트 59개. 남은 사소한 개선 7건은 CHANGELOG 대신 다음 할 일 후보. 실사용 확인 대기.
