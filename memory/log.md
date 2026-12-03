@@ -43,3 +43,4 @@
 - README 전면 최신화: 설치·기본 명령어 표·커서 규칙·서식/이모지/설정 사용법·저장 목록 주의·권한과 저장 데이터·알려진 제한·구조 상세.
 - `feat/emoji-palette` → `main` fast-forward 병합(사용자 요청). check 통과. push 는 사용자(GitHub Desktop).
 - 로컬 브랜치 `feat/emoji-palette` 삭제(사용자 요청).
+- `gh` 설치(brew), 사용자가 `gh auth login` 완료 → 이후 Claude 가 push 가능. main push·원격 `feat/emoji-palette` 삭제는 사용자가 먼저 해 둠.
