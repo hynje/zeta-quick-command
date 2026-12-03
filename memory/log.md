@@ -39,3 +39,4 @@
 - v0.3.0 구현(브랜치 `feat/emoji-palette`, TDD): `emoji.ts` + 버튼 줄 페이지 전환 + 설정 편집. 테스트 84개. localhost 확인용 페이지(scratchpad, `frame.pingpong.ai` → `localhost` 치환 빌드)에서 전환·입력·⋯ 격자·설정 저장 반영·되돌리기(execCommand undo) 확인. 브라우저 패널의 cmd+z 키 주입은 textarea 되돌리기를 안 일으킴(도구 한계, 기능 문제 아님).
 - 사용자 요청: 전환 버튼 ▸/◂ → 아이콘으로 교체. 이모지 목록의 😊 와 헷갈리지 않게 선 그림 SVG(웃는 얼굴 / 밑줄 친 A) 사용.
 - 사용자: 명령어 적용 후 커서가 끝에 감 → 원인은 기본 템플릿 `*{input}*{cursor}` 의 {cursor} 위치. 내용 없이 적용 시 첫 {input} 자리로 가게 `expand` 수정. 버튼 줄 고정 버튼 7→8개(BI 추가).
+- 사용자: 기본 명령어 `/both` 제거, 코드 블록 버튼 라벨 `코드` → ```, InfoBox·{{user}} 버튼 제거(applyFormat 종류·로직도 삭제, 미리보기 렌더링은 유지). 고정 8개 = B I S H ─ ❝ BI 확대.

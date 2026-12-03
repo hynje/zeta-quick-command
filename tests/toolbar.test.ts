@@ -62,11 +62,11 @@ describe("Toolbar", () => {
     expect(picked).toEqual([{ type: "format", kind: "bold" }]);
   });
 
-  it("서식 페이지 버튼 줄엔 앞 8개(B…InfoBox, BI), 나머지는 ⋯ 메뉴", () => {
+  it("서식 페이지 버튼 줄엔 앞 8개(B…❝, BI, 확대), 나머지는 ⋯ 메뉴", () => {
     const tb = new Toolbar();
     tb.showFor(input(500));
     const kinds = [...tb.root.querySelectorAll<HTMLElement>(".zqc-tb-bar [data-kind]")].map((b) => b.dataset.kind);
-    expect(kinds).toEqual(["bold", "italic", "strike", "heading", "divider", "quote", "infoBox", "boldItalic"]);
+    expect(kinds).toEqual(["bold", "italic", "strike", "heading", "divider", "quote", "boldItalic", "enlarge"]);
   });
 
   it("맨 오른쪽 이모지 아이콘으로 이모지 페이지, 서식 아이콘으로 서식 페이지로 돌아온다", () => {

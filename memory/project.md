@@ -9,8 +9,8 @@ AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그�
 ## 현재 버전: v0.2.0 — `main` 에 병합, GitHub push 완료
 - **미리보기**: micromark + GFM (zeta 와 같은 라이브러리). InfoBox 카드(보드 아이콘, `라벨: 값`, `[이름]` 구역), `{{user}}` 강조(태그 속성 안은 제외), 보라 말풍선. 문단 안 엔터 = 줄바꿈. `"대사"`·OOC 꾸밈 없음.
 - **(v0.3.0) 이모지 페이지**: 버튼 줄 맨 오른쪽 SVG 아이콘(웃는 얼굴 → 이모지, 밑줄 친 A → 서식)으로 서식↔이모지 전환(`Toolbar.page`, 탭 안 메모리). 이모지는 `zqcSettings.emojis`(없으면 `DEFAULT_EMOJIS` 11개), 설정 페이지에서 편집. `src/shared/emoji.ts`(`insertAtSelection`·`parseEmojis`·`sanitizeEmojis`, Intl.Segmenter → tsconfig lib 에 `ES2022.Intl`). `onPick` 은 `{type:"format"|"emoji"}`.
-- **서식 버튼 줄**: 입력창 위, 채팅 iframe(`frame.pingpong.ai`)에서만 표시. B·I·S·H·─·❝·InfoBox·BI + `⋯`(확대·목록·칸·코드·{{user}}) (v0.3.0 에서 8개로). 선택 감싸기(앞뒤 공백 제외), 줄 중간 펜스는 줄바꿈 보탬, H 순환, 인용·목록 토글. `@` 서술자 선택 중·`/` 팝업 중 숨김. 입력창 크기 변화(ResizeObserver) 따라 재배치. 설정 `zqcSettings.toolbar`로 끄기.
-- **`/` 팝업**: 기본 명령어 8개(act·say·both·think·ooc·time·scene·cont). 방향키 선택 자동 스크롤, 마우스는 실제로 움직일 때만 선택 변경.
+- **서식 버튼 줄**: 입력창 위, 채팅 iframe(`frame.pingpong.ai`)에서만 표시. (v0.3.0) B·I·S·H·─·❝·BI·확대 + `⋯`(목록·칸·```). InfoBox·`{{user}}` 버튼은 사용자 요청으로 제거(미리보기 렌더링은 유지). 선택 감싸기(앞뒤 공백 제외), 줄 중간 펜스는 줄바꿈 보탬, H 순환, 인용·목록 토글. `@` 서술자 선택 중·`/` 팝업 중 숨김. 입력창 크기 변화(ResizeObserver) 따라 재배치. 설정 `zqcSettings.toolbar`로 끄기.
+- **`/` 팝업**: 기본 명령어 7개(act·say·think·ooc·time·scene·cont — v0.3.0 에서 both 제거). 방향키 선택 자동 스크롤, 마우스는 실제로 움직일 때만 선택 변경.
 - **커서 (v0.3.0)**: `/명령어` 를 내용 없이 적용하면 `{cursor}` 대신 첫 `{input}` 자리로 (`expand`). 내용이 있으면 `{cursor}`(보통 끝).
 - **되돌리기**: textarea 는 `execCommand("insertText")` 로 바뀐 부분만 넣어 Ctrl/Cmd+Z 가능.
 - **manifest**: content script matches 에 `https://frame.pingpong.ai/*` + `all_frames`. host_permissions 는 zeta 도메인만.

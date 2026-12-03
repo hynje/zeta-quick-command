@@ -10,7 +10,6 @@ export interface Command {
 export const DEFAULT_COMMANDS: Command[] = [
   { name: "act", label: "행동/지문", template: "*{input}*{cursor}" },
   { name: "say", label: "대사", template: "\"{input}\"{cursor}" },
-  { name: "both", label: "지문 + 대사", template: "*{input}* \"{cursor}\"" },
   { name: "think", label: "속마음", template: "*('{input}')*{cursor}" },
   { name: "ooc", label: "OOC(캐릭터 밖 요청)", template: "(OOC: {input}){cursor}" },
   { name: "time", label: "시간 경과", template: "*시간이 흘러 {input}.*\n{cursor}" },

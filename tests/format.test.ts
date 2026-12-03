@@ -36,25 +36,24 @@ describe("applyFormat — 블록·삽입", () => {
     expect(applyFormat("가", 1, 1, "divider")).toEqual({ text: "가\n\n***\n\n", selStart: 8, selEnd: 8 }));
   it("코드 블록 빈 틀", () =>
     expect(applyFormat("", 0, 0, "codeBlock")).toEqual({ text: "```\n\n```", selStart: 4, selEnd: 4 }));
-  it("InfoBox 빈 틀은 라벨: 뒤에 커서", () =>
-    expect(applyFormat("", 0, 0, "infoBox")).toEqual({ text: "```InfoBox\n라벨: \n```", selStart: 15, selEnd: 15 }));
-  it("InfoBox 는 선택한 글을 감싼다", () => expect(applyFormat("a: b", 0, 4, "infoBox").text).toBe("```InfoBox\na: b\n```"));
-  it("{{user}} 는 선택을 바꾸고 커서는 뒤", () =>
-    expect(applyFormat("민지가", 0, 2, "user")).toEqual({ text: "{{user}}가", selStart: 8, selEnd: 8 }));
-  it("{{user}} 선택 없으면 커서 위치에 삽입", () => expect(applyFormat("가", 1, 1, "user").text).toBe("가{{user}}"));
 });
 
 describe("FORMAT_BUTTONS", () => {
   it("고정 노출 순서", () =>
-    expect(FORMAT_BUTTONS.slice(0, 7).map((b) => b.kind)).toEqual([
-      "bold", "italic", "strike", "heading", "divider", "quote", "infoBox",
+    expect(FORMAT_BUTTONS.slice(0, 8).map((b) => b.kind)).toEqual([
+      "bold", "italic", "strike", "heading", "divider", "quote", "boldItalic", "enlarge",
     ]));
-  it("13개 모두 있음", () => expect(FORMAT_BUTTONS).toHaveLength(13));
+  it("11개 모두 있음 (InfoBox·{{user}} 버튼 없음)", () => {
+    expect(FORMAT_BUTTONS).toHaveLength(11);
+    expect(FORMAT_BUTTONS.map((b) => b.label)).not.toContain("InfoBox");
+    expect(FORMAT_BUTTONS.map((b) => b.label)).not.toContain("{{user}}");
+  });
+  it("코드 블록 버튼 이름은 ```", () => expect(FORMAT_BUTTONS.find((b) => b.kind === "codeBlock")?.label).toBe("```"));
 });
 
 describe("applyFormat — 리뷰 수정", () => {
-  it("줄 중간에서 InfoBox 를 넣으면 앞에 줄바꿈을 보태 블록이 되게", () =>
-    expect(applyFormat("안녕", 2, 2, "infoBox")).toEqual({ text: "안녕\n```InfoBox\n라벨: \n```", selStart: 18, selEnd: 18 }));
+  it("줄 중간에서 코드 블록을 넣으면 앞에 줄바꿈을 보태 블록이 되게", () =>
+    expect(applyFormat("안녕", 2, 2, "codeBlock")).toEqual({ text: "안녕\n```\n\n```", selStart: 7, selEnd: 7 }));
   it("줄 중간 선택을 코드 블록으로 감싸면 앞뒤에 줄바꿈", () =>
     expect(applyFormat("a b c", 2, 3, "codeBlock").text).toBe("a \n```\nb\n```\n c"));
   it("선택 끝 공백은 감싸지 않는다", () =>

@@ -2,7 +2,7 @@
 
 export type FormatKind =
   | "bold" | "italic" | "boldItalic" | "strike" | "heading" | "enlarge" | "divider"
-  | "quote" | "list" | "inlineCode" | "codeBlock" | "infoBox" | "user";
+  | "quote" | "list" | "inlineCode" | "codeBlock";
 
 export interface Edit {
   text: string;
@@ -18,13 +18,11 @@ export const FORMAT_BUTTONS: { kind: FormatKind; label: string; title: string }[
   { kind: "heading", label: "H", title: "제목 # (누를 때마다 # → ## → ### → 없음)" },
   { kind: "divider", label: "─", title: "구분선 ***" },
   { kind: "quote", label: "❝", title: "인용 >텍스트" },
-  { kind: "infoBox", label: "InfoBox", title: "상태창 ```InfoBox```" },
   { kind: "boldItalic", label: "BI", title: "볼드+기울임 ***텍스트***" },
   { kind: "enlarge", label: "확대", title: "확대체 (다음 줄에 ---)" },
   { kind: "list", label: "•", title: "목록 * 텍스트" },
   { kind: "inlineCode", label: "`", title: "사각형 칸 `텍스트`" },
-  { kind: "codeBlock", label: "코드", title: "둥근 사각형 ```텍스트```" },
-  { kind: "user", label: "{{user}}", title: "유저 이름 {{user}}" },
+  { kind: "codeBlock", label: "```", title: "둥근 사각형 ```텍스트```" },
 ];
 
 const WRAP: Partial<Record<FormatKind, string>> = {
@@ -65,10 +63,10 @@ function cycleHeading(line: string): string {
 }
 
 /** 코드 펜스는 줄 맨 앞에 있어야 하므로, 줄 중간이면 앞뒤에 줄바꿈을 보탠다 */
-function fence(text: string, s: number, e: number, open: string, close: string, emptyBody = "", caretInBody = 0): Edit {
+function fence(text: string, s: number, e: number, open: string, close: string): Edit {
   const pre = s > 0 && text[s - 1] !== "\n" ? "\n" : "";
   const post = e < text.length && text[e] !== "\n" ? "\n" : "";
-  if (s === e) return insert(text, s, e, pre + open + emptyBody + close + post, pre.length + open.length + caretInBody);
+  if (s === e) return insert(text, s, e, pre + open + close + post, pre.length + open.length);
   return wrap(text, s, e, pre + open, close + post);
 }
 
@@ -94,8 +92,6 @@ export function applyFormat(text: string, selStart: number, selEnd: number, kind
     }
     case "divider": return insert(text, s, e, "\n\n***\n\n");
     case "codeBlock": return fence(text, s, e, "```\n", "\n```");
-    case "infoBox": return fence(text, s, e, "```InfoBox\n", "\n```", "라벨: ", 4);
-    case "user": return insert(text, s, e, "{{user}}");
     default: return { text, selStart, selEnd };
   }
 }
