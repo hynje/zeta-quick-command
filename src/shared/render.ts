@@ -1,22 +1,18 @@
-// zeta 스타일 미리보기: *지문* → 기울임/회색, "대사" → 강조, (OOC: …) → 파랑
+// zeta 와 같은 방식(micromark + GFM)으로 메시지를 HTML 로 바꿔 미리보기에 쓴다.
+import { micromark } from "micromark";
+import { gfm, gfmHtml } from "micromark-extension-gfm";
 
 export function escapeHtml(s: string): string {
   return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 }
 
+/** 문단 안 줄바꿈(엔터 한 번)을 화면에서도 줄바꿈으로 — zeta 채팅에서 그렇게 보임 */
+function softBreaks(html: string): string {
+  return html.replace(/<p>([\s\S]*?)<\/p>/g, (_, body: string) => `<p>${body.replace(/\n/g, "<br />\n")}</p>`);
+}
+
 export function renderPreview(text: string): string {
-  // 한 번에 토큰화해서 태그 속 따옴표가 다시 치환되지 않도록 함
-  const re = /\*([^*\n]+)\*|"([^"\n]*)"|\((OOC:[^)]*)\)/g;
-  let out = "";
-  let last = 0;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(text))) {
-    out += escapeHtml(text.slice(last, m.index));
-    if (m[1] != null) out += `<em class="zqc-narr">${escapeHtml(m[1])}</em>`;
-    else if (m[2] != null) out += `<span class="zqc-dlg">&quot;${escapeHtml(m[2])}&quot;</span>`;
-    else out += `<span class="zqc-ooc">(${escapeHtml(m[3])})</span>`;
-    last = re.lastIndex;
-  }
-  out += escapeHtml(text.slice(last));
-  return out.replace(/\n/g, "<br>");
+  // HTML 태그·위험한 링크는 micromark 기본값대로 이스케이프/차단
+  const html = micromark(text, { extensions: [gfm()], htmlExtensions: [gfmHtml()] });
+  return softBreaks(html);
 }

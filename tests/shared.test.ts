@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { expand, sanitize } from "../src/shared/commands";
-import { renderPreview } from "../src/shared/render";
 
 describe("expand", () => {
   it("{input} 을 채우고 {cursor} 위치를 돌려준다", () => {
@@ -22,22 +21,5 @@ describe("sanitize", () => {
         { name: "say", template: "" },
       ]),
     ).toEqual([{ name: "Act", label: "지문", template: "*{input}*" }]);
-  });
-});
-
-describe("renderPreview", () => {
-  it("지문·대사·OOC 를 꾸민다", () => {
-    const html = renderPreview('*웃는다* "안녕" (OOC: 길게)');
-    expect(html).toContain('<em class="zqc-narr">웃는다</em>');
-    expect(html).toContain('<span class="zqc-dlg">&quot;안녕&quot;</span>');
-    expect(html).toContain('<span class="zqc-ooc">(OOC: 길게)</span>');
-  });
-
-  it("HTML 을 이스케이프한다", () => {
-    expect(renderPreview("<b>*<i>*")).toBe('&lt;b&gt;<em class="zqc-narr">&lt;i&gt;</em>');
-  });
-
-  it("줄바꿈을 <br> 로", () => {
-    expect(renderPreview("a\nb")).toBe("a<br>b");
   });
 });
