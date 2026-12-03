@@ -1,7 +1,7 @@
 import { Command, DEFAULT_COMMANDS, expand } from "../shared/commands";
 import { applyFormat } from "../shared/format";
 import { DEFAULT_SETTINGS, loadCommands, loadSettings, onCommandsChanged, onSettingsChanged, Settings } from "../shared/storage";
-import { Editable, getCaret, getSelection, getText, isEditable, replaceText } from "./editor";
+import { Editable, getCaret, getSelection, getText, isChatHost, isEditable, replaceText } from "./editor";
 import { Palette } from "./palette";
 import { Toolbar } from "./toolbar";
 import { findToken, isMentionAtCaret, matchCommands, Token } from "./token";
@@ -27,10 +27,13 @@ let token: Token | null = null;
 /** 서식 버튼 줄이 붙어 있는 입력창 */
 let focused: Editable | null = null;
 
-/** 버튼 줄 표시 여부: 설정이 켜져 있고, `/` 팝업이 닫혀 있고, zeta 의 `@` 서술자 선택 중이 아닐 때 */
+/** 채팅 입력창(zeta 채팅 iframe 안)에서만 — 검색창·프로필 폼 등엔 띄우지 않음 */
+const chatFrame = isChatHost(location.hostname);
+
+/** 버튼 줄 표시 여부: 채팅 iframe 이고, 설정이 켜져 있고, `/` 팝업이 닫혀 있고, zeta 의 `@` 서술자 선택 중이 아닐 때 */
 function refreshToolbar(): void {
   const el = focused;
-  if (!el || !settings.toolbar || palette.isOpen || isMentionAtCaret(getText(el), getCaret(el))) {
+  if (!el || !chatFrame || !settings.toolbar || palette.isOpen || isMentionAtCaret(getText(el), getCaret(el))) {
     toolbar.hide();
     return;
   }

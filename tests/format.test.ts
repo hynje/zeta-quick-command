@@ -51,3 +51,13 @@ describe("FORMAT_BUTTONS", () => {
     ]));
   it("13개 모두 있음", () => expect(FORMAT_BUTTONS).toHaveLength(13));
 });
+
+describe("applyFormat — 리뷰 수정", () => {
+  it("줄 중간에서 InfoBox 를 넣으면 앞에 줄바꿈을 보태 블록이 되게", () =>
+    expect(applyFormat("안녕", 2, 2, "infoBox")).toEqual({ text: "안녕\n```InfoBox\n라벨: \n```", selStart: 18, selEnd: 18 }));
+  it("줄 중간 선택을 코드 블록으로 감싸면 앞뒤에 줄바꿈", () =>
+    expect(applyFormat("a b c", 2, 3, "codeBlock").text).toBe("a \n```\nb\n```\n c"));
+  it("선택 끝 공백은 감싸지 않는다", () =>
+    expect(applyFormat("단어 다음", 0, 3, "bold")).toEqual({ text: "**단어** 다음", selStart: 2, selEnd: 4 }));
+  it("선택 앞 공백도 감싸지 않는다", () => expect(applyFormat("가 나", 1, 3, "italic").text).toBe("가 *나*"));
+});

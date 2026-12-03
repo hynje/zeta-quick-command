@@ -32,10 +32,29 @@ export function getSelection(el: Editable): [number, number] {
   return [end, end];
 }
 
-/** React 등 프레임워크가 변경을 인식하도록 네이티브 setter + input 이벤트 사용 */
+/** zeta 채팅(입력창 포함)이 그려지는 iframe 호스트 — 서식 버튼 줄은 여기서만 띄운다 */
+export function isChatHost(hostname: string): boolean {
+  return hostname === "frame.pingpong.ai";
+}
+
+/**
+ * 입력값을 next 로 바꾸고 커서/선택을 [caret, caretEnd] 로.
+ * textarea 는 바뀐 부분만 execCommand("insertText") 로 넣어 Ctrl+Z 되돌리기 기록을 남긴다(React 도 input 이벤트로 감지).
+ * 실패하면 네이티브 setter + input 이벤트로 대체.
+ */
 export function replaceText(el: Editable, next: string, caret: number, caretEnd = caret): void {
   el.focus();
   if (isField(el)) {
+    const prev = el.value;
+    let a = 0;
+    while (a < prev.length && a < next.length && prev[a] === next[a]) a++;
+    let b = 0;
+    while (b < prev.length - a && b < next.length - a && prev[prev.length - 1 - b] === next[next.length - 1 - b]) b++;
+    el.setSelectionRange(a, prev.length - b);
+    if (document.execCommand?.("insertText", false, next.slice(a, next.length - b))) {
+      el.setSelectionRange(caret, caretEnd);
+      return;
+    }
     const proto = el instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
     Object.getOwnPropertyDescriptor(proto, "value")!.set!.call(el, next);
     el.dispatchEvent(new Event("input", { bubbles: true }));

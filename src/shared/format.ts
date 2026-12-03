@@ -64,11 +64,24 @@ function cycleHeading(line: string): string {
   return level >= 3 ? body : "#".repeat(level + 1) + " " + body;
 }
 
+/** 코드 펜스는 줄 맨 앞에 있어야 하므로, 줄 중간이면 앞뒤에 줄바꿈을 보탠다 */
+function fence(text: string, s: number, e: number, open: string, close: string, emptyBody = "", caretInBody = 0): Edit {
+  const pre = s > 0 && text[s - 1] !== "\n" ? "\n" : "";
+  const post = e < text.length && text[e] !== "\n" ? "\n" : "";
+  if (s === e) return insert(text, s, e, pre + open + emptyBody + close + post, pre.length + open.length + caretInBody);
+  return wrap(text, s, e, pre + open, close + post);
+}
+
 export function applyFormat(text: string, selStart: number, selEnd: number, kind: FormatKind): Edit {
-  const s = Math.min(selStart, selEnd);
-  const e = Math.max(selStart, selEnd);
+  let s = Math.min(selStart, selEnd);
+  let e = Math.max(selStart, selEnd);
   const mark = WRAP[kind];
-  if (mark) return wrap(text, s, e, mark, mark);
+  if (mark) {
+    // 더블클릭 선택에 딸려 온 앞뒤 공백은 감싸지 않음 (공백이 붙으면 마크다운 서식이 안 됨)
+    while (s < e && /\s/.test(text[s])) s++;
+    while (e > s && /\s/.test(text[e - 1])) e--;
+    return wrap(text, s, e, mark, mark);
+  }
   switch (kind) {
     case "heading": return linePrefix(text, s, e, cycleHeading);
     case "quote": return linePrefix(text, s, e, (l) => ">" + l);
@@ -79,9 +92,8 @@ export function applyFormat(text: string, selStart: number, selEnd: number, kind
       return insert(text, at, at, "\n---");
     }
     case "divider": return insert(text, s, e, "\n\n***\n\n");
-    case "codeBlock": return wrap(text, s, e, "```\n", "\n```");
-    case "infoBox":
-      return s === e ? insert(text, s, e, "```InfoBox\n라벨: \n```", 15) : wrap(text, s, e, "```InfoBox\n", "\n```");
+    case "codeBlock": return fence(text, s, e, "```\n", "\n```");
+    case "infoBox": return fence(text, s, e, "```InfoBox\n", "\n```", "라벨: ", 4);
     case "user": return insert(text, s, e, "{{user}}");
     default: return { text, selStart, selEnd };
   }
