@@ -31,6 +31,8 @@ export const SETTINGS_KEY = "zqcSettings";
 
 export interface Settings {
   toolbar: boolean;
+  /** 버튼 줄 이모지 페이지 목록 — 없으면 기본 목록 (`sanitizeEmojis` 로 정리해서 씀) */
+  emojis?: string[];
 }
 
 export const DEFAULT_SETTINGS: Settings = { toolbar: true };

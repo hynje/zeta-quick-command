@@ -18,6 +18,8 @@
   .bar { display: flex; gap: 8px; margin-top: 12px; align-items: center; }
   #status { opacity: .7; font-size: 12px; }
   .opt { display: flex; gap: 6px; align-items: center; margin: 0 0 12px; font-size: 13px; }
+  .emoji-opt span { flex: none; }
+  #opt-emojis { flex: 1; font-size: 16px; }
 </style>
 </head>
 <body>
@@ -25,6 +27,12 @@
   <p class="desc">채팅창에 <code>/act 웃는다</code>처럼 입력 → Tab/Enter로 변환.
     템플릿에서 <code>{input}</code>은 명령어 뒤 내용, <code>{cursor}</code>는 변환 후 커서 위치입니다.</p>
   <label class="opt"><input type="checkbox" id="opt-toolbar"> 입력창 위 서식 버튼 표시</label>
+  <div class="opt emoji-opt">
+    <span>이모지 (버튼 줄 <code>▸</code>)</span>
+    <input id="opt-emojis" placeholder="😊 😂 ❤️">
+    <button id="emoji-save">저장</button>
+    <button id="emoji-reset">기본값</button>
+  </div>
   <div id="list"></div>
   <div class="bar">
     <button id="add">+ 명령어 추가</button>

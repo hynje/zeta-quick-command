@@ -12,6 +12,7 @@ zeta 채팅창에서 `/명령어`와 서식 버튼으로 지문·대사·상태�
 - 입력창에 `/`를 치면 명령어 목록과 **미리보기**가 뜹니다.
 - **↑ ↓** 선택 · **Tab / Enter** 적용(이때 메시지는 전송되지 않음) · **Esc** 닫기
 - 입력창을 누르면 위에 **서식 버튼 줄**(B · I · S · H · ─ · ❝ · InfoBox · ⋯)이 뜹니다. 글자를 선택하고 누르면 감싸고, 선택이 없으면 빈 서식을 넣습니다. `@` 서술자 선택 중이나 `/` 팝업이 열려 있을 땐 숨겨지며, 설정에서 끌 수 있습니다.
+- 버튼 줄 맨 오른쪽 `▸` 를 누르면 **이모지 페이지**로 바뀝니다(😊 😂 😡 ❤️ 🔥 💦 👍 📅 ⏰ 📍 🎬). 누르면 커서 위치에 바로 들어가고, `◂` 로 서식 페이지로 돌아옵니다. 이모지 목록은 설정에서 고칠 수 있습니다.
 - 툴바 아이콘 → 설정에서 명령어 추가·수정. 템플릿의 `{input}`은 명령어 뒤 내용, `{cursor}`는 변환 후 커서 위치입니다.
 
 ## zeta 서식 문법
@@ -79,7 +80,7 @@ npm run dev        # 변경 시 자동 빌드 (dist/)
 ```
 public/            그대로 dist/ 로 복사 (manifest, options.html, content.css)
 src/
-  shared/          commands.ts(기본 명령어·템플릿 확장) · render.ts(미리보기, micromark+GFM) · format.ts(서식 버튼) · storage.ts
+  shared/          commands.ts(기본 명령어·템플릿 확장) · render.ts(미리보기, micromark+GFM) · format.ts(서식 버튼) · emoji.ts(이모지 페이지) · storage.ts
   content/         zeta 페이지에 주입되는 스크립트
     index.ts       이벤트 연결
     token.ts       "/명령어 내용" 파싱 (순수 함수, 테스트 대상)

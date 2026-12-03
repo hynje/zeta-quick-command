@@ -55,10 +55,59 @@ describe("Toolbar", () => {
 
   it("버튼을 누르면 onPick 으로 종류를 알린다", () => {
     const tb = new Toolbar();
-    const picked: string[] = [];
-    tb.onPick = (k) => picked.push(k);
+    const picked: unknown[] = [];
+    tb.onPick = (p) => picked.push(p);
     tb.showFor(input(500));
     tb.root.querySelector<HTMLButtonElement>('.zqc-tb-bar [data-kind="bold"]')!.click();
-    expect(picked).toEqual(["bold"]);
+    expect(picked).toEqual([{ type: "format", kind: "bold" }]);
+  });
+
+  it("맨 오른쪽 ▸ 로 이모지 페이지, ◂ 로 서식 페이지로 돌아온다", () => {
+    const tb = new Toolbar();
+    tb.showFor(input(500));
+    const page = tb.root.querySelector<HTMLButtonElement>(".zqc-tb-page")!;
+    expect(tb.root.lastElementChild?.previousElementSibling).toBe(page); // 메뉴(absolute) 바로 앞 = 줄의 맨 오른쪽
+    expect(page.textContent).toBe("▸");
+    page.click();
+    expect(tb.page).toBe("emoji");
+    expect(page.textContent).toBe("◂");
+    expect(tb.root.querySelector(".zqc-tb-bar [data-kind]")).toBeNull();
+    expect([...tb.root.querySelectorAll(".zqc-tb-bar [data-emoji]")].map((b) => b.textContent)).toContain("😊");
+    page.click();
+    expect(tb.page).toBe("format");
+    expect(tb.root.querySelector('.zqc-tb-bar [data-kind="bold"]')).not.toBeNull();
+  });
+
+  it("이모지를 누르면 onPick 으로 알리고, 이모지 페이지에 머문다", () => {
+    const tb = new Toolbar();
+    const picked: unknown[] = [];
+    tb.onPick = (p) => picked.push(p);
+    tb.showFor(input(500));
+    tb.root.querySelector<HTMLButtonElement>(".zqc-tb-page")!.click();
+    tb.root.querySelector<HTMLButtonElement>('.zqc-tb-bar [data-emoji="🔥"]')!.click();
+    expect(picked).toEqual([{ type: "emoji", char: "🔥" }]);
+    expect(tb.page).toBe("emoji");
+  });
+
+  it("페이지는 숨겼다 다시 보여도 유지되고, 이모지 목록을 바꾸면 바로 다시 그린다", () => {
+    const tb = new Toolbar();
+    tb.showFor(input(500));
+    tb.root.querySelector<HTMLButtonElement>(".zqc-tb-page")!.click();
+    tb.hide();
+    tb.showFor(input(500));
+    expect(tb.page).toBe("emoji");
+    tb.setEmojis(["★", "☆"]);
+    expect([...tb.root.querySelectorAll(".zqc-tb-bar [data-emoji]")].map((b) => b.textContent)).toEqual(["★", "☆"]);
+  });
+
+  it("이모지 페이지에서 ⋯ 메뉴엔 전체 목록, 페이지를 바꾸면 메뉴는 닫힌다", () => {
+    const tb = new Toolbar();
+    tb.setEmojis(Array.from({ length: 20 }, (_, i) => String.fromCodePoint(0x1f600 + i)));
+    tb.showFor(input(500));
+    tb.root.querySelector<HTMLButtonElement>(".zqc-tb-page")!.click();
+    expect(tb.root.querySelectorAll(".zqc-tb-menu [data-emoji]")).toHaveLength(20);
+    tb.root.querySelector<HTMLButtonElement>(".zqc-tb-more")!.click();
+    tb.root.querySelector<HTMLButtonElement>(".zqc-tb-page")!.click();
+    expect(tb.root.querySelector(".zqc-tb-menu")!.classList.contains("zqc-open")).toBe(false);
   });
 });

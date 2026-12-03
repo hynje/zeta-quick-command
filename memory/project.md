@@ -1,6 +1,6 @@
 # 프로젝트 현황 — Zeta 빠른 명령어
 
-_마지막 갱신: 2026-12-03 (v0.2.0 완료·push 끝)_
+_마지막 갱신: 2026-12-03 (v0.3.0 이모지 페이지 구현, 브랜치 `feat/emoji-palette`)_
 
 ## 목표
 AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그램.
@@ -8,6 +8,7 @@ AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그�
 
 ## 현재 버전: v0.2.0 — `main` 에 병합, GitHub push 완료
 - **미리보기**: micromark + GFM (zeta 와 같은 라이브러리). InfoBox 카드(보드 아이콘, `라벨: 값`, `[이름]` 구역), `{{user}}` 강조(태그 속성 안은 제외), 보라 말풍선. 문단 안 엔터 = 줄바꿈. `"대사"`·OOC 꾸밈 없음.
+- **(v0.3.0) 이모지 페이지**: 버튼 줄 맨 오른쪽 `▸`/`◂` 로 서식↔이모지 전환(`Toolbar.page`, 탭 안 메모리). 이모지는 `zqcSettings.emojis`(없으면 `DEFAULT_EMOJIS` 11개), 설정 페이지에서 편집. `src/shared/emoji.ts`(`insertAtSelection`·`parseEmojis`·`sanitizeEmojis`, Intl.Segmenter → tsconfig lib 에 `ES2022.Intl`). `onPick` 은 `{type:"format"|"emoji"}`.
 - **서식 버튼 줄**: 입력창 위, 채팅 iframe(`frame.pingpong.ai`)에서만 표시. B·I·S·H·─·❝·InfoBox + `⋯`(BI·확대·목록·칸·코드·{{user}}). 선택 감싸기(앞뒤 공백 제외), 줄 중간 펜스는 줄바꿈 보탬, H 순환, 인용·목록 토글. `@` 서술자 선택 중·`/` 팝업 중 숨김. 입력창 크기 변화(ResizeObserver) 따라 재배치. 설정 `zqcSettings.toolbar`로 끄기.
 - **`/` 팝업**: 기본 명령어 8개(act·say·both·think·ooc·time·scene·cont). 방향키 선택 자동 스크롤, 마우스는 실제로 움직일 때만 선택 변경.
 - **되돌리기**: textarea 는 `execCommand("insertText")` 로 바뀐 부분만 넣어 Ctrl/Cmd+Z 가능.
@@ -17,8 +18,8 @@ AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그�
 - 실제 zeta 채팅방(iframe 안)에서 `/` 팝업·버튼 줄·서식 적용 정상. 발견된 문제(버튼 폭, 스크롤, 마우스/방향키, InfoBox 후 위치)는 모두 수정·재확인됨.
 
 ## 기술 구조
-- Manifest V3, TypeScript + esbuild(`scripts/build.mjs`, 배포는 minify) → `dist/`, vitest(happy-dom) 테스트 71개
-- 저장: `chrome.storage.sync` — `zqcCommands`(명령어), `zqcSettings`(`{ toolbar }`)
+- Manifest V3, TypeScript + esbuild(`scripts/build.mjs`, 배포는 minify) → `dist/`, vitest(happy-dom) 테스트 84개
+- 저장: `chrome.storage.sync` — `zqcCommands`(명령어), `zqcSettings`(`{ toolbar, emojis? }`)
 - 주요 파일
   - `src/shared/render.ts` 미리보기 (micromark + 후처리: softBreaks, InfoBox, `{{user}}`)
   - `src/shared/format.ts` 서식 버튼 순수 로직 `applyFormat`, `FORMAT_BUTTONS`
@@ -43,6 +44,7 @@ AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그�
 - 사용자 확인 방법: `npm run build` → `chrome://extensions` 에서 ↻ → zeta 탭 새로고침
 
 ## 다음 할 일 (후보)
+0. **진행 중**: v0.3.0 이모지 페이지 — 브랜치 `feat/emoji-palette` 에 구현·커밋 완료(테스트 84개, localhost 확인 끝). 남은 것: 사용자 실제 zeta 확인 → main 병합 → push(GitHub Desktop)
 1. 입력창이 textarea 인지 확정(지금 동작으로 보아 textarea 로 추정). contenteditable 이면 선택 감싸기 미지원
 2. `@캐릭터`/`@` 가 내 메시지에서 어떻게 보이는지 확인 후 미리보기 반영
 3. ROADMAP 1단계 남은 것: Enter 가로채기 순서, SPA 이동·모바일 폭 팝업 위치

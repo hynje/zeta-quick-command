@@ -1,5 +1,6 @@
-// 입력창 위 서식 바로가기 버튼 줄 (UI 전용)
+// 입력창 위 서식 바로가기 버튼 줄 (UI 전용) — 서식 페이지 ↔ 이모지 페이지
 import { FORMAT_BUTTONS, FormatKind } from "../shared/format";
+import { DEFAULT_EMOJIS } from "../shared/emoji";
 import { escapeHtml } from "../shared/render";
 
 /** 입력창 오른쪽 위 zeta 아이콘 4개(신고·수정·마법봉·되돌리기) 자리 — 2026-12-03 실제 화면 기준 */
@@ -13,13 +14,21 @@ const LEFT = 12;
 export function toolbarBox(viewportWidth: number): { left: number; maxWidth: number } {
   return { left: LEFT, maxWidth: Math.max(120, viewportWidth - LEFT - RIGHT_RESERVED) };
 }
-/** 폭이 넉넉해도 버튼 줄에는 앞 7개까지만, 나머지는 `⋯` 메뉴로 */
+/** 서식 페이지는 폭이 넉넉해도 버튼 줄에 앞 7개까지만, 나머지는 `⋯` 메뉴로 */
 const FIXED_COUNT = 7;
 
+export type ToolbarPage = "format" | "emoji";
+export type ToolbarPick = { type: "format"; kind: FormatKind } | { type: "emoji"; char: string };
+
 export class Toolbar {
-  onPick: (kind: FormatKind) => void = () => {};
+  onPick: (pick: ToolbarPick) => void = () => {};
   readonly root: HTMLDivElement;
+  /** 지금 보이는 페이지 — 탭(프레임) 안에서만 기억, 저장하지 않음 */
+  page: ToolbarPage = "format";
+  private emojis: string[] = DEFAULT_EMOJIS.slice();
+  private bar: HTMLDivElement;
   private more: HTMLDivElement;
+  private pageBtn: HTMLButtonElement;
   private target: Element | null = null;
   private frame = 0;
   /** 입력창이 여러 줄로 커지거나 줄어들면 위치를 다시 잡는다 (zeta 는 입력 후 비동기로 크기를 바꿈) */
@@ -29,31 +38,73 @@ export class Toolbar {
   constructor() {
     this.root = document.createElement("div");
     this.root.className = "zqc-toolbar";
-    const btn = (b: (typeof FORMAT_BUTTONS)[number]) =>
-      `<button type="button" class="zqc-tb-btn" data-kind="${b.kind}" title="${escapeHtml(b.title)}">${escapeHtml(b.label)}</button>`;
-    // 버튼 줄과 메뉴에 모두 그려 두고, 폭에 따라 어느 쪽에 보일지 showFor 에서 정한다
+    // 줄 | ⋯ | ▸(맨 오른쪽 고정) | 메뉴(위로 띄움)
     this.root.innerHTML =
-      `<div class="zqc-tb-bar">${FORMAT_BUTTONS.slice(0, FIXED_COUNT).map(btn).join("")}</div>` +
+      '<div class="zqc-tb-bar"></div>' +
       '<button type="button" class="zqc-tb-btn zqc-tb-more" title="더보기">⋯</button>' +
-      `<div class="zqc-tb-menu">${FORMAT_BUTTONS.map(btn).join("")}</div>`;
+      '<button type="button" class="zqc-tb-btn zqc-tb-page"></button>' +
+      '<div class="zqc-tb-menu"></div>';
+    this.bar = this.root.querySelector(".zqc-tb-bar")!;
     this.more = this.root.querySelector(".zqc-tb-menu")!;
+    this.pageBtn = this.root.querySelector(".zqc-tb-page")!;
+    this.render();
     // 버튼을 눌러도 입력창 포커스·선택이 유지되게
     this.root.addEventListener("mousedown", (e) => e.preventDefault());
     this.root.addEventListener("click", (e) => {
       const b = (e.target as HTMLElement).closest<HTMLButtonElement>(".zqc-tb-btn");
       if (!b) return;
+      if (b === this.pageBtn) {
+        this.setPage(this.page === "format" ? "emoji" : "format");
+        return;
+      }
       if (b.classList.contains("zqc-tb-more")) {
         this.more.classList.toggle("zqc-open");
         return;
       }
       this.more.classList.remove("zqc-open");
-      this.onPick(b.dataset.kind as FormatKind);
+      if (b.dataset.kind) this.onPick({ type: "format", kind: b.dataset.kind as FormatKind });
+      else if (b.dataset.emoji) this.onPick({ type: "emoji", char: b.dataset.emoji });
     });
     // ⋯ 메뉴는 바깥을 누르면 닫는다
     document.addEventListener("mousedown", (e) => {
       if (!this.root.contains(e.target as Node)) this.more.classList.remove("zqc-open");
     }, true);
     (document.body ?? document.documentElement).appendChild(this.root);
+  }
+
+  /** 이모지 페이지 목록 바꾸기 (설정 변경 시) */
+  setEmojis(list: string[]): void {
+    this.emojis = list.slice();
+    if (this.page === "emoji") this.render();
+  }
+
+  private setPage(page: ToolbarPage): void {
+    this.page = page;
+    this.render();
+    if (this.target && this.isOpen) this.place(this.target);
+  }
+
+  /** 지금 페이지의 버튼을 줄과 메뉴에 모두 그려 두고, 폭에 따라 어느 쪽에 보일지 fit 에서 정한다 */
+  private render(): void {
+    this.more.classList.remove("zqc-open");
+    let btns: string[];
+    let barCount: number;
+    if (this.page === "format") {
+      btns = FORMAT_BUTTONS.map((b, i) =>
+        `<button type="button" class="zqc-tb-btn" data-i="${i}" data-kind="${b.kind}" title="${escapeHtml(b.title)}">${escapeHtml(b.label)}</button>`);
+      barCount = FIXED_COUNT;
+      this.pageBtn.textContent = "▸";
+      this.pageBtn.title = "이모지";
+    } else {
+      btns = this.emojis.map((c, i) =>
+        `<button type="button" class="zqc-tb-btn zqc-tb-emoji" data-i="${i}" data-emoji="${escapeHtml(c)}">${escapeHtml(c)}</button>`);
+      barCount = btns.length;
+      this.pageBtn.textContent = "◂";
+      this.pageBtn.title = "서식";
+    }
+    this.bar.innerHTML = btns.slice(0, barCount).join("");
+    this.more.innerHTML = btns.join("");
+    this.more.classList.toggle("zqc-tb-grid", this.page === "emoji");
   }
 
   /** 다음 프레임에 한 번만 다시 배치 (스크롤·크기 변화가 몰려도 한 번만 측정) */
@@ -93,18 +144,23 @@ export class Toolbar {
 
   /** 폭을 넘는 버튼은 버튼 줄에서 숨기고 메뉴에서 보이게 */
   private fit(maxWidth: number): void {
-    const barBtns = [...this.root.querySelectorAll<HTMLElement>(".zqc-tb-bar .zqc-tb-btn")];
+    const barBtns = [...this.bar.querySelectorAll<HTMLElement>(".zqc-tb-btn")];
     const menuBtns = [...this.more.querySelectorAll<HTMLElement>(".zqc-tb-btn")];
     barBtns.forEach((b) => (b.style.display = ""));
-    const moreW = this.root.querySelector<HTMLElement>(".zqc-tb-more")!.offsetWidth + 16;
+    // ⋯ 와 ▸ 는 항상 보이게 자리를 먼저 뺀다
+    const moreBtn = this.root.querySelector<HTMLElement>(".zqc-tb-more")!;
+    moreBtn.style.display = "";
+    const reserved = moreBtn.offsetWidth + this.pageBtn.offsetWidth + 20;
     let used = 0;
     const shown = new Set<string>();
     for (const b of barBtns) {
       used += b.offsetWidth + 4;
-      if (used > maxWidth - moreW) b.style.display = "none";
-      else shown.add(b.dataset.kind!);
+      if (used > maxWidth - reserved) b.style.display = "none";
+      else shown.add(b.dataset.i!);
     }
-    menuBtns.forEach((b) => (b.style.display = shown.has(b.dataset.kind!) ? "none" : ""));
+    menuBtns.forEach((b) => (b.style.display = shown.has(b.dataset.i!) ? "none" : ""));
+    // 메뉴에 남는 게 없으면 ⋯ 도 숨김
+    moreBtn.style.display = menuBtns.length > shown.size ? "" : "none";
   }
 
   hide(): void {

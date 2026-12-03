@@ -1,4 +1,5 @@
 import { Command, DEFAULT_COMMANDS, expand, sanitize } from "../shared/commands";
+import { DEFAULT_EMOJIS, parseEmojis, sanitizeEmojis } from "../shared/emoji";
 import { renderPreview } from "../shared/render";
 import { loadCommands, loadSettings, saveCommands, saveSettings } from "../shared/storage";
 
@@ -66,4 +67,26 @@ loadSettings().then((s) => (toolbarOpt.checked = s.toolbar));
 toolbarOpt.addEventListener("change", async () => {
   await saveSettings({ ...(await loadSettings()), toolbar: toolbarOpt.checked });
   flash(toolbarOpt.checked ? "서식 버튼을 켰습니다 ✓" : "서식 버튼을 껐습니다 ✓");
+});
+
+// 이모지 페이지 목록: 공백으로 구분(붙여 써도 됨). 저장하면 열린 탭에 바로 반영
+const emojiOpt = document.getElementById("opt-emojis") as HTMLInputElement;
+const showEmojis = (list: string[]) => (emojiOpt.value = list.join(" "));
+loadSettings().then((s) => showEmojis(sanitizeEmojis(s.emojis)));
+async function saveEmojis(list: string[]): Promise<void> {
+  await saveSettings({ ...(await loadSettings()), emojis: list });
+  showEmojis(list);
+}
+document.getElementById("emoji-save")!.addEventListener("click", async () => {
+  const list = parseEmojis(emojiOpt.value);
+  if (!list.length) return flash("이모지를 하나 이상 넣어 주세요.");
+  await saveEmojis(list);
+  flash(`이모지 ${list.length}개를 저장했습니다 ✓`);
+});
+emojiOpt.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.isComposing) document.getElementById("emoji-save")!.click();
+});
+document.getElementById("emoji-reset")!.addEventListener("click", async () => {
+  await saveEmojis(DEFAULT_EMOJIS.slice());
+  flash("기본 이모지로 되돌렸습니다 ✓");
 });

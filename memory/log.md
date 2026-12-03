@@ -35,3 +35,5 @@
 
 ## 2026-12-03 (3)
 - 새 세션 시작. 정리: 병합 끝난 로컬 브랜치 `feat/zeta-preview` 삭제, `.git/stale-*-lock`·`.git/tmTjiQy`(빈 파일)·`~/Documents/.zqc-project.tgz` 휴지통으로 이동.
+- 요청: 버튼 줄 맨 오른쪽 `▸` 로 다음 페이지(이모지) 전환. 계획 `docs/superpowers/plans/2026-12-03-emoji-palette.md` 작성. 결정: 기본 이모지 11개(😊 😂 😡 ❤️ 🔥 💦 👍 📅 ⏰ 📍 🎬), 설정에서 편집 가능, 페이지는 탭 안에서만 기억. 구현 시작 대기.
+- v0.3.0 구현(브랜치 `feat/emoji-palette`, TDD): `emoji.ts` + 버튼 줄 페이지 전환 + 설정 편집. 테스트 84개. localhost 확인용 페이지(scratchpad, `frame.pingpong.ai` → `localhost` 치환 빌드)에서 전환·입력·⋯ 격자·설정 저장 반영·되돌리기(execCommand undo) 확인. 브라우저 패널의 cmd+z 키 주입은 textarea 되돌리기를 안 일으킴(도구 한계, 기능 문제 아님).

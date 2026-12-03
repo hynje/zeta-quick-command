@@ -1,4 +1,5 @@
 import { Command, DEFAULT_COMMANDS, expand } from "../shared/commands";
+import { insertAtSelection, sanitizeEmojis } from "../shared/emoji";
 import { applyFormat } from "../shared/format";
 import { DEFAULT_SETTINGS, loadCommands, loadSettings, onCommandsChanged, onSettingsChanged, Settings } from "../shared/storage";
 import { Editable, getCaret, getSelection, getText, isChatHost, isEditable, replaceText } from "./editor";
@@ -11,14 +12,13 @@ loadCommands().then((list) => (commands = list));
 onCommandsChanged((list) => (commands = list));
 
 let settings: Settings = { ...DEFAULT_SETTINGS };
-loadSettings().then((s) => {
+function useSettings(s: Settings): void {
   settings = s;
+  toolbar.setEmojis(sanitizeEmojis(s.emojis));
   refreshToolbar();
-});
-onSettingsChanged((s) => {
-  settings = s;
-  refreshToolbar();
-});
+}
+loadSettings().then(useSettings);
+onSettingsChanged(useSettings);
 
 const palette = new Palette();
 const toolbar = new Toolbar();
@@ -40,11 +40,12 @@ function refreshToolbar(): void {
   toolbar.showFor(el);
 }
 
-toolbar.onPick = (kind) => {
+toolbar.onPick = (pick) => {
   const el = focused;
   if (!el) return;
   const [s, e] = getSelection(el);
-  const r = applyFormat(getText(el), s, e, kind);
+  const text = getText(el);
+  const r = pick.type === "format" ? applyFormat(text, s, e, pick.kind) : insertAtSelection(text, s, e, pick.char);
   replaceText(el, r.text, r.selStart, r.selEnd);
   refreshToolbar();
 };
