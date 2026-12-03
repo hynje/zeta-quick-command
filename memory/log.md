@@ -15,3 +15,12 @@
    - 원격 도구로는 `.git` 쓰기·파일 삭제가 막혀 있어, git이 남긴 lock 파일을 `.git/stale-HEAD-lock`, `.git/stale-maintenance-lock` 으로 이름 변경 (빈 파일, 삭제해도 됨). `.git/tmTjiQy` 도 빈 임시 파일.
    - `~/Documents/.zqc-project.tgz` 는 옮기는 중 쓴 임시 파일 — 삭제 필요.
 6. 이 `memory/` 폴더 생성 (사용자 요청).
+
+## 2026-12-03 (2)
+- 사용자가 GitHub push 완료 (`404495f first commit`, 원격 `hynje/zeta-quick-command`).
+- 사용자가 zeta 서식 목록 제공 → `memory/zeta-syntax.md` 로 정리. 반영 방향 논의 시작.
+- 실제 zeta 조사(앱 내 브라우저, 사용자 로그인): 메시지는 micromark+GFM 으로 변환. **채팅·입력창은 `frame.pingpong.ai` 교차 출처 iframe 안** → 지금 manifest 로는 실제 채팅에서 동작 안 함. InfoBox 카드 구조 확인.
+- 사용자 A안(라이브러리) 선택 → micromark 로 결정. 설계: `docs/superpowers/specs/2026-12-03-zeta-preview-design.md` (승인 대기)
+- README 에 "zeta 서식 문법" 표·예시 추가 (사용자 요청). 설계는 여전히 승인 대기.
+- 서식 바로가기 버튼 요청 → A안(입력창 위) 선택. zeta 의 `@` 서술자 선택 줄과 겹치지 않게 설계 보강. 설계 승인 대기.
+- 설계 확정(서식 버튼 포함). 계획: `docs/superpowers/plans/2026-12-03-zeta-preview.md` (작업 5개). 진행 방법 선택 대기.

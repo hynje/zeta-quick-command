@@ -38,19 +38,18 @@ AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그�
 
 ## 결정 사항
 - 프로젝트 위치: `~/Documents/zeta-quick-command`
-- git: 로컬 저장소만 (`main`), GitHub 원격은 아직 없음 — 필요 시 `hynje/zeta-quick-command` 로 만들 예정
+- git: GitHub 원격 `hynje/zeta-quick-command` 연결, push 완료 (2026-12-03, 사용자가 직접)
 - 버전은 `package.json` 하나로 관리 (빌드 시 manifest에 주입)
 - zeta 비공식 확장이므로 zeta 로고·상표 사용 안 함
 
 ## 검증 상태
 - 단위 테스트 14개 통과, 타입체크·빌드 통과
 - 빌드된 확장을 Chromium에 실제 로드해 목업 페이지(zeta-ai.io URL로 가장)에서 동작 확인
-- **실제 zeta 사이트에서는 아직 미확인** ← 다음 할 일
+- **실제 zeta: 채팅·입력창이 `frame.pingpong.ai` iframe 안 → 현재 manifest 로는 동작 안 함** (2026-12-03 확인)
 
 ## 다음 할 일
 1. 실제 zeta에서 입력창 구조(textarea/contenteditable), 값 반영, Enter 가로채기 순서 확인 (ROADMAP 1단계)
 2. zeta의 실제 서식 규칙에 맞게 미리보기 스타일 조정
-3. GitHub 원격 저장소 연결 후 push
 
 ## 열린 질문
-- 사용자가 말한 "대화 명령어"가 지금의 서식 명령어(지문/대사/OOC)와 같은 의미인지, zeta 고유 명령어나 자주 쓰는 문구가 따로 있는지 — 아직 답 없음
+- (답 받음) 사용자가 zeta 서식 목록을 줌 → `memory/zeta-syntax.md`. 목적은 "미리보기를 zeta 화면과 똑같이" 로 확정. 구현 방식 논의 중
