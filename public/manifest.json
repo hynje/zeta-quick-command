@@ -2,15 +2,30 @@
   "manifest_version": 3,
   "name": "Zeta 빠른 명령어",
   "version": "0.0.0",
-  "description": "zeta 채팅창에서 /명령어로 지문·대사·OOC 등을 빠르게 입력하고, 넣기 전에 미리 봅니다.",
-  "permissions": ["storage"],
-  "host_permissions": ["https://zeta-ai.io/*", "https://*.zeta-ai.io/*"],
+  "description": "zeta 채팅창에서 /명령어와 서식 버튼으로 빠르게 입력하고, 보내기 전에 zeta 화면 그대로 미리 봅니다.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://zeta-ai.io/*",
+    "https://*.zeta-ai.io/*",
+    "https://frame.pingpong.ai/*"
+  ],
   "content_scripts": [
     {
-      "matches": ["https://zeta-ai.io/*", "https://*.zeta-ai.io/*"],
-      "js": ["content.js"],
-      "css": ["content.css"],
-      "run_at": "document_idle"
+      "matches": [
+        "https://zeta-ai.io/*",
+        "https://*.zeta-ai.io/*",
+        "https://frame.pingpong.ai/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
     }
   ],
   "action": {

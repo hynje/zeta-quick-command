@@ -1,6 +1,6 @@
 # Zeta 빠른 명령어
 
-zeta 채팅창에서 `/명령어`로 지문·대사·OOC 같은 서식을 빠르게 입력하고, 넣기 전에 결과를 미리 보는 크롬 확장 프로그램입니다.
+zeta 채팅창에서 `/명령어`와 서식 버튼으로 지문·대사·상태창 같은 서식을 빠르게 입력하고, 넣기 전에 zeta 화면과 같은 모양으로 미리 보는 크롬 확장 프로그램입니다.
 
 ```
 /act 미소 짓는다      →  *미소 짓는다*
@@ -11,6 +11,7 @@ zeta 채팅창에서 `/명령어`로 지문·대사·OOC 같은 서식을 빠르
 ## 사용법
 - 입력창에 `/`를 치면 명령어 목록과 **미리보기**가 뜹니다.
 - **↑ ↓** 선택 · **Tab / Enter** 적용(이때 메시지는 전송되지 않음) · **Esc** 닫기
+- 입력창을 누르면 위에 **서식 버튼 줄**(B · I · S · H · ─ · ❝ · InfoBox · ⋯)이 뜹니다. 글자를 선택하고 누르면 감싸고, 선택이 없으면 빈 서식을 넣습니다. `@` 서술자 선택 중이나 `/` 팝업이 열려 있을 땐 숨겨지며, 설정에서 끌 수 있습니다.
 - 툴바 아이콘 → 설정에서 명령어 추가·수정. 템플릿의 `{input}`은 명령어 뒤 내용, `{cursor}`는 변환 후 커서 위치입니다.
 
 ## zeta 서식 문법
@@ -78,21 +79,15 @@ npm run dev        # 변경 시 자동 빌드 (dist/)
 ```
 public/            그대로 dist/ 로 복사 (manifest, options.html, content.css)
 src/
-  shared/          commands.ts(기본 명령어·템플릿 확장) · render.ts(미리보기) · storage.ts
+  shared/          commands.ts(기본 명령어·템플릿 확장) · render.ts(미리보기, micromark+GFM) · format.ts(서식 버튼) · storage.ts
   content/         zeta 페이지에 주입되는 스크립트
     index.ts       이벤트 연결
     token.ts       "/명령어 내용" 파싱 (순수 함수, 테스트 대상)
     editor.ts      textarea/contenteditable 값 읽기·쓰기
     palette.ts     목록 + 미리보기 UI
+    toolbar.ts     입력창 위 서식 버튼 줄 UI
   options/         설정 페이지
 tests/             vitest 단위 테스트
 scripts/           build.mjs(esbuild) · zip.mjs
 docs/ROADMAP.md    개발 계획
-```
-
-## 원격 저장소 연결
-
-```bash
-git remote add origin https://github.com/hynje/zeta-quick-command.git
-git push -u origin main
 ```

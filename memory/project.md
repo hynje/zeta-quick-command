@@ -1,12 +1,17 @@
 # 프로젝트 현황 — Zeta 빠른 명령어
 
-_마지막 갱신: 2026-12-03_
+_마지막 갱신: 2026-12-03 (v0.2.0 작업)_
 
 ## 목표
 AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그램.
 대화 명령어를 빠르게 입력하고, 넣기 전에 결과를 미리 볼 수 있게 한다.
 
-## 현재 버전: v0.1.0 (MVP)
+## 현재 버전: v0.2.0 (브랜치 `feat/zeta-preview`, main 미병합)
+- 미리보기: micromark + GFM (zeta 와 같은 라이브러리), InfoBox 카드, `{{user}}` 강조, 보라 말풍선 모양. `"대사"`·OOC 꾸밈 제거
+- 입력창 위 서식 버튼 줄 (`src/shared/format.ts` + `src/content/toolbar.ts`), `@`·`/` 중 숨김, 설정 `zqcSettings.toolbar`
+- manifest: `frame.pingpong.ai` + `all_frames` (zeta 채팅 iframe)
+
+### v0.1.0 기능 (유지)
 - 입력창에 `/` 입력 → 명령어 목록 + 미리보기 팝업 (입력창 위에 표시)
 - ↑↓ 선택, Tab/Enter 적용(Enter로 메시지가 전송되지 않게 가로챔), Esc 닫기, 한글 조합 중엔 무시
 - 기본 명령어 8개
@@ -48,8 +53,10 @@ AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그�
 - **실제 zeta: 채팅·입력창이 `frame.pingpong.ai` iframe 안 → 현재 manifest 로는 동작 안 함** (2026-12-03 확인)
 
 ## 다음 할 일
-1. 실제 zeta에서 입력창 구조(textarea/contenteditable), 값 반영, Enter 가로채기 순서 확인 (ROADMAP 1단계)
-2. zeta의 실제 서식 규칙에 맞게 미리보기 스타일 조정
+1. **사용자가 크롬에서 dist/ 다시 로드 → 실제 zeta 채팅방에서 확인**: `/` 팝업, 서식 버튼 줄 위치(zeta 아이콘·@ 선택 줄과 안 겹치는지), 전송 결과
+2. iframe 안 입력창이 textarea 가 아니면 `editor.ts` 수정
+3. `@캐릭터`/`@` 가 내 메시지에서 어떻게 보이는지 확인 후 미리보기 반영
+4. 브랜치 `feat/zeta-preview` 병합·push (사용자 결정)
 
 ## 열린 질문
 - (답 받음) 사용자가 zeta 서식 목록을 줌 → `memory/zeta-syntax.md`. 목적은 "미리보기를 zeta 화면과 똑같이" 로 확정. 구현 방식 논의 중
