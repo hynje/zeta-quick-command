@@ -1,0 +1,61 @@
+import { Command, DEFAULT_COMMANDS, expand, sanitize } from "../shared/commands";
+import { renderPreview } from "../shared/render";
+import { loadCommands, saveCommands } from "../shared/storage";
+
+const listEl = document.getElementById("list")!;
+const statusEl = document.getElementById("status")!;
+
+function addRow(c: Partial<Command>): void {
+  const row = document.createElement("div");
+  row.className = "row";
+  row.innerHTML =
+    '<input class="n" placeholder="이름">' +
+    '<input class="l" placeholder="설명">' +
+    '<input class="t" placeholder="템플릿 예: *{input}*">' +
+    '<button class="del" title="삭제">✕</button>' +
+    '<div></div><div></div><div class="pv"></div>';
+  const field = (cls: string) => row.querySelector<HTMLInputElement>(cls)!;
+  field(".n").value = c.name ?? "";
+  field(".l").value = c.label ?? "";
+  field(".t").value = c.template ?? "";
+  const pv = row.querySelector(".pv")!;
+  const refresh = () => (pv.innerHTML = renderPreview(expand(field(".t").value, "예시").text));
+  field(".t").addEventListener("input", refresh);
+  row.querySelector(".del")!.addEventListener("click", () => row.remove());
+  refresh();
+  listEl.appendChild(row);
+}
+
+function render(list: Command[]): void {
+  listEl.innerHTML = "";
+  list.forEach(addRow);
+}
+
+function collect(): Command[] {
+  return sanitize(
+    [...listEl.querySelectorAll(".row")].map((row) => ({
+      name: row.querySelector<HTMLInputElement>(".n")!.value,
+      label: row.querySelector<HTMLInputElement>(".l")!.value,
+      template: row.querySelector<HTMLInputElement>(".t")!.value,
+    })),
+  );
+}
+
+function flash(msg: string): void {
+  statusEl.textContent = msg;
+  setTimeout(() => (statusEl.textContent = ""), 1800);
+}
+
+document.getElementById("add")!.addEventListener("click", () => addRow({}));
+document.getElementById("reset")!.addEventListener("click", () => {
+  render(DEFAULT_COMMANDS);
+  flash("기본값을 불러왔습니다. 저장을 눌러 적용하세요.");
+});
+document.getElementById("save")!.addEventListener("click", async () => {
+  const list = collect();
+  await saveCommands(list);
+  render(list);
+  flash("저장했습니다 ✓");
+});
+
+loadCommands().then(render);

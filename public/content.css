@@ -1,0 +1,25 @@
+.zqc-panel {
+  position: fixed;
+  z-index: 2147483647;
+  display: none;
+  background: #1f1f24;
+  color: #eee;
+  border: 1px solid #3a3a44;
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .35);
+  font: 14px/1.5 -apple-system, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  overflow: hidden;
+}
+.zqc-panel.zqc-open { display: block; }
+.zqc-list { max-height: 200px; overflow-y: auto; padding: 4px; }
+.zqc-item { display: flex; gap: 10px; align-items: center; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+.zqc-item.zqc-active { background: #6b4dff; }
+.zqc-name { font-weight: 600; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.zqc-label { opacity: .75; font-size: 13px; }
+.zqc-preview { border-top: 1px solid #3a3a44; padding: 8px 12px; }
+.zqc-preview-title { font-size: 11px; opacity: .55; margin-bottom: 4px; }
+.zqc-preview-body { white-space: normal; word-break: break-word; }
+.zqc-hint { font-size: 11px; opacity: .5; padding: 4px 12px 8px; }
+.zqc-narr { color: #a9a9b3; font-style: italic; }
+.zqc-dlg { color: #fff; font-weight: 500; }
+.zqc-ooc { color: #8fd3ff; }
