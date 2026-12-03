@@ -31,3 +31,4 @@
 - 사용자 실사용 2차: InfoBox 삽입 후 버튼 줄이 커진 입력창을 가림 → ResizeObserver + rAF 재배치. 리뷰 사소한 개선도 처리(인용·목록 토글, ⋯ 바깥 클릭 닫기, InfoBox 아이콘, 속성 안 {{user}}, host_permissions 에서 pingpong 제거 — content script 만 쓰므로 불필요). matches 는 경로 변경 대비 `frame.pingpong.ai/*` 유지. 테스트 71개.
 - 사용자 2차 확인: InfoBox 후 버튼 줄 위치, 여러 줄, 인용·목록 토글, ⋯ 메뉴 닫기 모두 정상.
 - main 에 fast-forward 병합. push 는 도구 셸에 GitHub 인증이 없어 사용자에게 요청.
+- 사용자가 GitHub Desktop 으로 push 완료 (main == origin/main). 새 세션용으로 `memory/project.md` 전면 정리.

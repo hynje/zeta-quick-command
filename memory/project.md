@@ -1,62 +1,53 @@
 # 프로젝트 현황 — Zeta 빠른 명령어
 
-_마지막 갱신: 2026-12-03 (v0.2.0 작업)_
+_마지막 갱신: 2026-12-03 (v0.2.0 완료·push 끝)_
 
 ## 목표
 AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그램.
-대화 명령어를 빠르게 입력하고, 넣기 전에 결과를 미리 볼 수 있게 한다.
+`/명령어`와 서식 버튼으로 빠르게 입력하고, 보내기 전에 **zeta 화면과 똑같은 모양**으로 미리 본다.
 
-## 현재 버전: v0.2.0 (main 에 병합, 2026-12-03)
-- 미리보기: micromark + GFM (zeta 와 같은 라이브러리), InfoBox 카드, `{{user}}` 강조, 보라 말풍선 모양. `"대사"`·OOC 꾸밈 제거
-- 입력창 위 서식 버튼 줄 (`src/shared/format.ts` + `src/content/toolbar.ts`), `@`·`/` 중 숨김, 설정 `zqcSettings.toolbar`
-- manifest: `frame.pingpong.ai` + `all_frames` (zeta 채팅 iframe)
+## 현재 버전: v0.2.0 — `main` 에 병합, GitHub push 완료
+- **미리보기**: micromark + GFM (zeta 와 같은 라이브러리). InfoBox 카드(보드 아이콘, `라벨: 값`, `[이름]` 구역), `{{user}}` 강조(태그 속성 안은 제외), 보라 말풍선. 문단 안 엔터 = 줄바꿈. `"대사"`·OOC 꾸밈 없음.
+- **서식 버튼 줄**: 입력창 위, 채팅 iframe(`frame.pingpong.ai`)에서만 표시. B·I·S·H·─·❝·InfoBox + `⋯`(BI·확대·목록·칸·코드·{{user}}). 선택 감싸기(앞뒤 공백 제외), 줄 중간 펜스는 줄바꿈 보탬, H 순환, 인용·목록 토글. `@` 서술자 선택 중·`/` 팝업 중 숨김. 입력창 크기 변화(ResizeObserver) 따라 재배치. 설정 `zqcSettings.toolbar`로 끄기.
+- **`/` 팝업**: 기본 명령어 8개(act·say·both·think·ooc·time·scene·cont). 방향키 선택 자동 스크롤, 마우스는 실제로 움직일 때만 선택 변경.
+- **되돌리기**: textarea 는 `execCommand("insertText")` 로 바뀐 부분만 넣어 Ctrl/Cmd+Z 가능.
+- **manifest**: content script matches 에 `https://frame.pingpong.ai/*` + `all_frames`. host_permissions 는 zeta 도메인만.
 
-### v0.1.0 기능 (유지)
-- 입력창에 `/` 입력 → 명령어 목록 + 미리보기 팝업 (입력창 위에 표시)
-- ↑↓ 선택, Tab/Enter 적용(Enter로 메시지가 전송되지 않게 가로챔), Esc 닫기, 한글 조합 중엔 무시
-- 기본 명령어 8개
-  | 명령어 | 결과 |
-  |---|---|
-  | `/act 내용` | `*내용*` (행동/지문) |
-  | `/say 내용` | `"내용"` (대사) |
-  | `/both 내용` | `*내용* "▮"` (지문 + 대사, 커서가 따옴표 안) |
-  | `/think 내용` | `*('내용')*` (속마음) |
-  | `/ooc 내용` | `(OOC: 내용)` |
-  | `/time 내용` | `*시간이 흘러 내용.*` + 줄바꿈 |
-  | `/scene 내용` | `*[장면 전환: 내용]*` + 줄바꿈 |
-  | `/cont 내용` | `(OOC: 방금 장면을 자연스럽게 이어서 진행해 줘. 내용)` |
-- 템플릿 변수: `{input}` = 명령어 뒤 내용, `{cursor}` = 변환 후 커서 위치
-- 설정 페이지(툴바 아이콘/옵션): 명령어 추가·수정·삭제, 실시간 미리보기, 저장 시 열린 탭에 즉시 반영
-- 미리보기 서식: `*지문*` 회색 기울임, `"대사"` 강조, `(OOC: …)` 파랑
+## 실사용 확인 (사용자, 2026-12-03)
+- 실제 zeta 채팅방(iframe 안)에서 `/` 팝업·버튼 줄·서식 적용 정상. 발견된 문제(버튼 폭, 스크롤, 마우스/방향키, InfoBox 후 위치)는 모두 수정·재확인됨.
 
 ## 기술 구조
-- Manifest V3, 권한은 `storage` + zeta 도메인만
-- TypeScript + esbuild(`scripts/build.mjs`) → `dist/`, vitest(happy-dom) 테스트
-- 저장: `chrome.storage.sync` 키 `zqcCommands`
+- Manifest V3, TypeScript + esbuild(`scripts/build.mjs`, 배포는 minify) → `dist/`, vitest(happy-dom) 테스트 71개
+- 저장: `chrome.storage.sync` — `zqcCommands`(명령어), `zqcSettings`(`{ toolbar }`)
 - 주요 파일
-  - `src/shared/commands.ts` 기본 명령어, 템플릿 확장(`expand`), 정리(`sanitize`)
-  - `src/shared/render.ts` 미리보기 HTML (한 번에 토큰화해서 태그 속 따옴표 재치환 버그 방지)
-  - `src/content/token.ts` `/명령어 내용` 파싱 — 줄 시작·공백·기호 뒤의 `/`만 인식 (URL·분수·단어 중간 무시)
-  - `src/content/editor.ts` textarea/contenteditable 읽기·쓰기 (React 대응: 네이티브 setter + input 이벤트)
-  - `src/content/palette.ts` 팝업 UI, `src/content/index.ts` 이벤트 연결
-  - `src/options/index.ts` 설정 페이지
+  - `src/shared/render.ts` 미리보기 (micromark + 후처리: softBreaks, InfoBox, `{{user}}`)
+  - `src/shared/format.ts` 서식 버튼 순수 로직 `applyFormat`, `FORMAT_BUTTONS`
+  - `src/shared/commands.ts` 기본 명령어·`expand`·`sanitize`, `src/shared/storage.ts`
+  - `src/content/token.ts` `/명령어` 파싱, `isMentionAtCaret`
+  - `src/content/editor.ts` 입력창 읽기·쓰기, `isChatHost`
+  - `src/content/palette.ts` 팝업 UI, `src/content/toolbar.ts` 버튼 줄 UI(`toolbarBox`: left 12px, 오른쪽 170px 비움), `src/content/index.ts` 이벤트 연결
+  - `src/options/index.ts` + `public/options.html` 설정 페이지
+- 설계·계획 문서: `docs/superpowers/specs/2026-12-03-zeta-preview-design.md`, `docs/superpowers/plans/2026-12-03-zeta-preview.md`
+- zeta 서식 규칙 정리: `memory/zeta-syntax.md`, README "zeta 서식 문법"
+
+## zeta 사이트에 대해 알아낸 것
+- 채팅 목록·입력창은 교차 출처 iframe `https://frame.pingpong.ai/v1/index.html` 안 (직접 열면 403, 앱 내 브라우저로 내부 DOM 조회 불가 → 실제 확인은 사용자가 크롬에서)
+- 메시지 변환: micromark + GFM(`~한 개~` 취소선 허용)
+- `@` 입력 시 zeta 가 입력창 위에 서술자 선택 줄(내레이터·유저·캐릭터 칩)을 자체로 띄움. 입력창 위 오른쪽엔 zeta 아이콘 4개
+- CommonMark 규칙상 `**{{user}}**는` 처럼 닫는 `**` 앞이 기호·뒤가 글자면 볼드 안 됨 (zeta 도 동일할 것)
 
 ## 결정 사항
-- 프로젝트 위치: `~/Documents/zeta-quick-command`
-- git: GitHub 원격 `hynje/zeta-quick-command` 연결, push 완료 (2026-12-03, 사용자가 직접)
-- 버전은 `package.json` 하나로 관리 (빌드 시 manifest에 주입)
-- zeta 비공식 확장이므로 zeta 로고·상표 사용 안 함
+- 프로젝트 위치: `~/Documents/zeta-quick-command`, GitHub `hynje/zeta-quick-command`
+- **push 는 사용자가 GitHub Desktop 으로** — Claude 의 셸·사용자 터미널 모두 GitHub 인증 없음(`gh` 미설치)
+- 버전은 `package.json` 하나로 관리, zeta 로고·상표 사용 안 함
+- 사용자 확인 방법: `npm run build` → `chrome://extensions` 에서 ↻ → zeta 탭 새로고침
 
-## 검증 상태
-- 단위 테스트 14개 통과, 타입체크·빌드 통과
-- 빌드된 확장을 Chromium에 실제 로드해 목업 페이지(zeta-ai.io URL로 가장)에서 동작 확인
-- **실제 zeta: 채팅·입력창이 `frame.pingpong.ai` iframe 안 → 현재 manifest 로는 동작 안 함** (2026-12-03 확인)
-
-## 다음 할 일
-1. (완료 2026-12-03) 실제 zeta 채팅방에서 팝업·버튼 줄 동작 확인, 발견 3건 수정 — 수정본 재확인 필요
-2. iframe 안 입력창이 textarea 가 아니면 `editor.ts` 수정
-3. `@캐릭터`/`@` 가 내 메시지에서 어떻게 보이는지 확인 후 미리보기 반영
-4. (완료) main 병합 — push 는 사용자 터미널에서 (도구 셸엔 GitHub 인증 없음)
+## 다음 할 일 (후보)
+1. 입력창이 textarea 인지 확정(지금 동작으로 보아 textarea 로 추정). contenteditable 이면 선택 감싸기 미지원
+2. `@캐릭터`/`@` 가 내 메시지에서 어떻게 보이는지 확인 후 미리보기 반영
+3. ROADMAP 1단계 남은 것: Enter 가로채기 순서, SPA 이동·모바일 폭 팝업 위치
+4. ROADMAP 2단계 이후 (전체 미리보기 토글, `Ctrl+/` 팔레트, 별칭 등)
+5. 정리: 병합 끝난 로컬 브랜치 `feat/zeta-preview` 삭제 가능
 
 ## 열린 질문
-- (답 받음) 사용자가 zeta 서식 목록을 줌 → `memory/zeta-syntax.md`. 목적은 "미리보기를 zeta 화면과 똑같이" 로 확정. 구현 방식 논의 중
+- 없음
