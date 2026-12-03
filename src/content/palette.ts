@@ -16,7 +16,7 @@ export class Palette {
     this.root.className = "zqc-panel";
     this.root.innerHTML =
       '<div class="zqc-list"></div>' +
-      '<div class="zqc-preview"><div class="zqc-preview-title">미리보기</div><div class="zqc-preview-body"></div></div>' +
+      '<div class="zqc-preview"><div class="zqc-preview-title">미리보기</div><div class="zqc-preview-body zqc-bubble"></div></div>' +
       '<div class="zqc-hint">↑↓ 선택 · Tab/Enter 적용 · Esc 닫기</div>';
     this.list = this.root.querySelector(".zqc-list")!;
     this.preview = this.root.querySelector(".zqc-preview-body")!;

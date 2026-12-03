@@ -13,7 +13,7 @@ function addRow(c: Partial<Command>): void {
     '<input class="l" placeholder="설명">' +
     '<input class="t" placeholder="템플릿 예: *{input}*">' +
     '<button class="del" title="삭제">✕</button>' +
-    '<div></div><div></div><div class="pv"></div>';
+    '<div></div><div></div><div class="pv zqc-bubble"></div>';
   const field = (cls: string) => row.querySelector<HTMLInputElement>(cls)!;
   field(".n").value = c.name ?? "";
   field(".l").value = c.label ?? "";
