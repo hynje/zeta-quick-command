@@ -48,3 +48,4 @@
 ## 2026-12-04
 - 사용자 질문: CLAUDE.md 를 git 에 올리나 → 공유용은 올리고 개인용은 제외. `.gitignore` 에 `CLAUDE.local.md`·`.claude/settings.local.json` 추가, 커밋·push(`f2d3505`, Claude 가 gh 로 직접).
 - 새 세션용으로 `memory/project.md` 정리(다음 할 일 0번 = 실제 zeta 확인 결과 묻기).
+- 사용자 요청으로 코드 동작 순서 설명(타입스크립트 모르는 사용자용), 6단계(서식·이모지 버튼) 상세 설명. 읽다가 `applyFormat` 의 선택 처리 문제 3건 발견(구분선이 선택 글 삭제, 인용·목록·제목 여러 줄 중 첫 줄만, 확대만 방식 다름) → 사용자 "나중에 고치게" → `project.md` 다음 할 일 0-1 에 기록.
