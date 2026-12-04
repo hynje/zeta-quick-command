@@ -44,3 +44,7 @@
 - `feat/emoji-palette` → `main` fast-forward 병합(사용자 요청). check 통과. push 는 사용자(GitHub Desktop).
 - 로컬 브랜치 `feat/emoji-palette` 삭제(사용자 요청).
 - `gh` 설치(brew), 사용자가 `gh auth login` 완료 → 이후 Claude 가 push 가능. main push·원격 `feat/emoji-palette` 삭제는 사용자가 먼저 해 둠.
+
+## 2026-12-04
+- 사용자 질문: CLAUDE.md 를 git 에 올리나 → 공유용은 올리고 개인용은 제외. `.gitignore` 에 `CLAUDE.local.md`·`.claude/settings.local.json` 추가, 커밋·push(`f2d3505`, Claude 가 gh 로 직접).
+- 새 세션용으로 `memory/project.md` 정리(다음 할 일 0번 = 실제 zeta 확인 결과 묻기).

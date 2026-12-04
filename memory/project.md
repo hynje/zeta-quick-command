@@ -1,6 +1,6 @@
 # 프로젝트 현황 — Zeta 빠른 명령어
 
-_마지막 갱신: 2026-12-03 (v0.3.0 main 병합·push 완료)_
+_마지막 갱신: 2026-12-04 (v0.3.0 main 병합·push 완료, 작업 트리 깨끗함)_
 
 ## 목표
 AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그램.
@@ -43,9 +43,11 @@ AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그�
 - **push**: 2026-12-03 부터 `gh`(brew 설치) 로그인 완료(계정 hynje, git 자격 증명도 gh) → Claude 가 셸에서 `git push` 가능. 사용자는 GitHub Desktop 도 씀
 - 버전은 `package.json` 하나로 관리, zeta 로고·상표 사용 안 함
 - 사용자 확인 방법: `npm run build` → `chrome://extensions` 에서 ↻ → zeta 탭 새로고침
+- `CLAUDE.md` 는 git 에 올림. 개인용 `CLAUDE.local.md`·`.claude/settings.local.json` 은 `.gitignore` 에 등록(2026-12-04)
+- 기존 사용자의 저장된 명령어 목록엔 `/both` 가 남을 수 있음 → 설정에서 **기본값으로** → **저장** 안내(README 에도 있음)
 
 ## 다음 할 일 (후보)
-0. v0.3.0 — `main` 에 병합 완료(테스트 85개). 남은 것: 실제 zeta 에서 이모지 페이지·커서·버튼 구성 확인.
+0. **새 세션 첫 할 일**: 사용자에게 실제 zeta 확인 결과 묻기 — 이모지 페이지 전환·입력, `/act` 내용 없이 적용 시 커서가 `*|*` 가운데, 버튼 줄 고정 8개(B I S H ─ ❝ BI 확대) + ⋯(목록·칸·```). 문제 있으면 수정, 없으면 아래 후보 중 선택.
 1. 입력창이 textarea 인지 확정(지금 동작으로 보아 textarea 로 추정). contenteditable 이면 선택 감싸기 미지원
 2. `@캐릭터`/`@` 가 내 메시지에서 어떻게 보이는지 확인 후 미리보기 반영
 3. ROADMAP 1단계 남은 것: Enter 가로채기 순서, SPA 이동·모바일 폭 팝업 위치
