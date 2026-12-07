@@ -1,6 +1,6 @@
 {
   "name": "zeta-quick-command",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "description": "zeta 채팅창에서 /명령어로 지문·대사·OOC 등을 빠르게 입력하고 미리 보는 크롬 확장 프로그램",
   "type": "module",
