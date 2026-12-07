@@ -15,8 +15,8 @@ zeta(zeta-ai.io) 채팅창에서 `/명령어`·서식 버튼·이모지 버튼�
 
 ### 릴리스에서 받기 (빌드 필요 없음)
 1. [Releases](https://github.com/hynje/zeta-quick-command/releases/latest) 에서 `zeta-quick-command-v<버전>.zip` 을 내려받아 압축을 풉니다.
-2. 크롬에서 `chrome://extensions` → 오른쪽 위 **개발자 모드** 켜기
-3. **압축해제된 확장 프로그램을 로드합니다** → 압축을 푼 폴더 선택 (`manifest.json` 이 바로 들어 있는 폴더)
+2. 크롬에서 `chrome://extensions` → 오른쪽 위 **개발자 모드**(Developer mode) 켜기
+3. **압축해제된 확장 프로그램을 로드합니다**(Load unpacked) → 압축을 푼 폴더 선택 (`manifest.json` 이 바로 들어 있는 폴더)
 4. zeta 탭을 새로고침
 
 업데이트할 때: 새 zip 을 같은 폴더에 덮어 풀고 → `chrome://extensions` 에서 확장 카드의 새로고침(↻) → zeta 탭 새로고침. 폴더를 지우거나 옮기면 확장이 사라지니 그대로 두세요.
