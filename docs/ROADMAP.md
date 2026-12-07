@@ -1,6 +1,6 @@
 # 로드맵
 
-## 현재 상태 — v0.3.0
+## 현재 상태 — v0.3.1
 - [x] `/명령어` 입력 시 목록 + 미리보기 팝업
 - [x] 지문·대사·OOC 등 기본 명령어 7개(v0.3.0 에서 `/both` 제거), `{input}` / `{cursor}` 템플릿
 - [x] Tab/Enter 적용 시 메시지 전송 막기, 한글 입력(IME) 조합 중엔 무시
@@ -35,6 +35,7 @@
 ## 4단계 — 배포
 - [ ] 아이콘(16/32/48/128) 제작 → `public/icons/`, manifest 에 등록
 - [ ] 개인정보처리방침 페이지 (저장 데이터: 명령어 목록뿐, chrome.storage.sync)
+- [x] GitHub 릴리스로 zip 배포 (v0.3.1 부터, 빌드 없이 설치 가능)
 - [ ] 크롬 웹 스토어 등록: 스크린샷, 설명, `npm run zip` 결과 업로드
 - [ ] GitHub Actions: PR 마다 `npm run check`, 태그 시 release zip 첨부
 

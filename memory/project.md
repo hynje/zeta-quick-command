@@ -1,12 +1,12 @@
 # 프로젝트 현황 — Zeta 빠른 명령어
 
-_마지막 갱신: 2026-12-07 (선택 처리·버튼 줄 폭 수정, 사용자 확인 후 커밋 — 미출시, push 안 함)_
+_마지막 갱신: 2026-12-07 (v0.3.1 릴리스, 설명서 초안 작성)_
 
 ## 목표
 AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그램.
 `/명령어`와 서식 버튼으로 빠르게 입력하고, 보내기 전에 **zeta 화면과 똑같은 모양**으로 미리 본다.
 
-## 현재 버전: v0.3.0 — `main` 에 병합, GitHub push 완료
+## 현재 버전: v0.3.1 — GitHub 릴리스(zip 첨부)로 배포, 빌드 없이 설치 가능
 - **미리보기**: micromark + GFM (zeta 와 같은 라이브러리). InfoBox 카드(보드 아이콘, `라벨: 값`, `[이름]` 구역), `{{user}}` 강조(태그 속성 안은 제외), 보라 말풍선. 문단 안 엔터 = 줄바꿈. `"대사"`·OOC 꾸밈 없음.
 - **(v0.3.0) 이모지 페이지**: 버튼 줄 맨 오른쪽 SVG 아이콘(웃는 얼굴 → 이모지, 밑줄 친 A → 서식)으로 서식↔이모지 전환(`Toolbar.page`, 탭 안 메모리). 이모지는 `zqcSettings.emojis`(없으면 `DEFAULT_EMOJIS` 11개), 설정 페이지에서 편집. `src/shared/emoji.ts`(`insertAtSelection`·`parseEmojis`·`sanitizeEmojis`, Intl.Segmenter → tsconfig lib 에 `ES2022.Intl`). `onPick` 은 `{type:"format"|"emoji"}`.
 - **서식 버튼 줄**: 입력창 위, 채팅 iframe(`frame.pingpong.ai`)에서만 표시. (v0.3.0) B·I·S·H·─·❝·BI·확대 + `⋯`(목록·칸·```). InfoBox·`{{user}}` 버튼은 사용자 요청으로 제거(미리보기 렌더링은 유지). 선택 감싸기(앞뒤 공백 제외), 줄 중간 펜스는 줄바꿈 보탬, H 순환, 인용·목록 토글. `@` 서술자 선택 중·`/` 팝업 중 숨김. 입력창 크기 변화(ResizeObserver) 따라 재배치. 설정 `zqcSettings.toolbar`로 끄기.
@@ -39,6 +39,8 @@ AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그�
 - CommonMark 규칙상 `**{{user}}**는` 처럼 닫는 `**` 앞이 기호·뒤가 글자면 볼드 안 됨 (zeta 도 동일할 것)
 
 ## 결정 사항
+- 배포: `npm run zip` → `release/*.zip` 을 GitHub 릴리스(태그 `v<버전>`)에 첨부. `dist/` 는 git 에 올리지 않음(2026-12-07 사용자 결정)
+- 설명서: Claude Docs 문서 https://claude.ai/artifact/KqA57KfepvTPm7F2Cw1VzK (사진 6장 자리 표시, 사용자가 사진 제공 예정)
 - 프로젝트 위치: `~/Documents/zeta-quick-command`, GitHub `hynje/zeta-quick-command`
 - **push**: 2026-12-03 부터 `gh`(brew 설치) 로그인 완료(계정 hynje, git 자격 증명도 gh) → Claude 가 셸에서 `git push` 가능. 사용자는 GitHub Desktop 도 씀
 - 버전은 `package.json` 하나로 관리, zeta 로고·상표 사용 안 함

@@ -11,18 +11,24 @@ zeta(zeta-ai.io) 채팅창에서 `/명령어`·서식 버튼·이모지 버튼�
 
 ## 설치
 
-웹 스토어 등록 전이라 직접 빌드해서 넣습니다. (Node.js 18 이상 필요)
+웹 스토어 등록 전이라 크롬의 개발자 모드로 직접 넣습니다.
+
+### 릴리스에서 받기 (빌드 필요 없음)
+1. [Releases](https://github.com/hynje/zeta-quick-command/releases/latest) 에서 `zeta-quick-command-v<버전>.zip` 을 내려받아 압축을 풉니다.
+2. 크롬에서 `chrome://extensions` → 오른쪽 위 **개발자 모드** 켜기
+3. **압축해제된 확장 프로그램을 로드합니다** → 압축을 푼 폴더 선택 (`manifest.json` 이 바로 들어 있는 폴더)
+4. zeta 탭을 새로고침
+
+업데이트할 때: 새 zip 을 같은 폴더에 덮어 풀고 → `chrome://extensions` 에서 확장 카드의 새로고침(↻) → zeta 탭 새로고침. 폴더를 지우거나 옮기면 확장이 사라지니 그대로 두세요.
+
+### 소스에서 직접 빌드 (Node.js 18 이상)
 
 ```bash
 npm install
 npm run build
 ```
 
-1. 크롬에서 `chrome://extensions` → 오른쪽 위 **개발자 모드** 켜기
-2. **압축해제된 확장 프로그램을 로드합니다** → 이 폴더의 `dist/` 선택
-3. zeta 탭을 새로고침
-
-업데이트할 때: `npm run build` → `chrome://extensions` 에서 확장 카드의 새로고침(↻) → zeta 탭 새로고침
+위 2~4번과 같이 하되, 폴더는 이 저장소의 `dist/` 를 고릅니다. 업데이트할 때는 `npm run build` 후 새로고침(↻).
 
 ## 사용법
 
