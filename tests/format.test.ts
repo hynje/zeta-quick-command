@@ -65,3 +65,39 @@ describe("applyFormat — 인용·목록 토글", () => {
   it("이미 인용인 줄은 해제", () => expect(applyFormat(">가", 1, 1, "quote").text).toBe("가"));
   it("이미 목록인 줄은 해제", () => expect(applyFormat("* 가", 2, 2, "list").text).toBe("가"));
 });
+
+describe("applyFormat — 선택 영역 (선택한 글은 지우지 않는다)", () => {
+  it("구분선은 선택 글 뒤에 넣고 선택은 그대로", () =>
+    expect(applyFormat("가나다", 0, 2, "divider")).toEqual({ text: "가나\n\n***\n\n다", selStart: 0, selEnd: 2 }));
+  it("확대체도 선택은 그대로 두고 선택 끝 줄 다음에 ---", () =>
+    expect(applyFormat("가\n나\n다", 0, 3, "enlarge")).toEqual({ text: "가\n나\n---\n다", selStart: 0, selEnd: 3 }));
+  it("확대체: 줄 끝 줄바꿈까지 선택(세 번 클릭)해도 그 줄 다음에", () =>
+    expect(applyFormat("가\n나", 0, 2, "enlarge").text).toBe("가\n---\n나"));
+
+  it("인용: 선택에 걸친 모든 줄에 붙고, 선택은 같은 글자를 감싼다", () =>
+    expect(applyFormat("가\n나\n다", 0, 3, "quote")).toEqual({ text: ">가\n>나\n다", selStart: 1, selEnd: 5 }));
+  it("인용: 모든 줄이 이미 인용이면 해제", () =>
+    expect(applyFormat(">가\n>나", 0, 5, "quote").text).toBe("가\n나"));
+  it("인용: 일부만 인용이면 안 붙은 줄에만 붙인다", () =>
+    expect(applyFormat(">가\n나", 0, 4, "quote").text).toBe(">가\n>나"));
+  it("목록: 빈 줄은 건너뛴다", () =>
+    expect(applyFormat("가\n\n나", 0, 4, "list").text).toBe("* 가\n\n* 나"));
+  it("목록: 모든 줄이 목록이면 해제", () =>
+    expect(applyFormat("* 가\n* 나", 0, 7, "list").text).toBe("가\n나"));
+  it("선택 끝이 다음 줄 맨 앞이면 그 줄은 제외", () =>
+    expect(applyFormat("가\n나\n다", 0, 4, "list").text).toBe("* 가\n* 나\n다"));
+
+  it("제목: 첫 줄의 다음 단계로 모든 줄을 맞춘다", () => {
+    expect(applyFormat("가\n## 나", 0, 6, "heading").text).toBe("# 가\n# 나");
+    expect(applyFormat("# 가\n나", 0, 5, "heading").text).toBe("## 가\n## 나");
+    expect(applyFormat("### 가\n# 나", 0, 9, "heading").text).toBe("가\n나");
+  });
+});
+
+describe("applyFormat — 빈 줄에서 커서만", () => {
+  it("빈 입력창에서도 목록·인용·제목이 붙는다", () => {
+    expect(applyFormat("", 0, 0, "list")).toEqual({ text: "* ", selStart: 2, selEnd: 2 });
+    expect(applyFormat("", 0, 0, "quote").text).toBe(">");
+    expect(applyFormat("가\n", 2, 2, "heading").text).toBe("가\n# ");
+  });
+});
