@@ -41,7 +41,7 @@ AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그�
 
 ## 결정 사항
 - 배포: `npm run zip` → `release/*.zip` 을 GitHub 릴리스(태그 `v<버전>`)에 첨부. `dist/` 는 git 에 올리지 않음(2026-12-07 사용자 결정)
-- 설명서: Claude Docs 문서 https://claude.ai/artifact/KqA57KfepvTPm7F2Cw1VzK (사진 5장 넣음, 사진 4(InfoBox 미리보기)는 버튼 제거로 뺌)
+- 설명서: Claude Docs 문서 https://claude.ai/artifact/KqA57KfepvTPm7F2Cw1VzK (v0.3.2 기준, 사진 7장)
 - 프로젝트 위치: `~/Documents/zeta-quick-command`, GitHub `hynje/zeta-quick-command`
 - **push**: 2026-12-03 부터 `gh`(brew 설치) 로그인 완료(계정 hynje, git 자격 증명도 gh) → Claude 가 셸에서 `git push` 가능. 사용자는 GitHub Desktop 도 씀
 - 버전은 `package.json` 하나로 관리, zeta 로고·상표 사용 안 함
@@ -51,8 +51,8 @@ AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그�
 
 ## 다음 할 일 (후보)
 00. ~~`/명령어` 두 단계~~ — 2026-12-07 사용자 실제 zeta 확인 완료, 사용자가 커밋·push(`8edd41e`). v0.3.2 로 릴리스함(https://github.com/hynje/zeta-quick-command/releases/tag/v0.3.2). 설명서 /명령어 사용법·수정 과정 표 갱신함. 설명서 /명령어 사진을 고르기·변환 두 장으로 교체함. 미리보기 항목 사진도 새 문구(Tab/Enter 변환) 사진으로 교체 — 설명서 사진 모두 최신.
-0-0. **설명서 v0.3.2 반영 필요**: 수정 과정 표의 "미출시" 행 → v0.3.2, 설치 항목 zip 이름이 버전을 적고 있으면 갱신. 사용자에게 물어보기.
-0-1. **설명서**(Claude Docs, https://claude.ai/artifact/KqA57KfepvTPm7F2Cw1VzK): 초안 완성·사진 6장 배치. 사용자 검토·추가 수정 요청 대기. 사진: 소개=버튼 줄, 설치=extensions 위쪽 줄, /명령어=목록 팝업, 미리보기=`/think 속마음 입니다.`(사용자 지정), 이모지=⋯ 메뉴, 설정=설정 페이지. 원본 캡처는 대화 첨부(이미지)였고 잘라낸 PNG 는 scratchpad(휘발).
+0-0. ~~설명서 v0.3.2 반영~~ — 2026-12-07 완료(현재 버전·설치 zip 이름·수정 과정 문장·표 0.3.2).
+0-1. **설명서**(Claude Docs, https://claude.ai/artifact/KqA57KfepvTPm7F2Cw1VzK): v0.3.2 기준 최신. 사용자 검토·추가 수정 요청 대기. 사진: 소개=버튼 줄, 설치=extensions 위쪽 줄, /명령어=고르기·변환 단계 2장, 미리보기=`/think 속마음 입니다.`(새 문구), 이모지=⋯ 메뉴, 설정=설정 페이지. 새 버전마다 현재 버전·설치 zip 이름·수정 과정 표 갱신. 원본 캡처는 대화 첨부(이미지)였고 잘라낸 PNG 는 scratchpad(휘발).
 1. 입력창이 textarea 인지 확정(지금 동작으로 보아 textarea 로 추정). contenteditable 이면 선택 감싸기 미지원
 2. `@캐릭터`/`@` 가 내 메시지에서 어떻게 보이는지 확인 후 미리보기 반영
 3. ROADMAP 1단계 남은 것: Enter 가로채기 순서, SPA 이동·모바일 폭 팝업 위치
