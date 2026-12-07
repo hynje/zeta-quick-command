@@ -58,3 +58,4 @@
 - 사용자 요청: 설명서(기획 의도·수정 과정 포함) 초안 → Claude Docs 문서로 작성 https://claude.ai/artifact/KqA57KfepvTPm7F2Cw1VzK . 사진 6장 자리 표시, 만든 계기 문장은 사용자 확인 필요.
 - 사용자 질문: dist 만 받으면 되나 → dist 는 gitignore 라 GitHub 에 없음. GitHub 릴리스로 zip 배포 결정. v0.3.1 로 올리고 README 설치를 릴리스/직접 빌드 두 갈래로. 태그 v0.3.1, 릴리스 생성.
 - 설명서에 사용자 사진 5장(브라우저 탭·광고 잘라냄) 넣음. 사진 4 자리 삭제, 미리보기 설명에 "InfoBox·{{user}} 버튼은 v0.3.0 에서 없앰, 미리보기 표시만 유지" 추가.
+- 설명서 사진 조정: 미리보기 항목에 사용자 새 사진(`/think 속마음 입니다.`), /명령어 항목은 원래 목록 사진. README 설치에 영문 버튼 이름(Developer mode, Load unpacked) 추가·커밋(`f53f314`). 사용자 요청으로 여기까지 정리 — push 는 안 함.
