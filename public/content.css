@@ -46,13 +46,13 @@
 
 /* 입력창 위 서식 바로가기 버튼 줄 */
 .zqc-toolbar {
-  position: fixed; z-index: 2147483646; display: none; flex-wrap: nowrap; gap: 4px; padding: 4px;
+  position: fixed; z-index: 2147483646; display: none; flex-wrap: nowrap; gap: 2px; padding: 4px;
   background: #1f1f24; border: 1px solid #3a3a44; border-radius: 10px; box-shadow: 0 4px 16px rgba(0, 0, 0, .3);
   font: 13px/1 -apple-system, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 .zqc-toolbar.zqc-open { display: flex; }
 .zqc-tb-btn {
-  flex: none; min-width: 28px; height: 28px; padding: 0 6px; border: 0; border-radius: 6px;
+  flex: none; min-width: 26px; height: 28px; padding: 0 5px; border: 0; border-radius: 6px;
   background: transparent; color: #eee; font: inherit; cursor: pointer;
 }
 .zqc-tb-btn:hover { background: #3a3a44; }
@@ -65,7 +65,7 @@
 }
 .zqc-tb-menu.zqc-open { display: flex; }
 .zqc-tb-menu .zqc-tb-btn { text-align: left; }
-.zqc-tb-bar { display: flex; gap: 4px; min-width: 0; }
+.zqc-tb-bar { display: flex; gap: 2px; min-width: 0; }
 /* 이모지 페이지: 글자를 조금 키우되 버튼 줄 높이는 그대로 */
 .zqc-tb-emoji { width: 28px; padding: 0; font-size: 16px; line-height: 28px; text-align: center; }
 .zqc-tb-menu.zqc-tb-grid { flex-direction: row; flex-wrap: wrap; max-width: 196px; }

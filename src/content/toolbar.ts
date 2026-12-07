@@ -3,8 +3,13 @@ import { FORMAT_BUTTONS, FormatKind } from "../shared/format";
 import { DEFAULT_EMOJIS } from "../shared/emoji";
 import { escapeHtml } from "../shared/render";
 
-/** 입력창 오른쪽 위 zeta 아이콘 4개(신고·수정·마법봉·되돌리기) 자리 — 2026-12-03 실제 화면 기준 */
-const RIGHT_RESERVED = 170;
+/**
+ * 입력창 오른쪽 위 zeta 아이콘 4개(신고·수정·마법봉·되돌리기) 자리.
+ * 2026-12-07 실제 화면(채팅 폭 485px) 캡처 기준: 아이콘 줄이 오른쪽 끝에서 156px 차지 + 여유 6px
+ */
+const RIGHT_RESERVED = 162;
+/** 버튼 사이 간격 (content.css 의 gap 과 같게) */
+const GAP = 2;
 const LEFT = 12;
 
 /**
@@ -161,13 +166,15 @@ export class Toolbar {
     const menuBtns = [...this.more.querySelectorAll<HTMLElement>(".zqc-tb-btn")];
     barBtns.forEach((b) => (b.style.display = ""));
     // ⋯ 와 페이지 전환 버튼은 항상 보이게 자리를 먼저 뺀다
+    // (그 둘 + 앞 간격 2개 + 버튼 줄 안쪽 여백 4px×2 + 테두리 1px×2)
     const moreBtn = this.root.querySelector<HTMLElement>(".zqc-tb-more")!;
     moreBtn.style.display = "";
-    const reserved = moreBtn.offsetWidth + this.pageBtn.offsetWidth + 20;
-    let used = 0;
+    const reserved = moreBtn.offsetWidth + this.pageBtn.offsetWidth + GAP * 2 + 10;
+    // 버튼 n 개의 폭 = 버튼 폭 합 + 간격 (n-1) 개
+    let used = -GAP;
     const shown = new Set<string>();
     for (const b of barBtns) {
-      used += b.offsetWidth + 4;
+      used += b.offsetWidth + GAP;
       if (used > maxWidth - reserved) b.style.display = "none";
       else shown.add(b.dataset.i!);
     }

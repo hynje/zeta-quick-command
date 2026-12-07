@@ -1,6 +1,6 @@
 # 프로젝트 현황 — Zeta 빠른 명령어
 
-_마지막 갱신: 2026-12-04 (서식 버튼 선택 처리 문제 3건을 다음 할 일 0-1 로 기록)_
+_마지막 갱신: 2026-12-07 (선택 처리·버튼 줄 폭 수정, 사용자 확인 후 커밋 — 미출시, push 안 함)_
 
 ## 목표
 AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그램.
@@ -27,7 +27,7 @@ AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그�
   - `src/shared/commands.ts` 기본 명령어·`expand`·`sanitize`, `src/shared/storage.ts`
   - `src/content/token.ts` `/명령어` 파싱, `isMentionAtCaret`
   - `src/content/editor.ts` 입력창 읽기·쓰기, `isChatHost`
-  - `src/content/palette.ts` 팝업 UI, `src/content/toolbar.ts` 버튼 줄 UI(`toolbarBox`: left 12px, 오른쪽 170px 비움), `src/content/index.ts` 이벤트 연결
+  - `src/content/palette.ts` 팝업 UI, `src/content/toolbar.ts` 버튼 줄 UI(`toolbarBox`: left 12px, 오른쪽 162px 비움), `src/content/index.ts` 이벤트 연결
   - `src/options/index.ts` + `public/options.html` 설정 페이지
 - 설계·계획 문서: `docs/superpowers/specs/2026-12-03-zeta-preview-design.md`, `docs/superpowers/plans/2026-12-03-zeta-preview.md`
 - zeta 서식 규칙 정리: `memory/zeta-syntax.md`, README "zeta 서식 문법"
@@ -47,11 +47,8 @@ AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그�
 - 기존 사용자의 저장된 명령어 목록엔 `/both` 가 남을 수 있음 → 설정에서 **기본값으로** → **저장** 안내(README 에도 있음)
 
 ## 다음 할 일 (후보)
-0. **새 세션 첫 할 일**: 사용자에게 실제 zeta 확인 결과 묻기 — 이모지 페이지 전환·입력, `/act` 내용 없이 적용 시 커서가 `*|*` 가운데, 버튼 줄 고정 8개(B I S H ─ ❝ BI 확대) + ⋯(목록·칸·```). 문제 있으면 수정, 없으면 아래 후보 중 선택.
-0-1. **서식 버튼의 선택 영역 처리 고치기** (2026-12-04 코드 읽다 발견, 사용자 "나중에 고치게" 결정). 모두 `src/shared/format.ts` `applyFormat`, 테스트는 `tests/format.test.ts` — 지금 테스트는 전부 커서만 있는 경우(선택 없음)라 아래 경우는 테스트도 없음.
-   - **구분선(─)이 선택한 글을 지움**: `insert(text, s, e, "\n\n***\n\n")` 이 선택 영역을 바꿔치기. → 선택 글 뒤(e)에 넣도록.
-   - **인용(❝)·목록(•)·제목(H)이 여러 줄 선택 시 첫 줄에만 적용**: `linePrefix` 가 s 가 있는 줄 하나만 처리. → 선택에 걸친 줄마다 적용(토글은 모든 줄이 이미 붙어 있으면 해제 등 규칙 정하기, 제목 순환은 어떻게 할지 사용자에게 확인).
-   - **확대**는 선택 끝 줄 다음에 `---` 를 붙이고 선택은 지우지 않음 — 위 둘과 선택 처리 방식이 제각각이니 고칠 때 일관된 규칙(선택 글은 지우지 않는다)으로 맞추기.
+0. **버튼 줄 고정 버튼이 실제 zeta 에서 6개만 보이던 문제** — 2026-12-07 수정·사용자 실제 zeta 확인 완료·커밋(main, push 안 함). 사용자 캡처 기준 채팅 폭 485px, zeta 아이콘 줄이 오른쪽 끝에서 156px → `RIGHT_RESERVED` 170→162, 버튼 간격 2px·최소 폭 26px, `fit` 계산을 실제 여백에 맞춤. 로컬 측정: 470px 이상이면 8개, 485px 에서 버튼 줄 끝과 아이콘 사이 23px. 
+0-1. ~~서식 버튼 선택 영역 처리~~ — 2026-12-07 수정 완료(테스트 96개, check 통과, 사용자 실제 zeta 확인 완료, 커밋(main, push 안 함)). 규칙: 선택 글은 지우지 않음(구분선·확대는 선택 뒤에 넣고 선택 유지), 제목·인용·목록은 선택에 걸친 줄마다(여러 줄이면 빈 줄 건너뜀, 선택 끝이 다음 줄 맨 앞이면 그 줄 제외), 제목은 첫 줄의 다음 단계로 모든 줄 통일(사용자 결정), 인용·목록은 모두 붙어 있으면 해제.
 1. 입력창이 textarea 인지 확정(지금 동작으로 보아 textarea 로 추정). contenteditable 이면 선택 감싸기 미지원
 2. `@캐릭터`/`@` 가 내 메시지에서 어떻게 보이는지 확인 후 미리보기 반영
 3. ROADMAP 1단계 남은 것: Enter 가로채기 순서, SPA 이동·모바일 폭 팝업 위치

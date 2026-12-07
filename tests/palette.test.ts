@@ -40,7 +40,7 @@ describe("Palette", () => {
 });
 
 describe("toolbarBox", () => {
-  it("채팅 프레임 왼쪽 끝에 붙고, 오른쪽 zeta 아이콘 자리(170px)를 비운다", () =>
-    expect(toolbarBox(480)).toEqual({ left: 12, maxWidth: 298 }));
+  it("채팅 프레임 왼쪽 끝에 붙고, 오른쪽 zeta 아이콘 자리(162px)를 비운다", () =>
+    expect(toolbarBox(480)).toEqual({ left: 12, maxWidth: 306 }));
   it("아주 좁아도 최소 폭 120", () => expect(toolbarBox(200).maxWidth).toBe(120));
 });
