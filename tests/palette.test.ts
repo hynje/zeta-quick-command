@@ -39,6 +39,25 @@ describe("Palette", () => {
   });
 });
 
+describe("Palette 안내 문구", () => {
+  const hint = (p: Palette) => p.root.querySelector(".zqc-hint")!.textContent;
+
+  it("이름 단계: 고르기 안내", () => {
+    HTMLElement.prototype.scrollIntoView = () => {};
+    const p = new Palette();
+    p.show(DEFAULT_COMMANDS, "", true, "name");
+    expect(hint(p)).toContain("Tab/Enter 고르기");
+  });
+
+  it("내용 단계: 변환 안내", () => {
+    HTMLElement.prototype.scrollIntoView = () => {};
+    const p = new Palette();
+    p.show(DEFAULT_COMMANDS.slice(0, 1), "미소", true, "input");
+    expect(hint(p)).toContain("Tab/Enter 변환");
+    expect(hint(p)).not.toContain("↑↓");
+  });
+});
+
 describe("toolbarBox", () => {
   it("채팅 프레임 왼쪽 끝에 붙고, 오른쪽 zeta 아이콘 자리(162px)를 비운다", () =>
     expect(toolbarBox(480)).toEqual({ left: 12, maxWidth: 306 }));

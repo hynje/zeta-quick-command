@@ -43,3 +43,19 @@ export function matchCommands(commands: Command[], tok: Token): Command[] {
 export function isMentionAtCaret(text: string, caret: number): boolean {
   return /(^|\s)@\S*$/.test(text.slice(0, caret));
 }
+
+/**
+ * Tab/Enter 로 고른 명령어를 바로 변환하지 않고 이름만 완성해야 하는지.
+ * 이름 입력 중(공백 전)이고 내용 자리({input})가 있는 명령어면 이름만 완성 → 내용을 쓰며 미리보기.
+ */
+export function shouldComplete(tok: Token, command: Command): boolean {
+  return !tok.nameDone && command.template.includes("{input}");
+}
+
+/** 토큰을 `/이름 ` 으로 바꾼다. 커서는 공백 뒤, 커서 바로 뒤에 이미 공백이 있으면 그 공백을 쓴다 */
+export function completeName(text: string, tok: Token, name: string): { text: string; caret: number } {
+  const before = text.slice(0, tok.start) + "/" + name;
+  const after = text.slice(tok.end);
+  const next = after.startsWith(" ") ? before + after : before + " " + after;
+  return { text: next, caret: before.length + 1 };
+}

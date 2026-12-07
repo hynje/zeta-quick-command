@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_COMMANDS } from "../src/shared/commands";
-import { findToken, isMentionAtCaret, matchCommands } from "../src/content/token";
+import { completeName, findToken, isMentionAtCaret, matchCommands, shouldComplete } from "../src/content/token";
 
 const at = (text: string) => findToken(text, text.length);
 
@@ -50,4 +50,42 @@ describe("isMentionAtCaret (zeta @ 서술자 선택 중인지)", () => {
   it("단어 중간의 @ 는 아님", () => expect(isMentionAtCaret("a@b", 3)).toBe(false));
   it("@이름 뒤 다른 단어 입력 중이면 아님", () => expect(isMentionAtCaret("@박 안녕", 5)).toBe(false));
   it("빈 입력", () => expect(isMentionAtCaret("", 0)).toBe(false));
+});
+
+describe("completeName", () => {
+  const think = DEFAULT_COMMANDS.find((c) => c.name === "think")!;
+
+  it("입력 중인 이름을 /이름 + 공백으로 완성하고 커서는 공백 뒤", () => {
+    const text = "안녕 /t";
+    expect(completeName(text, at(text)!, "think")).toEqual({ text: "안녕 /think ", caret: 10 });
+  });
+
+  it("커서 뒤 글자는 그대로 둔다", () => {
+    const text = "/th 뒤";
+    expect(completeName(text, findToken(text, 3)!, "think")).toEqual({ text: "/think 뒤", caret: 7 });
+  });
+
+  it("커서 바로 뒤에 공백이 있으면 하나 더 넣지 않는다", () => {
+    const text = "/th 뒤";
+    const r = completeName(text, findToken(text, 3)!, think.name);
+    expect(r.text.match(/ /g)!.length).toBe(1);
+  });
+
+  it("커서 뒤가 공백이 아니면 공백을 넣는다", () => {
+    const text = "/th*끝*";
+    expect(completeName(text, findToken(text, 3)!, "think")).toEqual({ text: "/think *끝*", caret: 7 });
+  });
+});
+
+describe("shouldComplete", () => {
+  const think = DEFAULT_COMMANDS.find((c) => c.name === "think")!;
+  const fixed = { name: "hi", label: "", template: "안녕하세요{cursor}" };
+
+  it("이름 입력 중이면 이름 완성", () => expect(shouldComplete(at("/th")!, think)).toBe(true));
+  it("이름 전체를 쳤어도 공백 전이면 이름 완성", () => expect(shouldComplete(at("/think")!, think)).toBe(true));
+  it("이름 뒤 공백이 있으면 변환", () => {
+    expect(shouldComplete(at("/think ")!, think)).toBe(false);
+    expect(shouldComplete(at("/think 속마음")!, think)).toBe(false);
+  });
+  it("{input} 이 없는 명령어는 바로 변환", () => expect(shouldComplete(at("/h")!, fixed)).toBe(false));
 });

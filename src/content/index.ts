@@ -5,7 +5,7 @@ import { DEFAULT_SETTINGS, loadCommands, loadSettings, onCommandsChanged, onSett
 import { Editable, getCaret, getSelection, getText, isChatHost, isEditable, replaceText } from "./editor";
 import { Palette } from "./palette";
 import { Toolbar } from "./toolbar";
-import { findToken, isMentionAtCaret, matchCommands, Token } from "./token";
+import { completeName, findToken, isMentionAtCaret, matchCommands, shouldComplete, Token } from "./token";
 
 let commands: Command[] = DEFAULT_COMMANDS.slice();
 loadCommands().then((list) => (commands = list));
@@ -63,13 +63,24 @@ function update(el: Editable): void {
   const reset = el !== target || !token || token.name !== tok.name;
   target = el;
   token = tok;
-  palette.show(matches, tok.input, reset);
+  palette.show(matches, tok.input, reset, tok.nameDone ? "input" : "name");
   palette.placeNear(el);
 }
 
+/**
+ * Tab/Enter·클릭: 이름 입력 중이면 `/이름 ` 까지만 넣고 팝업 유지(이어서 쓰는 내용을 미리보기),
+ * 이름 뒤에 공백이 있으면(또는 내용 자리가 없는 명령어면) 템플릿으로 변환하고 닫는다
+ */
 function apply(): void {
   const c = palette.current;
   if (!target || !token || !c) return close();
+  if (shouldComplete(token, c)) {
+    const r = completeName(getText(target), token, c.name);
+    // 입력창이 바뀌면 input 이벤트 → update() 가 내용 단계 팝업으로 다시 그림
+    replaceText(target, r.text, r.caret);
+    update(target);
+    return;
+  }
   const exp = expand(c.template, token.input);
   const text = getText(target);
   const before = text.slice(0, token.start);

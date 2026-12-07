@@ -59,3 +59,7 @@
 - 사용자 질문: dist 만 받으면 되나 → dist 는 gitignore 라 GitHub 에 없음. GitHub 릴리스로 zip 배포 결정. v0.3.1 로 올리고 README 설치를 릴리스/직접 빌드 두 갈래로. 태그 v0.3.1, 릴리스 생성.
 - 설명서에 사용자 사진 5장(브라우저 탭·광고 잘라냄) 넣음. 사진 4 자리 삭제, 미리보기 설명에 "InfoBox·{{user}} 버튼은 v0.3.0 에서 없앰, 미리보기 표시만 유지" 추가.
 - 설명서 사진 조정: 미리보기 항목에 사용자 새 사진(`/think 속마음 입니다.`), /명령어 항목은 원래 목록 사진. README 설치에 영문 버튼 이름(Developer mode, Load unpacked) 추가·커밋(`f53f314`). 사용자 요청으로 여기까지 정리 — push 는 안 함.
+- 사용자 요청: `/명령어` Tab/Enter 시 바로 변환하지 말고 `/think ` 까지만 넣고 팝업 유지 → 내용 입력하며 미리보기. 원인(Tab/Enter 가 항상 `apply()` 로 즉시 변환)과 계획 `docs/superpowers/plans/2026-12-07-command-name-complete.md` 작성. 사용자 검토·결정 3건 대기, 구현 전.
+- 사용자 "추천대로 구현" → TDD 로 구현: `shouldComplete`·`completeName`(token.ts), `apply()` 분기, 안내 문구(고르기/변환). README 사용법·알려진 제한(Shift+Enter), CHANGELOG 미출시, ROADMAP. 테스트 106개, check 통과. 커밋 전, 실제 zeta 확인 대기.
+- 사용자 요청: 다른 세션에서 확인하도록 인수인계 → `project.md` 다음 할 일 00 에 확인 절차·변경 파일·결정 정리. 작업은 커밋하지 않고 작업 트리에 둠.
+- 사용자 요청으로 확인 전에 커밋(main). push 안 함.

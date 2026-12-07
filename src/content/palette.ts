@@ -6,6 +6,7 @@ export class Palette {
   readonly root: HTMLDivElement;
   private list: HTMLDivElement;
   private preview: HTMLDivElement;
+  private hint: HTMLDivElement;
   private items: Command[] = [];
   private input = "";
   selected = 0;
@@ -17,9 +18,10 @@ export class Palette {
     this.root.innerHTML =
       '<div class="zqc-list"></div>' +
       '<div class="zqc-preview"><div class="zqc-preview-title">미리보기</div><div class="zqc-preview-body zqc-bubble"></div></div>' +
-      '<div class="zqc-hint">↑↓ 선택 · Tab/Enter 적용 · Esc 닫기</div>';
+      '<div class="zqc-hint"></div>';
     this.list = this.root.querySelector(".zqc-list")!;
     this.preview = this.root.querySelector(".zqc-preview-body")!;
+    this.hint = this.root.querySelector(".zqc-hint")!;
     document.documentElement.appendChild(this.root);
   }
 
@@ -31,7 +33,9 @@ export class Palette {
     return this.items[this.selected];
   }
 
-  show(items: Command[], input: string, resetSelection: boolean): void {
+  /** stage: "name" = 이름 고르는 중, "input" = 이름 뒤 내용 쓰는 중 */
+  show(items: Command[], input: string, resetSelection: boolean, stage: "name" | "input" = "name"): void {
+    this.hint.textContent = stage === "name" ? "↑↓ 선택 · Tab/Enter 고르기 · Esc 닫기" : "Tab/Enter 변환 · Esc 닫기";
     this.items = items;
     this.input = input;
     if (resetSelection) this.selected = 0;

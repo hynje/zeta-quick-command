@@ -1,6 +1,6 @@
 # 프로젝트 현황 — Zeta 빠른 명령어
 
-_마지막 갱신: 2026-12-07 (v0.3.1 릴리스·설명서 초안·사진 완료, 정리)_
+_마지막 갱신: 2026-12-07 (`/명령어` 두 단계 구현·커밋 — 실제 zeta 확인 대기)_
 
 ## 목표
 AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그램.
@@ -49,6 +49,11 @@ AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그�
 - 기존 사용자의 저장된 명령어 목록엔 `/both` 가 남을 수 있음 → 설정에서 **기본값으로** → **저장** 안내(README 에도 있음)
 
 ## 다음 할 일 (후보)
+00. **새 세션 첫 할 일 — `/명령어` 두 단계 실제 zeta 확인 (2026-12-07 구현·main 에 커밋, push 안 함)**
+    - 변경 내용: Tab/Enter·클릭으로 고르면 `/think ` 까지만 넣고 팝업 유지 → 이어 쓰는 내용 미리보기 → 다시 Tab/Enter 로 변환(전송 안 됨). `{input}` 없는 명령어는 바로 변환. 팝업 안내 문구 "Tab/Enter 고르기" / "Tab/Enter 변환".
+    - 결정(사용자, 추천안): {input} 없는 명령어 즉시 변환 / 내용 중 Shift+Enter 줄바꿈 시 변환 안 되는 건 README 알려진 제한 / Esc 후 재입력 시 팝업 다시 뜸(기존 동작).
+    - 파일(커밋됨, 커밋 메시지 "`/명령어` 고르기와 변환을 두 단계로"): `src/content/token.ts`(`shouldComplete`·`completeName`), `src/content/index.ts`(`apply()` 분기), `src/content/palette.ts`(`show(..., stage)` 안내 문구), `tests/token.test.ts`·`tests/palette.test.ts`, README·CHANGELOG(미출시)·ROADMAP, 계획 `docs/superpowers/plans/2026-12-07-command-name-complete.md`. 테스트 106개, `npm run check` 통과, `dist/` 빌드 최신.
+    - 할 일: 사용자에게 확인 결과 묻기(`chrome://extensions` ↻ → zeta 탭 새로고침 → `/t` → Tab → `속마음` → Enter). 확인 순서: ① `/think ` + 팝업 유지 ② 미리보기가 입력대로 ③ Enter 시 `*('속마음')*` 변환·전송 안 됨 ④ 한글 입력 중(IME) Enter 오작동 없는지. 문제 있으면 고쳐서 추가 커밋. 문제 없으면 v0.3.2 릴리스 여부를 사용자에게 물어보기.
 0. **새 세션 첫 할 일**: 미push 커밋 확인(`git log origin/main..main`) — 2026-12-07 기준 `87c90ec`(작업 기록), `f53f314`(README 영문 버튼 이름) 등. 사용자에게 push 여부 물어보기(사용자가 한 번 답하지 않고 넘어감).
 0-1. **설명서**(Claude Docs, https://claude.ai/artifact/KqA57KfepvTPm7F2Cw1VzK): 초안 완성·사진 6장 배치. 사용자 검토·추가 수정 요청 대기. 사진: 소개=버튼 줄, 설치=extensions 위쪽 줄, /명령어=목록 팝업, 미리보기=`/think 속마음 입니다.`(사용자 지정), 이모지=⋯ 메뉴, 설정=설정 페이지. 원본 캡처는 대화 첨부(이미지)였고 잘라낸 PNG 는 scratchpad(휘발).
 1. 입력창이 textarea 인지 확정(지금 동작으로 보아 textarea 로 추정). contenteditable 이면 선택 감싸기 미지원
