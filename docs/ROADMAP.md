@@ -41,6 +41,6 @@
 - [ ] GitHub Actions: PR 마다 `npm run check`, 태그 시 release zip 첨부
 
 ## 참고 / 결정 사항
-- 권한은 `storage` 와 zeta 도메인만 사용 (스토어 심사·사용자 신뢰를 위해 최소화)
+- 권한은 `storage` 하나만 요청, 스크립트는 zeta 도메인과 채팅 iframe(`frame.pingpong.ai`)에서만 실행 (스토어 심사·사용자 신뢰를 위해 최소화, `host_permissions` 없음)
 - 명령어는 `chrome.storage.sync` 에 저장 — 같은 구글 계정의 크롬끼리 동기화 (항목당 8KB, 전체 100KB 제한)
 - zeta 비공식 확장이므로 이름·아이콘에 zeta 로고·상표를 쓰지 않음

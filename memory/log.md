@@ -72,3 +72,4 @@
 ## 2026-12-10
 1. **웹 스토어 출시 준비 목록** 정리(코드·계정·등록 정보·개인정보 탭·제출 후) → `memory/project.md` 다음 할 일 000.
 2. **아이콘**: 시안 4가지(말풍선+`/`·반짝임, 말풍선 속 Z/ 사선 분리, 둘의 얇은 획 버전) 비교 후 사용자가 **보라 키캡 + 흰 `/Z`** 로 확정. `assets/icon/*.svg` + `scripts/icons.mjs`(`npm run icons`, rsvg-convert) → `public/icons/icon{16,32,48,128}.png`, manifest `icons`·`action.default_icon` 연결. `npm run check` 통과(테스트 106개).
+3. **권한·이름 정리**: `host_permissions` 제거(권한 `storage` 하나), 이름 `Zeta 빠른 명령어` → `빠른 명령어 for zeta`, 설명에 "(비공식 확장)". 설정 페이지 제목·README·ROADMAP 문구 함께 수정. 실제 zeta 동작 확인은 사용자 몫(빌드 후 ↻).

@@ -1,4 +1,4 @@
-# 프로젝트 현황 — Zeta 빠른 명령어
+# 프로젝트 현황 — 빠른 명령어 for zeta (구 Zeta 빠른 명령어)
 
 _마지막 갱신: 2026-12-10 (웹 스토어 출시 준비 — 아이콘 확정)_
 
@@ -14,7 +14,7 @@ AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그�
 - **`/` 팝업**: 기본 명령어 7개(act·say·think·ooc·time·scene·cont — v0.3.0 에서 both 제거). 방향키 선택 자동 스크롤, 마우스는 실제로 움직일 때만 선택 변경.
 - **커서 (v0.3.0)**: `/명령어` 를 내용 없이 적용하면 `{cursor}` 대신 첫 `{input}` 자리로 (`expand`). 내용이 있으면 `{cursor}`(보통 끝).
 - **되돌리기**: textarea 는 `execCommand("insertText")` 로 바뀐 부분만 넣어 Ctrl/Cmd+Z 가능.
-- **manifest**: content script matches 에 `https://frame.pingpong.ai/*` + `all_frames`. host_permissions 는 zeta 도메인만.
+- **manifest**: content script matches 에 zeta 도메인 + `https://frame.pingpong.ai/*` + `all_frames`. 권한은 `storage` 만, `host_permissions` 없음(2026-12-10 제거).
 
 ## 실사용 확인 (사용자, 2026-12-03)
 - 실제 zeta 채팅방(iframe 안)에서 `/` 팝업·버튼 줄·서식 적용 정상. 발견된 문제(버튼 폭, 스크롤, 마우스/방향키, InfoBox 후 위치)는 모두 수정·재확인됨.
@@ -50,7 +50,7 @@ AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그�
 - 기존 사용자의 저장된 명령어 목록엔 `/both` 가 남을 수 있음 → 설정에서 **기본값으로** → **저장** 안내(README 에도 있음)
 
 ## 다음 할 일 (후보)
-000. **크롬 웹 스토어 출시 준비** (2026-12-10 시작). 체크리스트: ① 아이콘 ✅ ② `host_permissions` 정리(content_scripts.matches 만으로 충분, fetch 없음 — 빼면 심사 유리) ③ 이름에 "비공식" 표시(예: "빠른 명령어 for zeta") ④ 버전 올리고 zip ⑤ 개발자 계정(5달러·2단계 인증·비판매자 신고) ⑥ 등록 정보: 설명·카테고리·스크린샷 1280×800·프로모션 타일 440×280 ⑦ 개인정보 탭: 단일 목적·권한 사유·원격 코드 없음·데이터 수집 없음(+간단한 방침 URL 권장) ⑧ 승인 후 README·설명서·ROADMAP 갱신.
+000. **크롬 웹 스토어 출시 준비** (2026-12-10 시작). 체크리스트: ① 아이콘 ✅ ② `host_permissions` 제거 ✅(content_scripts.matches 만으로 충분, fetch·tabs 없음) ③ 이름 `빠른 명령어 for zeta` + 설명에 "(비공식 확장)" ✅ ④ 버전 올리고 zip ⑤ 개발자 계정(5달러·2단계 인증·비판매자 신고) ⑥ 등록 정보: 설명·카테고리·스크린샷 1280×800·프로모션 타일 440×280 ⑦ 개인정보 탭: 단일 목적·권한 사유·원격 코드 없음·데이터 수집 없음(+간단한 방침 URL 권장) ⑧ 승인 후 README·설명서·ROADMAP 갱신.
    - 아이콘: 사용자가 여러 시안(보라 말풍선+/, 말풍선 속 Z/ , 얇은 획 버전) 중 **보라 키캡에 흰 `/Z`** 로 확정. 원본 `assets/icon/icon-large.svg`(48·128)·`icon-small.svg`(16·32, 픽셀 맞춤), `npm run icons`(rsvg-convert) → `public/icons/`. manifest `icons`·`action.default_icon` 연결. 미커밋.
 00. ~~`/명령어` 두 단계~~ — 2026-12-07 사용자 실제 zeta 확인 완료, 사용자가 커밋·push(`8edd41e`). v0.3.2 로 릴리스함(https://github.com/hynje/zeta-quick-command/releases/tag/v0.3.2). 설명서 /명령어 사용법·수정 과정 표 갱신함. 설명서 /명령어 사진을 고르기·변환 두 장으로 교체함. 미리보기 항목 사진도 새 문구(Tab/Enter 변환) 사진으로 교체 — 설명서 사진 모두 최신.
 0-0. ~~설명서 v0.3.2 반영~~ — 2026-12-07 완료(현재 버전·설치 zip 이름·수정 과정 문장·표 0.3.2).
