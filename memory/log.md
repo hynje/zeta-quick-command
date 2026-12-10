@@ -68,3 +68,7 @@
 - 미리보기 항목 사진을 새 안내 문구(Tab/Enter 변환)·내용 입력 상태 사진으로 교체. 설명서 사진 모두 최신.
 - (원래 세션) 사용자 "진행해" → v0.3.2 릴리스: 버전·CHANGELOG·ROADMAP, `npm run zip`, 커밋 `06124b1`·태그 v0.3.2 push, `gh release create` zip 첨부. 다른 세션의 확인·설명서 기록과 합쳐 project.md 정리.
 - 다른 세션에서 v0.3.2 릴리스(`06124b1`, 태그 v0.3.2). 설명서 버전 표기 갱신: 현재 버전 v0.3.2, 설치 zip 이름, 수정 과정 "다섯 번의 버전", 표의 미출시 → 0.3.2.
+
+## 2026-12-10
+1. **웹 스토어 출시 준비 목록** 정리(코드·계정·등록 정보·개인정보 탭·제출 후) → `memory/project.md` 다음 할 일 000.
+2. **아이콘**: 시안 4가지(말풍선+`/`·반짝임, 말풍선 속 Z/ 사선 분리, 둘의 얇은 획 버전) 비교 후 사용자가 **보라 키캡 + 흰 `/Z`** 로 확정. `assets/icon/*.svg` + `scripts/icons.mjs`(`npm run icons`, rsvg-convert) → `public/icons/icon{16,32,48,128}.png`, manifest `icons`·`action.default_icon` 연결. `npm run check` 통과(테스트 106개).

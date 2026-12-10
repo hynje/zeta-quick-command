@@ -139,6 +139,7 @@ npm run dev        # 변경 시 자동 빌드 (dist/)
 | `npm run typecheck` | 타입 검사 |
 | `npm run check` | 타입 검사 + 테스트 + 빌드 — 작업 후 항상 통과 확인 |
 | `npm run zip` | check 후 웹 스토어 업로드용 `release/zeta-quick-command-v<버전>.zip` 생성 |
+| `npm run icons` | `assets/icon/*.svg` 로 `public/icons/` 아이콘 PNG 재생성 (rsvg-convert 필요: `brew install librsvg`) |
 
 - 버전은 `package.json` 의 `version` 하나만 고치면 빌드할 때 manifest 에 반영됩니다. 변경 사항은 [CHANGELOG.md](CHANGELOG.md) 에 기록합니다.
 - 순수 로직(파싱·템플릿·서식·렌더)은 `src/shared`, `src/content/token.ts` 에 두고 테스트를 함께 씁니다. DOM 조작은 `editor.ts`, UI 는 `palette.ts`·`toolbar.ts` 에만 둡니다.

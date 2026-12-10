@@ -3,6 +3,12 @@
   "name": "Zeta 빠른 명령어",
   "version": "0.0.0",
   "description": "zeta 채팅창에서 /명령어와 서식 버튼으로 빠르게 입력하고, 보내기 전에 zeta 화면 그대로 미리 봅니다.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "permissions": [
     "storage"
   ],
@@ -28,6 +34,10 @@
     }
   ],
   "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    },
     "default_title": "Zeta 빠른 명령어 설정",
     "default_popup": "options.html"
   },
