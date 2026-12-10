@@ -118,6 +118,7 @@ zeta 채팅 메시지에서 쓸 수 있는 서식입니다. 명령어 템플릿�
 ## 권한과 저장 데이터
 - 권한: `storage` 하나만 요청합니다. 스크립트는 zeta 화면(`zeta-ai.io`)과 zeta 채팅창이 들어 있는 iframe(`frame.pingpong.ai`)에서만 실행되며, 별도 호스트 권한은 요청하지 않습니다.
 - 저장: 명령어 목록과 설정(서식 버튼 표시, 이모지 목록)만 `chrome.storage.sync` 에 저장합니다. 채팅 내용은 읽어서 보내거나 저장하지 않습니다.
+- 자세한 내용: [개인정보처리방침](PRIVACY.md)
 
 ## 알려진 제한
 - zeta 입력창이 textarea 라는 전제로 만들었습니다. 만약 contenteditable 이면 선택 감싸기 대신 글 끝에 서식이 붙습니다.
@@ -140,6 +141,7 @@ npm run dev        # 변경 시 자동 빌드 (dist/)
 | `npm run check` | 타입 검사 + 테스트 + 빌드 — 작업 후 항상 통과 확인 |
 | `npm run zip` | check 후 웹 스토어 업로드용 `release/zeta-quick-command-v<버전>.zip` 생성 |
 | `npm run icons` | `assets/icon/*.svg` 로 `public/icons/` 아이콘 PNG 재생성 (rsvg-convert 필요: `brew install librsvg`) |
+| `npm run store-images` | `docs/store/*.svg` 로 웹 스토어 프로모션 타일 PNG 재생성 (rsvg-convert·Apple SD Gothic Neo 필요) |
 
 - 버전은 `package.json` 의 `version` 하나만 고치면 빌드할 때 manifest 에 반영됩니다. 변경 사항은 [CHANGELOG.md](CHANGELOG.md) 에 기록합니다.
 - 순수 로직(파싱·템플릿·서식·렌더)은 `src/shared`, `src/content/token.ts` 에 두고 테스트를 함께 씁니다. DOM 조작은 `editor.ts`, UI 는 `palette.ts`·`toolbar.ts` 에만 둡니다.

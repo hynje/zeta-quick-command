@@ -1,0 +1,11 @@
+<!-- 스토어 스크린샷 4 (1280×800). 캡처 원본은 src/settings.png -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="800" viewBox="0 0 1280 800">
+  <defs><clipPath id="c"><rect x="83" y="186" width="1114" height="577" rx="14"/></clipPath></defs>
+  <rect width="1280" height="800" fill="#fff"/>
+  <g font-family="Apple SD Gothic Neo, sans-serif" text-anchor="middle">
+    <text x="640" y="92" font-size="40" font-weight="700" fill="#1b1b1f">나만의 명령어 만들기</text>
+    <text x="640" y="138" font-size="22" font-weight="500" fill="#6b6b75">템플릿을 고치면 바로 아래에 미리보기 · 같은 구글 계정의 크롬끼리 동기화</text>
+  </g>
+  <image x="83" y="186" width="1114" height="577" xlink:href="src/settings.png" clip-path="url(#c)" preserveAspectRatio="none"/>
+  <rect x="83" y="186" width="1114" height="577" rx="14" fill="none" stroke="#e3e3e8"/>
+</svg>

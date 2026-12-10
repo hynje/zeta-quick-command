@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "check": "npm run typecheck && npm test && npm run build",
     "zip": "npm run check && node scripts/zip.mjs",
-    "icons": "node scripts/icons.mjs"
+    "icons": "node scripts/icons.mjs",
+    "store-images": "node scripts/store-images.mjs"
   },
   "devDependencies": {
     "@types/chrome": "^0.0.287",

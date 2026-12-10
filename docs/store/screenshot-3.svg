@@ -1,0 +1,11 @@
+<!-- 스토어 스크린샷 3 (1280×800). 캡처 원본은 src/emoji.png -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="800" viewBox="0 0 1280 800">
+  <defs><clipPath id="c"><rect x="109" y="313" width="1062" height="324" rx="14"/></clipPath></defs>
+  <rect width="1280" height="800" fill="#fff"/>
+  <g font-family="Apple SD Gothic Neo, sans-serif" text-anchor="middle">
+    <text x="640" y="92" font-size="40" font-weight="700" fill="#1b1b1f">자주 쓰는 이모지도 한 번에</text>
+    <text x="640" y="138" font-size="22" font-weight="500" fill="#6b6b75">오른쪽 아이콘으로 서식 ↔ 이모지 전환 · 목록은 설정에서 바꿀 수 있어요</text>
+  </g>
+  <image x="109" y="313" width="1062" height="324" xlink:href="src/emoji.png" clip-path="url(#c)" preserveAspectRatio="none"/>
+  <rect x="109" y="313" width="1062" height="324" rx="14" fill="none" stroke="#e3e3e8"/>
+</svg>

@@ -1,0 +1,11 @@
+<!-- 스토어 스크린샷 1 (1280×800). 캡처 원본은 src/popup.png -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="800" viewBox="0 0 1280 800">
+  <defs><clipPath id="c"><rect x="286" y="187" width="708" height="576" rx="14"/></clipPath></defs>
+  <rect width="1280" height="800" fill="#fff"/>
+  <g font-family="Apple SD Gothic Neo, sans-serif" text-anchor="middle">
+    <text x="640" y="92" font-size="40" font-weight="700" fill="#1b1b1f">/ 한 번이면 명령어 목록이 떠요</text>
+    <text x="640" y="138" font-size="22" font-weight="500" fill="#6b6b75">방향키로 고르고 Tab/Enter — 보내기 전에 미리보기로 모양을 확인해요</text>
+  </g>
+  <image x="286" y="187" width="708" height="576" xlink:href="src/popup.png" clip-path="url(#c)" preserveAspectRatio="none"/>
+  <rect x="286" y="187" width="708" height="576" rx="14" fill="none" stroke="#e3e3e8"/>
+</svg>
