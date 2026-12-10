@@ -6,7 +6,8 @@ _마지막 갱신: 2026-12-10 (웹 스토어 출시 준비 — 아이콘 확정)
 AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그램.
 `/명령어`와 서식 버튼으로 빠르게 입력하고, 보내기 전에 **zeta 화면과 똑같은 모양**으로 미리 본다.
 
-## 현재 버전: v0.3.2 — GitHub 릴리스(zip 첨부)로 배포, 빌드 없이 설치 가능
+## 현재 버전: v1.0.0 — GitHub 릴리스(zip 첨부) 배포, 크롬 웹 스토어 제출 준비 중
+- **(v1.0.0)** 아이콘(보라 키캡 `/Z`), 이름 `빠른 명령어 for zeta`(비공식 표시), `host_permissions` 제거. 사용자 실제 확인 후 릴리스(https://github.com/hynje/zeta-quick-command/releases/tag/v1.0.0).
 - **(v0.3.2) `/명령어` 두 단계**: Tab/Enter·클릭 = `/think ` 까지 채우고 팝업 유지(내용 미리보기) → 다시 Tab/Enter = 변환. `{input}` 없는 명령어는 바로 변환. `token.ts` `shouldComplete`·`completeName`. 사용자 실제 zeta 확인.
 - **미리보기**: micromark + GFM (zeta 와 같은 라이브러리). InfoBox 카드(보드 아이콘, `라벨: 값`, `[이름]` 구역), `{{user}}` 강조(태그 속성 안은 제외), 보라 말풍선. 문단 안 엔터 = 줄바꿈. `"대사"`·OOC 꾸밈 없음.
 - **(v0.3.0) 이모지 페이지**: 버튼 줄 맨 오른쪽 SVG 아이콘(웃는 얼굴 → 이모지, 밑줄 친 A → 서식)으로 서식↔이모지 전환(`Toolbar.page`, 탭 안 메모리). 이모지는 `zqcSettings.emojis`(없으면 `DEFAULT_EMOJIS` 11개), 설정 페이지에서 편집. `src/shared/emoji.ts`(`insertAtSelection`·`parseEmojis`·`sanitizeEmojis`, Intl.Segmenter → tsconfig lib 에 `ES2022.Intl`). `onPick` 은 `{type:"format"|"emoji"}`.
@@ -50,7 +51,7 @@ AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그�
 - 기존 사용자의 저장된 명령어 목록엔 `/both` 가 남을 수 있음 → 설정에서 **기본값으로** → **저장** 안내(README 에도 있음)
 
 ## 다음 할 일 (후보)
-000. **크롬 웹 스토어 출시 준비** (2026-12-10 시작). 체크리스트: ① 아이콘 ✅ ② `host_permissions` 제거 ✅(content_scripts.matches 만으로 충분, fetch·tabs 없음) ③ 이름 `빠른 명령어 for zeta` + 설명에 "(비공식 확장)" ✅ ④ 버전 올리고 zip ⑤ 개발자 계정(5달러·2단계 인증·비판매자 신고) ⑥ 등록 정보: 설명·카테고리·스크린샷 1280×800·프로모션 타일 440×280 ⑦ 개인정보 탭: 단일 목적·권한 사유·원격 코드 없음·데이터 수집 없음(+간단한 방침 URL 권장) ⑧ 승인 후 README·설명서·ROADMAP 갱신.
+000. **크롬 웹 스토어 출시 준비** (2026-12-10 시작). 체크리스트: ① 아이콘 ✅ ② `host_permissions` 제거 ✅(content_scripts.matches 만으로 충분, fetch·tabs 없음) ③ 이름 `빠른 명령어 for zeta` + 설명에 "(비공식 확장)" ✅ ④ 버전 1.0.0 ✅ — 커밋·태그 v1.0.0·GitHub 릴리스(zip) 완료 ⑤ 개발자 계정(5달러·2단계 인증·비판매자 신고) ⑥ 등록 정보: 설명·카테고리·스크린샷 1280×800·프로모션 타일 440×280 ⑦ 개인정보 탭: 단일 목적·권한 사유·원격 코드 없음·데이터 수집 없음(+간단한 방침 URL 권장) ⑧ 승인 후 README·설명서·ROADMAP 갱신.
    - 아이콘: 사용자가 여러 시안(보라 말풍선+/, 말풍선 속 Z/ , 얇은 획 버전) 중 **보라 키캡에 흰 `/Z`** 로 확정. 원본 `assets/icon/icon-large.svg`(48·128)·`icon-small.svg`(16·32, 픽셀 맞춤), `npm run icons`(rsvg-convert) → `public/icons/`. manifest `icons`·`action.default_icon` 연결. 미커밋.
 00. ~~`/명령어` 두 단계~~ — 2026-12-07 사용자 실제 zeta 확인 완료, 사용자가 커밋·push(`8edd41e`). v0.3.2 로 릴리스함(https://github.com/hynje/zeta-quick-command/releases/tag/v0.3.2). 설명서 /명령어 사용법·수정 과정 표 갱신함. 설명서 /명령어 사진을 고르기·변환 두 장으로 교체함. 미리보기 항목 사진도 새 문구(Tab/Enter 변환) 사진으로 교체 — 설명서 사진 모두 최신.
 0-0. ~~설명서 v0.3.2 반영~~ — 2026-12-07 완료(현재 버전·설치 zip 이름·수정 과정 문장·표 0.3.2).
