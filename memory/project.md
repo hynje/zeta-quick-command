@@ -1,6 +1,6 @@
 # 프로젝트 현황 — 빠른 명령어 for zeta (구 Zeta 빠른 명령어)
 
-_마지막 갱신: 2026-12-10 (웹 스토어 출시 준비 — 아이콘 확정)_
+_마지막 갱신: 2026-12-10 (웹 스토어 제출 완료 — 검토 대기)_
 
 ## 목표
 AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그램.
@@ -51,7 +51,7 @@ AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그�
 - 기존 사용자의 저장된 명령어 목록엔 `/both` 가 남을 수 있음 → 설정에서 **기본값으로** → **저장** 안내(README 에도 있음)
 
 ## 다음 할 일 (후보)
-000. **크롬 웹 스토어 출시 준비** (2026-12-10 시작). 체크리스트: ① 아이콘 ✅ ② `host_permissions` 제거 ✅(content_scripts.matches 만으로 충분, fetch·tabs 없음) ③ 이름 `빠른 명령어 for zeta` + 설명에 "(비공식 확장)" ✅ ④ 버전 1.0.0 ✅ — 커밋·태그 v1.0.0·GitHub 릴리스(zip) 완료 ⑤ 개발자 계정(5달러·2단계 인증·비판매자 신고) ⑥ 등록 정보 — 설명·카테고리·개인정보 답안은 `docs/store/listing.md` 에 작성 ✅, 프로모션 타일 `promo-small.png`(440×280)·`promo-marquee.png`(1400×560, 오른쪽에 실제 팝업 화면)와 스크린샷 `screenshot-1~4.png`(1280×800, 위에 제목·한 줄 설명 + 사용자 캡처 잘라 넣음) ✅ — **흰 바탕·효과 없는 담백한 스타일**(사용자: 어두운 그라데이션·빛 효과는 'AI 티'가 남). 원본 SVG + `docs/store/src/*.png`, `npm run store-images` ⑦ 개인정보 탭 답안 ✅, 방침 `PRIVACY.md`(URL: GitHub blob main/PRIVACY.md) ✅ — 사용자는 개발자 계정 만드는 중 ⑧ 승인 후 README·설명서·ROADMAP 갱신.
+000. **크롬 웹 스토어** — 2026-12-10 사용자가 v1.0.0 제출 완료, **검토 대기 중**. 승인 후 할 일: README 설치 방법을 스토어 링크 기준으로, 설명서 설치 항목·앞으로 할 일 갱신, ROADMAP 스토어 항목 체크, 스토어 주소를 project.md 에 기록. 반려되면 사유에 맞춰 `docs/store/listing.md`·manifest 수정 후 재제출. (준비 과정:) 체크리스트: ① 아이콘 ✅ ② `host_permissions` 제거 ✅(content_scripts.matches 만으로 충분, fetch·tabs 없음) ③ 이름 `빠른 명령어 for zeta` + 설명에 "(비공식 확장)" ✅ ④ 버전 1.0.0 ✅ — 커밋·태그 v1.0.0·GitHub 릴리스(zip) 완료 ⑤ 개발자 계정(5달러·2단계 인증·비판매자 신고) ⑥ 등록 정보 — 설명·카테고리·개인정보 답안은 `docs/store/listing.md` 에 작성 ✅, 프로모션 타일 `promo-small.png`(440×280)·`promo-marquee.png`(1400×560, 오른쪽에 실제 팝업 화면)와 스크린샷 `screenshot-1~4.png`(1280×800, 위에 제목·한 줄 설명 + 사용자 캡처 잘라 넣음) ✅ — **흰 바탕·효과 없는 담백한 스타일**(사용자: 어두운 그라데이션·빛 효과는 'AI 티'가 남). 원본 SVG + `docs/store/src/*.png`, `npm run store-images` ⑦ 개인정보 탭 답안 ✅, 방침 `PRIVACY.md`(URL: GitHub blob main/PRIVACY.md) ✅ — 사용자는 개발자 계정 만드는 중 ⑧ 승인 후 README·설명서·ROADMAP 갱신.
    - 아이콘: 사용자가 여러 시안(보라 말풍선+/, 말풍선 속 Z/ , 얇은 획 버전) 중 **보라 키캡에 흰 `/Z`** 로 확정. 원본 `assets/icon/icon-large.svg`(48·128)·`icon-small.svg`(16·32, 픽셀 맞춤), `npm run icons`(rsvg-convert) → `public/icons/`. manifest `icons`·`action.default_icon` 연결. 미커밋.
 00. ~~`/명령어` 두 단계~~ — 2026-12-07 사용자 실제 zeta 확인 완료, 사용자가 커밋·push(`8edd41e`). v0.3.2 로 릴리스함(https://github.com/hynje/zeta-quick-command/releases/tag/v0.3.2). 설명서 /명령어 사용법·수정 과정 표 갱신함. 설명서 /명령어 사진을 고르기·변환 두 장으로 교체함. 미리보기 항목 사진도 새 문구(Tab/Enter 변환) 사진으로 교체 — 설명서 사진 모두 최신.
 0-0. ~~설명서 v0.3.2 반영~~ — 2026-12-07 완료(현재 버전·설치 zip 이름·수정 과정 문장·표 0.3.2).
