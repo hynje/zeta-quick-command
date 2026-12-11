@@ -35,9 +35,9 @@
 
 ## 4단계 — 배포
 - [x] 아이콘(16/32/48/128) 제작 → `public/icons/`, manifest 에 등록
-- [ ] 개인정보처리방침 페이지 (저장 데이터: 명령어 목록뿐, chrome.storage.sync)
+- [x] 개인정보처리방침 페이지 (`PRIVACY.md`)
 - [x] GitHub 릴리스로 zip 배포 (v0.3.1 부터, 빌드 없이 설치 가능)
-- [ ] 크롬 웹 스토어 등록: 스크린샷, 설명, `npm run zip` 결과 업로드
+- [x] 크롬 웹 스토어 등록 (v1.0.0, 2026-12-11 게시): https://chromewebstore.google.com/detail/jllplkpfmbfmhjljdkcglfddbmagpdhl
 - [ ] GitHub Actions: PR 마다 `npm run check`, 태그 시 release zip 첨부
 
 ## 참고 / 결정 사항

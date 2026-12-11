@@ -11,9 +11,12 @@ zeta(zeta-ai.io) 채팅창에서 `/명령어`·서식 버튼·이모지 버튼�
 
 ## 설치
 
-웹 스토어 등록 전이라 크롬의 개발자 모드로 직접 넣습니다.
+### 크롬 웹 스토어 (추천)
+[크롬 웹 스토어의 빠른 명령어 for zeta](https://chromewebstore.google.com/detail/jllplkpfmbfmhjljdkcglfddbmagpdhl) 에서 **Chrome에 추가** 를 누른 뒤 zeta 탭을 새로고침합니다. 새 버전은 크롬이 자동으로 업데이트합니다.
 
-### 릴리스에서 받기 (빌드 필요 없음)
+### 릴리스 zip 으로 직접 넣기
+스토어를 쓸 수 없거나 스토어 검토 전의 새 버전을 먼저 써 보고 싶을 때. 스토어 버전과 함께 켜 두면 기능이 두 번 동작하니, 한쪽만 켜 두세요.
+
 1. [Releases](https://github.com/hynje/zeta-quick-command/releases/latest) 에서 `zeta-quick-command-v<버전>.zip` 을 내려받아 압축을 풉니다.
 2. 크롬에서 `chrome://extensions` → 오른쪽 위 **개발자 모드**(Developer mode) 켜기
 3. **압축해제된 확장 프로그램을 로드합니다**(Load unpacked) → 압축을 푼 폴더 선택 (`manifest.json` 이 바로 들어 있는 폴더)

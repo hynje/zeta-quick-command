@@ -1,5 +1,8 @@
 # 크롬 웹 스토어 등록 자료
 
+- 스토어 주소: https://chromewebstore.google.com/detail/jllplkpfmbfmhjljdkcglfddbmagpdhl (v1.0.0, 2026-12-11 게시)
+- 새 버전: 대시보드 → 패키지에 새 zip 업로드 → 제출. 업데이트도 매번 검토를 거친다(권한을 늘리면 더 오래 걸리고 기존 사용자에게 권한 동의를 다시 받음).
+
 개발자 대시보드(https://chrome.google.com/webstore/devconsole)에 붙여 넣을 글과 그림을 모아 둔 문서. 버전이 바뀌어 기능이 달라지면 함께 고친다.
 
 - 업로드 파일: `npm run zip` → `release/zeta-quick-command-v<버전>.zip`
