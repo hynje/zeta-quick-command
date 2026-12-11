@@ -82,3 +82,4 @@
 
 ## 2026-12-11
 1. 크롬 웹 스토어 게시 확인(사용자): https://chromewebstore.google.com/detail/jllplkpfmbfmhjljdkcglfddbmagpdhl . README 설치를 스토어 우선(zip 직접 설치는 보조, 둘 다 켜면 중복 동작 주의)으로, ROADMAP 방침·스토어 항목 체크, listing.md 에 주소·업데이트 절차, 새 버전 절차에 스토어 제출 추가, 설명서 설치 항목 갱신.
+2. 사용자 요청: `/ooc` 템플릿을 `(OOC: {input})` → `*(OOC: {input})*` 로(대화 밖 명령임을 `*` 로 표시). README·listing.md 예시, 테스트, CHANGELOG 반영. 이어서 `/cont` 도 같은 형태로(사용자 요청). v1.0.1 로 커밋·태그·GitHub 릴리스. 스토어 제출은 사용자가 할 일(업데이트 설명에 "기본값으로 → 저장" 안내 넣기). 설명서(Claude Docs) 명령어 표·버전은 아직.

@@ -6,13 +6,13 @@ _마지막 갱신: 2026-12-11 (크롬 웹 스토어 게시)_
 AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그램.
 `/명령어`와 서식 버튼으로 빠르게 입력하고, 보내기 전에 **zeta 화면과 똑같은 모양**으로 미리 본다.
 
-## 현재 버전: v1.0.0 — **크롬 웹 스토어 게시**(https://chromewebstore.google.com/detail/jllplkpfmbfmhjljdkcglfddbmagpdhl, 2026-12-11) + GitHub 릴리스(zip)
+## 현재 버전: v1.0.1 (GitHub 릴리스, 스토어 제출은 사용자) — v1.0.0 **크롬 웹 스토어 게시**(https://chromewebstore.google.com/detail/jllplkpfmbfmhjljdkcglfddbmagpdhl, 2026-12-11) + GitHub 릴리스(zip)
 - **(v1.0.0)** 아이콘(보라 키캡 `/Z`), 이름 `빠른 명령어 for zeta`(비공식 표시), `host_permissions` 제거. 사용자 실제 확인 후 릴리스(https://github.com/hynje/zeta-quick-command/releases/tag/v1.0.0).
 - **(v0.3.2) `/명령어` 두 단계**: Tab/Enter·클릭 = `/think ` 까지 채우고 팝업 유지(내용 미리보기) → 다시 Tab/Enter = 변환. `{input}` 없는 명령어는 바로 변환. `token.ts` `shouldComplete`·`completeName`. 사용자 실제 zeta 확인.
 - **미리보기**: micromark + GFM (zeta 와 같은 라이브러리). InfoBox 카드(보드 아이콘, `라벨: 값`, `[이름]` 구역), `{{user}}` 강조(태그 속성 안은 제외), 보라 말풍선. 문단 안 엔터 = 줄바꿈. `"대사"`·OOC 꾸밈 없음.
 - **(v0.3.0) 이모지 페이지**: 버튼 줄 맨 오른쪽 SVG 아이콘(웃는 얼굴 → 이모지, 밑줄 친 A → 서식)으로 서식↔이모지 전환(`Toolbar.page`, 탭 안 메모리). 이모지는 `zqcSettings.emojis`(없으면 `DEFAULT_EMOJIS` 11개), 설정 페이지에서 편집. `src/shared/emoji.ts`(`insertAtSelection`·`parseEmojis`·`sanitizeEmojis`, Intl.Segmenter → tsconfig lib 에 `ES2022.Intl`). `onPick` 은 `{type:"format"|"emoji"}`.
 - **서식 버튼 줄**: 입력창 위, 채팅 iframe(`frame.pingpong.ai`)에서만 표시. (v0.3.0) B·I·S·H·─·❝·BI·확대 + `⋯`(목록·칸·```). InfoBox·`{{user}}` 버튼은 사용자 요청으로 제거(미리보기 렌더링은 유지). 선택 감싸기(앞뒤 공백 제외), 줄 중간 펜스는 줄바꿈 보탬, H 순환, 인용·목록 토글. `@` 서술자 선택 중·`/` 팝업 중 숨김. 입력창 크기 변화(ResizeObserver) 따라 재배치. 설정 `zqcSettings.toolbar`로 끄기.
-- **`/` 팝업**: 기본 명령어 7개(act·say·think·ooc·time·scene·cont — v0.3.0 에서 both 제거). 방향키 선택 자동 스크롤, 마우스는 실제로 움직일 때만 선택 변경.
+- **`/` 팝업**: 기본 명령어 7개(act·say·think·ooc·time·scene·cont — v0.3.0 에서 both 제거). (v1.0.1) `/ooc`·`/cont` = `*(OOC: …)*`. 방향키 선택 자동 스크롤, 마우스는 실제로 움직일 때만 선택 변경.
 - **커서 (v0.3.0)**: `/명령어` 를 내용 없이 적용하면 `{cursor}` 대신 첫 `{input}` 자리로 (`expand`). 내용이 있으면 `{cursor}`(보통 끝).
 - **되돌리기**: textarea 는 `execCommand("insertText")` 로 바뀐 부분만 넣어 Ctrl/Cmd+Z 가능.
 - **manifest**: content script matches 에 zeta 도메인 + `https://frame.pingpong.ai/*` + `all_frames`. 권한은 `storage` 만, `host_permissions` 없음(2026-12-10 제거).

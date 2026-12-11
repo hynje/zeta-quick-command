@@ -11,10 +11,10 @@ export const DEFAULT_COMMANDS: Command[] = [
   { name: "act", label: "행동/지문", template: "*{input}*{cursor}" },
   { name: "say", label: "대사", template: "\"{input}\"{cursor}" },
   { name: "think", label: "속마음", template: "*('{input}')*{cursor}" },
-  { name: "ooc", label: "OOC(캐릭터 밖 요청)", template: "(OOC: {input}){cursor}" },
+  { name: "ooc", label: "OOC(캐릭터 밖 요청)", template: "*(OOC: {input})*{cursor}" },
   { name: "time", label: "시간 경과", template: "*시간이 흘러 {input}.*\n{cursor}" },
   { name: "scene", label: "장면 전환", template: "*[장면 전환: {input}]*\n{cursor}" },
-  { name: "cont", label: "이어서 진행", template: "(OOC: 방금 장면을 자연스럽게 이어서 진행해 줘. {input}){cursor}" },
+  { name: "cont", label: "이어서 진행", template: "*(OOC: 방금 장면을 자연스럽게 이어서 진행해 줘. {input})*{cursor}" },
 ];
 
 export interface Expansion {

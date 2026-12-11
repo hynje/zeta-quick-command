@@ -13,6 +13,7 @@ describe("expand", () => {
   it("내용 없이 적용하면 {cursor} 대신 {input} 자리(기호 사이)에 커서", () => {
     expect(expand("*{input}*{cursor}", "")).toEqual({ text: "**", cursor: 1 });
     expect(expand("*('{input}')*{cursor}", "")).toEqual({ text: "*('')*", cursor: 3 });
+    expect(expand("*(OOC: {input})*{cursor}", "")).toEqual({ text: "*(OOC: )*", cursor: 7 });
     expect(expand("*시간이 흘러 {input}.*\n{cursor}", "")).toEqual({ text: "*시간이 흘러 .*\n", cursor: 8 });
   });
 
