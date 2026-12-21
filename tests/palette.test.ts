@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_COMMANDS } from "../src/shared/commands";
-import { Palette, paletteBox } from "../src/content/palette";
+import { Palette, paletteBox, paletteTop } from "../src/content/palette";
 import { hideForOutput, toolbarBox, toolbarLeft, toolbarTop } from "../src/content/toolbar";
 
 const items = (p: Palette) => [...p.root.querySelectorAll<HTMLElement>(".zqc-item")];
@@ -39,22 +39,29 @@ describe("Palette", () => {
   });
 });
 
-describe("Palette 안내 문구", () => {
-  const hint = (p: Palette) => p.root.querySelector(".zqc-hint")!.textContent;
+describe("Palette 단계별 모양", () => {
+  afterEach(() => vi.restoreAllMocks());
 
-  it("이름 단계: 고르기 안내", () => {
+  it("이름 단계: 목록, 고른 줄에만 작은 미리보기", () => {
     HTMLElement.prototype.scrollIntoView = () => {};
     const p = new Palette();
     p.show(DEFAULT_COMMANDS, "", true, "name");
-    expect(hint(p)).toContain("Tab/Enter 고르기");
+    expect(p.root.classList.contains("zqc-stage-name")).toBe(true);
+    expect(items(p)[0].querySelector(".zqc-mini")).not.toBeNull();
+    expect(items(p)[1].querySelector(".zqc-mini")).toBeNull();
+    p.move(1);
+    expect(items(p)[1].querySelector(".zqc-mini")).not.toBeNull();
   });
 
-  it("내용 단계: 변환 안내", () => {
-    HTMLElement.prototype.scrollIntoView = () => {};
+  it("내용 단계: 한 줄 카드 [/이름] [말풍선] [↵ 변환], 목록은 비움", () => {
     const p = new Palette();
-    p.show(DEFAULT_COMMANDS.slice(0, 1), "미소", true, "input");
-    expect(hint(p)).toContain("Tab/Enter 변환");
-    expect(hint(p)).not.toContain("↑↓");
+    const think = DEFAULT_COMMANDS.find((c) => c.name === "think")!;
+    p.show([think], "속마음", true, "input");
+    expect(p.root.classList.contains("zqc-stage-input")).toBe(true);
+    expect(p.root.querySelector(".zqc-tag")!.textContent).toBe("/think");
+    expect(p.root.querySelector(".zqc-one .zqc-bubble")!.textContent).toContain("속마음");
+    expect(p.root.querySelector(".zqc-key")!.textContent).toContain("변환");
+    expect(items(p)).toHaveLength(0);
   });
 });
 
@@ -89,11 +96,21 @@ describe("hideForOutput", () => {
 });
 
 describe("paletteBox", () => {
-  it("입력 상자 왼쪽 끝에 붙고 폭 520", () => expect(paletteBox(30, 1200)).toEqual({ left: 30, width: 520 }));
-  it("왼쪽은 최소 8px", () => expect(paletteBox(0, 1200).left).toBe(8));
-  it("좁은 화면은 오른쪽 8px 여백까지, 최소 240", () => {
-    expect(paletteBox(20, 485)).toEqual({ left: 20, width: 457 });
-    expect(paletteBox(20, 200).width).toBe(240);
+  it("입력 상자 왼쪽 끝 ~ zeta 아이콘 줄 앞", () => expect(paletteBox(30, 700)).toEqual({ left: 30, maxWidth: 670 }));
+  it("왼쪽은 최소 8px, 최대 폭은 최소 200", () => {
+    expect(paletteBox(0, 700).left).toBe(8);
+    expect(paletteBox(100, 150).maxWidth).toBe(200);
+  });
+});
+
+describe("paletteTop", () => {
+  it("한 줄 카드는 아이콘 줄과 세로 가운데를 맞춘다", () =>
+    expect(paletteTop(36, 416, { top: 460, bottom: 500 })).toBe(398));
+  it("한 줄보다 높으면(목록·여러 줄) 아래쪽을 한 줄 자리에 두고 위로 늘어난다", () =>
+    expect(paletteTop(120, 416, { top: 460, bottom: 500 })).toBe(416 + 20 - 120));
+  it("맞출 가운데가 없으면 입력창 8px 위, 자리가 없으면 아래", () => {
+    expect(paletteTop(100, null, { top: 460, bottom: 500 })).toBe(352);
+    expect(paletteTop(100, null, { top: 40, bottom: 80 })).toBe(88);
   });
 });
 
@@ -127,6 +144,5 @@ describe("Palette 위치", () => {
     ta.getBoundingClientRect = r(540, 110, 200, 40); // 한 줄로 돌아옴: "무료" 오른쪽
     onResize!();
     expect(p.root.style.left).toBe("30px");
-    expect(p.root.style.width).toBe("520px");
   });
 });

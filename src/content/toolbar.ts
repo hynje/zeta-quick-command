@@ -2,7 +2,7 @@
 import { FORMAT_BUTTONS, FormatKind } from "../shared/format";
 import { DEFAULT_EMOJIS } from "../shared/emoji";
 import { escapeHtml } from "../shared/render";
-import { findActionRow, findInputBox, inputBoxLeft } from "./editor";
+import { measureSlot } from "./editor";
 
 /**
  * zeta 아이콘 줄을 못 찾았을 때 오른쪽에 비워 둘 자리.
@@ -75,13 +75,6 @@ export class Toolbar {
   private more: HTMLDivElement;
   private pageBtn: HTMLButtonElement;
   private target: Element | null = null;
-  /**
-   * 입력 상자 top 에서 zeta 아이콘 줄 가운데까지의 거리(마지막으로 잰 값).
-   * zeta 가 출력하는 동안엔 아이콘 줄이 없으므로, 그 사이 입력을 시작해 버튼 줄이 보일 때 이 값으로 같은 높이를 유지
-   */
-  private rowOffset: number | null = null;
-  /** 마지막으로 잰 zeta 아이콘 줄 왼쪽 x — 출력 중에도 버튼 줄 오른쪽 끝(폭)을 그대로 유지 */
-  private rowLeft: number | null = null;
   private frame = 0;
   /** 입력창이 여러 줄로 커지거나 줄어들면 위치를 다시 잡는다 (zeta 는 입력 후 비동기로 크기를 바꿈) */
   private resizeObs: ResizeObserver | null =
@@ -189,22 +182,12 @@ export class Toolbar {
   }
 
   private place(target: Element): void {
-    const r = target.getBoundingClientRect();
-    const rowRect = findActionRow(target)?.getBoundingClientRect() ?? null;
-    if (rowRect) this.rowLeft = rowRect.left;
-    const { right, maxWidth } = toolbarBox(this.rowLeft, window.innerWidth);
+    const slot = measureSlot(target);
+    const { right, maxWidth } = toolbarBox(slot.rowLeft, window.innerWidth);
     Object.assign(this.root.style, { left: "0px", maxWidth: `${maxWidth}px` });
     this.fit(maxWidth);
-    this.root.style.left = `${toolbarLeft(inputBoxLeft(target) ?? r.left, right, this.root.offsetWidth)}px`;
-    const boxTop = findInputBox(target)?.getBoundingClientRect().top ?? null;
-    let centerY: number | null = null;
-    if (rowRect) {
-      centerY = rowRect.top + rowRect.height / 2;
-      if (boxTop !== null) this.rowOffset = boxTop - centerY;
-    } else if (boxTop !== null && this.rowOffset !== null) {
-      centerY = boxTop - this.rowOffset;
-    }
-    this.root.style.top = `${toolbarTop(this.root.offsetHeight, centerY, r)}px`;
+    this.root.style.left = `${toolbarLeft(slot.anchorLeft, right, this.root.offsetWidth)}px`;
+    this.root.style.top = `${toolbarTop(this.root.offsetHeight, slot.centerY, slot.input)}px`;
   }
 
   /** 폭을 넘는 버튼은 버튼 줄에서 숨기고 메뉴에서 보이게 */

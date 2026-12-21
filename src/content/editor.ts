@@ -113,3 +113,44 @@ export function inputBoxLeft(input: Element): number | null {
   }
   return left;
 }
+
+/** 서식 버튼 줄·`/` 팝업이 놓일 자리 (입력창 위, zeta 아이콘 줄과 같은 줄) */
+export interface Slot {
+  /** 입력 상자 안쪽 왼쪽 끝 x (못 찾으면 입력창 왼쪽) */
+  anchorLeft: number;
+  /** zeta 아이콘 줄 왼쪽 x (지금 없으면 마지막으로 잰 값, 한 번도 못 쟀으면 null) */
+  rowLeft: number | null;
+  /** 맞출 세로 가운데 = zeta 아이콘 줄 가운데 (지금 없으면 마지막으로 잰 입력 상자와의 거리로 계산) */
+  centerY: number | null;
+  /** 입력창 위치 */
+  input: DOMRect;
+}
+
+/**
+ * 입력 상자 top 에서 zeta 아이콘 줄 가운데까지의 거리, 아이콘 줄 왼쪽 x (마지막으로 잰 값).
+ * zeta 가 출력하는 동안엔 아이콘 줄이 사라지므로 그 사이에도 같은 자리를 쓰려고 기억해 둔다.
+ */
+let lastRowOffset: number | null = null;
+let lastRowLeft: number | null = null;
+
+export function measureSlot(input: Element): Slot {
+  const r = input.getBoundingClientRect();
+  const row = findActionRow(input);
+  const rowRect = row?.getBoundingClientRect() ?? null;
+  const boxTop = findInputBox(input)?.getBoundingClientRect().top ?? null;
+  let centerY: number | null = null;
+  if (rowRect) {
+    centerY = rowRect.top + rowRect.height / 2;
+    // 아이콘 줄 요소가 넓게 잡혀 있어도(오른쪽 정렬된 가로 전체 줄 등) 실제 아이콘의 가장 왼쪽을 쓴다
+    let left = Infinity;
+    for (const b of row!.querySelectorAll("button")) {
+      const br = b.getBoundingClientRect();
+      if (br.width && br.height) left = Math.min(left, br.left);
+    }
+    lastRowLeft = Number.isFinite(left) ? left : rowRect.left;
+    if (boxTop !== null) lastRowOffset = boxTop - centerY;
+  } else if (boxTop !== null && lastRowOffset !== null) {
+    centerY = boxTop - lastRowOffset;
+  }
+  return { anchorLeft: inputBoxLeft(input) ?? r.left, rowLeft: lastRowLeft, centerY, input: r };
+}

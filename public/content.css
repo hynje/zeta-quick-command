@@ -5,21 +5,32 @@
   background: #1f1f24;
   color: #eee;
   border: 1px solid #3a3a44;
-  border-radius: 12px;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, .35);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .3);
   font: 14px/1.5 -apple-system, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   overflow: hidden;
 }
 .zqc-panel.zqc-open { display: block; }
-.zqc-list { max-height: 200px; overflow-y: auto; padding: 4px; }
-.zqc-item { display: flex; gap: 10px; align-items: center; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+/* 단계별로 한쪽만 — 이름 고르기: 목록 / 내용 쓰기: 한 줄 카드 */
+.zqc-panel.zqc-stage-name .zqc-one, .zqc-panel.zqc-stage-input .zqc-list { display: none; }
+
+/* 이름 고르는 단계: 촘촘한 목록 */
+.zqc-list { max-height: 196px; overflow-y: auto; padding: 4px; }
+.zqc-item { display: flex; gap: 8px; align-items: center; padding: 3px 8px; border-radius: 6px; cursor: pointer; font-size: 13px; }
 .zqc-item.zqc-active { background: #6b4dff; }
-.zqc-name { font-weight: 600; font-family: ui-monospace, Menlo, Consolas, monospace; }
-.zqc-label { opacity: .75; font-size: 13px; }
-.zqc-preview { border-top: 1px solid #3a3a44; padding: 8px 12px; }
-.zqc-preview-title { font-size: 11px; opacity: .55; margin-bottom: 4px; }
+.zqc-name { font-weight: 600; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
+.zqc-label { opacity: .75; font-size: 12px; white-space: nowrap; }
+/* 고른 줄 오른쪽 작은 미리보기 (한 줄로 자름) — width 0 + flex 로 남는 자리만 써서 창 폭을 넓히지 않는다 */
+.zqc-mini { flex: 1 1 0; width: 0; min-width: 0; padding-left: 12px; text-align: right; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; color: #ece9ff; }
+.zqc-mini * { display: inline; margin: 0; padding: 0; font-size: inherit; }
+.zqc-mini em { color: rgba(255, 255, 255, .7); font-style: italic; }
+
+/* 내용 쓰는 단계: [/이름] [말풍선] [↵ 변환] 한 줄 카드 */
+.zqc-one { display: flex; align-items: flex-end; gap: 8px; padding: 4px 8px 4px 4px; }
+.zqc-tag { flex: none; align-self: center; background: #2c2a45; color: #b9b0ff; font: 600 12px/1.4 ui-monospace, Menlo, Consolas, monospace; padding: 3px 7px; border-radius: 6px; }
+.zqc-one .zqc-bubble { flex: 0 1 auto; min-width: 0; padding: 4px 12px; border-radius: 14px; max-height: calc(4.5em + 8px); /* 3줄 */ }
+.zqc-key { flex: none; align-self: center; font-size: 11px; color: #8a8a9a; white-space: nowrap; }
 .zqc-preview-body { white-space: normal; word-break: break-word; }
-.zqc-hint { font-size: 11px; opacity: .5; padding: 4px 12px 8px; }
 
 /* 미리보기: zeta 채팅의 내 메시지(보라 말풍선) 모양 — 2026-12-03 실제 화면 기준 근삿값 */
 .zqc-bubble { background: #6450e6; color: #fff; border-radius: 16px; padding: 8px 12px; max-height: 240px; overflow-y: auto; }

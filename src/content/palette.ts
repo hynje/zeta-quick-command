@@ -1,25 +1,52 @@
 import { Command, expand } from "../shared/commands";
 import { escapeHtml, renderPreview } from "../shared/render";
-import { inputBoxLeft } from "./editor";
+import { measureSlot } from "./editor";
+import { toolbarBox } from "./toolbar";
+
+/** 화면 왼쪽 끝 최소 여백 */
+const MIN_LEFT = 8;
+/** 한 줄 카드 높이 기준 — 이보다 높아지면(목록·여러 줄 글) 아래쪽을 고정하고 위로 늘어난다 */
+const ONE_LINE = 40;
+/** 이름 고르는 단계의 목록 최소 폭 — 작은 미리보기는 폭을 넓히지 않고 이 안의 남는 자리만 쓴다 */
+const LIST_MIN_WIDTH = 300;
+/** 변환 키 안내 (Tab·Enter 둘 다 됨) */
+const KEY_LABEL = "↵ 변환";
+const KEY_TITLE = "Tab 또는 Enter 로 변환 · Esc 닫기";
 
 /**
- * 팝업 가로 위치·폭: 서식 버튼 줄처럼 입력 상자 왼쪽 끝("무료" 버튼 왼쪽 선)에 고정,
- * 폭은 520px(화면이 좁으면 오른쪽 8px 여백까지, 최소 240px).
- * 입력창 폭을 따르지 않으므로 한 줄 ↔ 여러 줄로 바뀌어도 움직이지 않는다.
+ * 팝업 가로 위치·최대 폭: 서식 버튼 줄과 같은 자리(입력 상자 왼쪽 끝 ~ zeta 아이콘 줄 앞).
+ * 폭은 내용만큼(최대 maxWidth) — 입력창 폭을 따르지 않으므로 한 줄 ↔ 여러 줄로 바뀌어도 움직이지 않는다.
  */
-export function paletteBox(anchorLeft: number, viewportWidth: number): { left: number; width: number } {
-  const left = Math.max(8, anchorLeft);
-  return { left, width: Math.max(240, Math.min(520, viewportWidth - left - 8)) };
+export function paletteBox(anchorLeft: number, right: number): { left: number; maxWidth: number } {
+  const left = Math.max(MIN_LEFT, anchorLeft);
+  return { left, maxWidth: Math.max(200, right - left) };
 }
 
-/** 입력창 위에 뜨는 명령어 목록 + 미리보기 */
+/**
+ * 팝업 top: 맞출 세로 가운데(zeta 아이콘 줄 가운데)가 있으면 한 줄 카드는 그 줄에 가운데를 맞추고,
+ * 그보다 높으면(목록·여러 줄) 아래쪽을 한 줄 카드 자리에 두고 위로 늘린다.
+ * 맞출 가운데가 없으면 입력창 바로 위(자리가 없으면 아래).
+ */
+export function paletteTop(height: number, centerY: number | null, input: { top: number; bottom: number }): number {
+  if (centerY !== null) return Math.round(centerY + Math.min(height, ONE_LINE) / 2 - height);
+  const top = input.top - height - 8;
+  return top < 8 ? input.bottom + 8 : top;
+}
+
+/**
+ * 입력창 위(서식 버튼 줄 자리)에 뜨는 `/명령어` 팝업.
+ * - 이름 고르는 단계: 촘촘한 목록, 고른 줄 오른쪽에 작은 미리보기
+ * - 내용 쓰는 단계: 한 줄 카드 [/이름] [말풍선 미리보기] [↵ 변환], 말풍선은 3줄까지 늘고 넘치면 스크롤
+ */
 export class Palette {
   readonly root: HTMLDivElement;
   private list: HTMLDivElement;
+  private one: HTMLDivElement;
+  private tag: HTMLSpanElement;
   private preview: HTMLDivElement;
-  private hint: HTMLDivElement;
   private items: Command[] = [];
   private input = "";
+  private stage: "name" | "input" = "name";
   selected = 0;
   onPick: (index: number) => void = () => {};
   private target: Element | null = null;
@@ -36,11 +63,15 @@ export class Palette {
     this.root.className = "zqc-panel";
     this.root.innerHTML =
       '<div class="zqc-list"></div>' +
-      '<div class="zqc-preview"><div class="zqc-preview-title">미리보기</div><div class="zqc-preview-body zqc-bubble"></div></div>' +
-      '<div class="zqc-hint"></div>';
+      '<div class="zqc-one"><span class="zqc-tag"></span>' +
+      '<div class="zqc-preview-body zqc-bubble"></div>' +
+      `<span class="zqc-key" title="${KEY_TITLE}">${KEY_LABEL}</span></div>`;
     this.list = this.root.querySelector(".zqc-list")!;
+    this.one = this.root.querySelector(".zqc-one")!;
+    this.tag = this.root.querySelector(".zqc-tag")!;
     this.preview = this.root.querySelector(".zqc-preview-body")!;
-    this.hint = this.root.querySelector(".zqc-hint")!;
+    // 카드를 눌러도 입력창 포커스 유지
+    this.one.addEventListener("mousedown", (e) => e.preventDefault());
     document.documentElement.appendChild(this.root);
   }
 
@@ -54,9 +85,9 @@ export class Palette {
 
   /** stage: "name" = 이름 고르는 중, "input" = 이름 뒤 내용 쓰는 중 */
   show(items: Command[], input: string, resetSelection: boolean, stage: "name" | "input" = "name"): void {
-    this.hint.textContent = stage === "name" ? "↑↓ 선택 · Tab/Enter 고르기 · Esc 닫기" : "Tab/Enter 변환 · Esc 닫기";
     this.items = items;
     this.input = input;
+    this.stage = stage;
     if (resetSelection) this.selected = 0;
     this.selected = Math.min(this.selected, items.length - 1);
     this.draw();
@@ -74,29 +105,54 @@ export class Palette {
     this.target = null;
   }
 
-  /** 가로는 입력 상자 왼쪽 끝 고정, 세로는 입력창 바로 위(자리가 없으면 아래) */
+  /** 서식 버튼 줄 자리: 가로는 입력 상자 왼쪽 끝 고정, 세로는 zeta 아이콘 줄과 같은 줄(크면 위로 늘어남) */
   placeNear(target: Element): void {
     if (this.target !== target) {
       if (this.target) this.resizeObs?.unobserve(this.target);
       this.target = target;
       this.resizeObs?.observe(target);
     }
-    const r = target.getBoundingClientRect();
-    const { left, width } = paletteBox(inputBoxLeft(target) ?? r.left, window.innerWidth);
+    const slot = measureSlot(target);
+    const { right } = toolbarBox(slot.rowLeft, window.innerWidth);
+    const { left, maxWidth } = paletteBox(slot.anchorLeft, right);
     // 폭을 먼저 정해야 높이(줄바꿈)가 맞게 잰다
-    Object.assign(this.root.style, { left: `${left}px`, width: `${width}px` });
-    const h = this.root.offsetHeight;
-    let top = r.top - h - 8;
-    if (top < 8) top = r.bottom + 8;
-    this.root.style.top = `${top}px`;
+    Object.assign(this.root.style, {
+      left: `${left}px`,
+      maxWidth: `${maxWidth}px`,
+      minWidth: this.stage === "name" ? `${Math.min(LIST_MIN_WIDTH, maxWidth)}px` : "",
+    });
+    this.root.style.top = `${paletteTop(this.root.offsetHeight, slot.centerY, slot.input)}px`;
   }
 
   private draw(): void {
+    this.root.classList.toggle("zqc-stage-name", this.stage === "name");
+    this.root.classList.toggle("zqc-stage-input", this.stage === "input");
+    if (this.stage === "input") this.drawCard();
+    else this.drawList();
+    this.root.classList.add("zqc-open");
+  }
+
+  /** 내용 단계: 한 줄 카드. 글이 길어 말풍선 안에서 스크롤되면 지금 쓰는 끝부분이 보이게 */
+  private drawCard(): void {
+    const c = this.current;
+    this.list.innerHTML = "";
+    if (!c) return;
+    this.tag.textContent = `/${c.name}`;
+    this.tag.title = c.label;
+    this.preview.innerHTML = renderPreview(expand(c.template, this.input || "…").text);
+    this.preview.scrollTop = this.preview.scrollHeight;
+  }
+
+  /** 이름 단계: 촘촘한 목록, 고른 줄 오른쪽에 그 명령어의 모양을 작게 */
+  private drawList(): void {
     this.list.innerHTML = "";
     this.items.forEach((c, i) => {
       const item = document.createElement("div");
-      item.className = "zqc-item" + (i === this.selected ? " zqc-active" : "");
-      item.innerHTML = `<span class="zqc-name">/${escapeHtml(c.name)}</span><span class="zqc-label">${escapeHtml(c.label)}</span>`;
+      const active = i === this.selected;
+      item.className = "zqc-item" + (active ? " zqc-active" : "");
+      item.innerHTML =
+        `<span class="zqc-name">/${escapeHtml(c.name)}</span><span class="zqc-label">${escapeHtml(c.label)}</span>` +
+        (active ? `<span class="zqc-mini">${renderPreview(expand(c.template, this.input || "…").text)}</span>` : "");
       item.addEventListener("mousedown", (e) => {
         e.preventDefault(); // 입력창 포커스 유지
         this.onPick(i);
@@ -112,8 +168,5 @@ export class Palette {
     });
     // 선택 항목이 목록 밖에 있으면 보이게 스크롤
     this.list.children[this.selected]?.scrollIntoView({ block: "nearest" });
-    const c = this.current;
-    if (c) this.preview.innerHTML = renderPreview(expand(c.template, this.input || "…").text);
-    this.root.classList.add("zqc-open");
   }
 }
