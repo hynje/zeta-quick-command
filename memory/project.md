@@ -1,12 +1,12 @@
 # 프로젝트 현황 — 빠른 명령어 for zeta (구 Zeta 빠른 명령어)
 
-_마지막 갱신: 2026-12-21 (서식바·팝업 개선 커밋, 릴리스·문서는 다른 세션에 인수인계)_
+_마지막 갱신: 2026-12-21 (v1.1.0 준비: 버전·README·listing·CHANGELOG 커밋, push·릴리스 확인 대기)_
 
 ## 목표
 AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그램.
 `/명령어`와 서식 버튼으로 빠르게 입력하고, 보내기 전에 **zeta 화면과 똑같은 모양**으로 미리 본다.
 
-## 현재 버전: v1.0.1 (GitHub 릴리스, 스토어 제출은 사용자) — v1.0.0 **크롬 웹 스토어 게시**(https://chromewebstore.google.com/detail/jllplkpfmbfmhjljdkcglfddbmagpdhl, 2026-12-11) + GitHub 릴리스(zip)
+## 현재 버전: v1.1.0 커밋(로컬, push·GitHub 릴리스·스토어 제출 대기) / 공개된 것 v1.0.1 — v1.0.0 **크롬 웹 스토어 게시**(https://chromewebstore.google.com/detail/jllplkpfmbfmhjljdkcglfddbmagpdhl, 2026-12-11) + GitHub 릴리스(zip)
 - **(v1.0.0)** 아이콘(보라 키캡 `/Z`), 이름 `빠른 명령어 for zeta`(비공식 표시), `host_permissions` 제거. 사용자 실제 확인 후 릴리스(https://github.com/hynje/zeta-quick-command/releases/tag/v1.0.0).
 - **(v0.3.2) `/명령어` 두 단계**: Tab/Enter·클릭 = `/think ` 까지 채우고 팝업 유지(내용 미리보기) → 다시 Tab/Enter = 변환. `{input}` 없는 명령어는 바로 변환. `token.ts` `shouldComplete`·`completeName`. 사용자 실제 zeta 확인.
 - **미리보기**: micromark + GFM (zeta 와 같은 라이브러리). InfoBox 카드(보드 아이콘, `라벨: 값`, `[이름]` 구역), `{{user}}` 강조(태그 속성 안은 제외), 보라 말풍선. 문단 안 엔터 = 줄바꿈. `"대사"`·OOC 꾸밈 없음.
@@ -51,7 +51,7 @@ AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그�
 - 기존 사용자의 저장된 명령어 목록엔 `/both` 가 남을 수 있음 → 설정에서 **기본값으로** → **저장** 안내(README 에도 있음)
 
 ## 다음 할 일 (후보)
-0000. **[다른 세션 인수인계] 다음 버전 릴리스·문서 갱신** (2026-12-21 정리). 코드는 모두 커밋됨(`7898a56`·`dc913d1`·`ed9436d`, main, **push 안 함**), 사용자 실제 zeta 확인 완료. 바뀐 내용은 CHANGELOG "다음 버전 (미출시)" 에 전부 있음. 할 일:
+0000. **[진행 중] v1.1.0 릴리스·문서 갱신** (2026-12-21). 1·2번 완료(버전 1.1.0, README·listing.md 갱신, zip `release/zeta-quick-command-v1.1.0.zip`, 커밋). 남은 것: 3번 push·태그·gh release(사용자 확인 후), 4·5번. 코드는 모두 커밋됨(`7898a56`·`dc913d1`·`ed9436d`, main, **push 안 함**), 사용자 실제 zeta 확인 완료. 바뀐 내용은 CHANGELOG "다음 버전 (미출시)" 에 전부 있음. 할 일:
    1. **버전 정하기(사용자 확인)**: 기능 변화가 커서 `1.1.0` 추천. `package.json`(+lock)만 수정. CHANGELOG 제목을 `## 1.1.0 — 날짜`, ROADMAP 의 `(미출시)` 2곳을 버전으로.
    2. **README**: `/명령어` 사용법(39~43행 — 팝업이 서식 버튼 줄 자리의 한 줄 카드, "미리보기" 제목·안내 줄 없음, `↵ 변환` 에 마우스 올리면 안내, 이름 단계 고른 줄 작은 미리보기, 내용 중간 수정해도 줄 끝까지 변환), 서식 버튼 줄(60행~ — 출력 중엔 숨김·입력 시작하면 보임, 입력 상자 왼쪽·zeta 아이콘 줄 높이), 알려진 제한(128행 "zeta 화면 구조가 바뀌면 위치가 어긋날 수 있음"에 아이콘 줄·보내기 버튼 셀렉터 의존 추가 검토, 새 대화방처럼 아이콘 줄이 없으면 서식 버튼 줄이 안 보임).
    3. **릴리스**: `npm run check` → `npm run zip` → 커밋 → 태그 `v<버전>` → push(main+태그) → `gh release create`(zip 첨부). 절차는 v1.0.1 때와 같음(log 2026-12-11).

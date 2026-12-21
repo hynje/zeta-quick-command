@@ -102,3 +102,4 @@
 15. 사용자 확인: 목록 폭 문제 해결 OK. 말풍선 줄바꿈 맞춤은 여전히 실제와 달라 사용자 요청으로 되돌림(`readUserBubble`·`matchUserBubble`·CSS·테스트 제거, ONE_LINE 40). 당장 불편하지 않아 보류 — 다시 할 땐 글꼴 차이(zeta `.chat` 실제 font) 등 원인부터 확인.
 16. 사용자 요청으로 미리보기 한 줄 카드 작업 커밋(main). push 안 함. 변환 표시는 `↵ 변환`(사용자 선택 없음, 유지).
 17. 사용자 요청: 패치 업로드·문서 수정은 다른 세션에서 → project.md 다음 할 일 0000 에 인수인계(버전·README·릴리스·스토어·설명서 할 일, 남은 결정). CHANGELOG 의 "폭 520px" 문구는 이후 변경과 안 맞아 삭제.
+18. 인수인계 이어서: 버전 1.1.0(package·lock·CHANGELOG 제목·ROADMAP), README `/명령어`·서식 버튼 줄·알려진 제한, listing.md 설명 글(작은 팝업·출력 중 숨김) 갱신. check 통과(132), `npm run zip` → v1.1.0 zip. 커밋. push·태그·GitHub 릴리스는 사용자 확인 대기.
