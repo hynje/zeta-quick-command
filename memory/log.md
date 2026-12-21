@@ -101,3 +101,4 @@
 14. 사용자 확인: 카드 한 줄·3줄 스크롤 OK, 목록 OK. 문제 ① 이름 단계 작은 미리보기(`/cont` 긴 문장)가 창 폭을 넓힘 → `.zqc-mini` flex 1 1 0·width 0(남는 자리만), 목록 최소 폭 300. ② 미리보기 줄바꿈 글자 수가 실제 말풍선과 다름 → 사용자 목표 확인(실제 말풍선과 같게) + 말풍선 outerHTML 제공(`.bg-bubble-user` px-3 py-2 max-w-[506px], 안쪽 `.chat` overflow-wrap:anywhere, em pr-1 leading-[1.3em]). `editor.ts` `readUserBubble`(화면의 마지막 내 말풍선 계산 스타일, 마지막 값 기억) → `palette.ts` `matchUserBubble` 로 최대 폭·여백·글꼴·3줄 높이 적용. CSS 기본값도 506px·8/12px·오른쪽 위 각진 모서리. ONE_LINE 52. 테스트 133개 check 통과. 실제 zeta 확인 대기, 커밋 전.
 15. 사용자 확인: 목록 폭 문제 해결 OK. 말풍선 줄바꿈 맞춤은 여전히 실제와 달라 사용자 요청으로 되돌림(`readUserBubble`·`matchUserBubble`·CSS·테스트 제거, ONE_LINE 40). 당장 불편하지 않아 보류 — 다시 할 땐 글꼴 차이(zeta `.chat` 실제 font) 등 원인부터 확인.
 16. 사용자 요청으로 미리보기 한 줄 카드 작업 커밋(main). push 안 함. 변환 표시는 `↵ 변환`(사용자 선택 없음, 유지).
+17. 사용자 요청: 패치 업로드·문서 수정은 다른 세션에서 → project.md 다음 할 일 0000 에 인수인계(버전·README·릴리스·스토어·설명서 할 일, 남은 결정). CHANGELOG 의 "폭 520px" 문구는 이후 변경과 안 맞아 삭제.
