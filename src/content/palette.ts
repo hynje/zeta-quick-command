@@ -1,5 +1,16 @@
 import { Command, expand } from "../shared/commands";
 import { escapeHtml, renderPreview } from "../shared/render";
+import { inputBoxLeft } from "./editor";
+
+/**
+ * 팝업 가로 위치·폭: 서식 버튼 줄처럼 입력 상자 왼쪽 끝("무료" 버튼 왼쪽 선)에 고정,
+ * 폭은 520px(화면이 좁으면 오른쪽 8px 여백까지, 최소 240px).
+ * 입력창 폭을 따르지 않으므로 한 줄 ↔ 여러 줄로 바뀌어도 움직이지 않는다.
+ */
+export function paletteBox(anchorLeft: number, viewportWidth: number): { left: number; width: number } {
+  const left = Math.max(8, anchorLeft);
+  return { left, width: Math.max(240, Math.min(520, viewportWidth - left - 8)) };
+}
 
 /** 입력창 위에 뜨는 명령어 목록 + 미리보기 */
 export class Palette {
@@ -11,6 +22,14 @@ export class Palette {
   private input = "";
   selected = 0;
   onPick: (index: number) => void = () => {};
+  private target: Element | null = null;
+  /** zeta 는 입력 후 비동기로 입력창 크기를 바꾸므로(한 줄 ↔ 여러 줄), 크기가 바뀌면 다시 배치 */
+  private resizeObs: ResizeObserver | null =
+    typeof ResizeObserver === "function"
+      ? new ResizeObserver(() => {
+          if (this.target && this.isOpen) this.placeNear(this.target);
+        })
+      : null;
 
   constructor() {
     this.root = document.createElement("div");
@@ -51,18 +70,25 @@ export class Palette {
 
   hide(): void {
     this.root.classList.remove("zqc-open");
+    if (this.target) this.resizeObs?.unobserve(this.target);
+    this.target = null;
   }
 
+  /** 가로는 입력 상자 왼쪽 끝 고정, 세로는 입력창 바로 위(자리가 없으면 아래) */
   placeNear(target: Element): void {
+    if (this.target !== target) {
+      if (this.target) this.resizeObs?.unobserve(this.target);
+      this.target = target;
+      this.resizeObs?.observe(target);
+    }
     const r = target.getBoundingClientRect();
+    const { left, width } = paletteBox(inputBoxLeft(target) ?? r.left, window.innerWidth);
+    // 폭을 먼저 정해야 높이(줄바꿈)가 맞게 잰다
+    Object.assign(this.root.style, { left: `${left}px`, width: `${width}px` });
     const h = this.root.offsetHeight;
     let top = r.top - h - 8;
     if (top < 8) top = r.bottom + 8;
-    Object.assign(this.root.style, {
-      left: `${Math.max(8, r.left)}px`,
-      top: `${top}px`,
-      width: `${Math.min(Math.max(r.width, 320), 520)}px`,
-    });
+    this.root.style.top = `${top}px`;
   }
 
   private draw(): void {

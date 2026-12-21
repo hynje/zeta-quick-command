@@ -28,6 +28,21 @@ describe("findToken", () => {
     expect(at("첫줄\n/ooc 길게")).toMatchObject({ start: 3, name: "ooc" });
   });
 
+  it("내용 중간에 커서가 있어도(중간 수정) 내용은 줄 끝까지", () => {
+    const text = "/act 미리보기 입니다.";
+    const caret = text.indexOf(" 입니다"); // "미리보기" 뒤에 공백을 넣으려는 자리
+    expect(findToken(text, caret)).toMatchObject({ start: 0, end: text.length, input: "미리보기 입니다.", nameDone: true });
+  });
+
+  it("내용 중간 수정이어도 다음 줄은 포함하지 않는다", () => {
+    const text = "/act 미소 짓는다\n다음 줄";
+    expect(findToken(text, 7)).toMatchObject({ end: text.indexOf("\n"), input: "미소 짓는다" });
+  });
+
+  it("이름 입력 중(공백 전)이면 토큰은 커서까지", () => {
+    expect(findToken("/ac 내용", 3)).toMatchObject({ end: 3, name: "ac", nameDone: false });
+  });
+
   it("이름은 소문자로 맞춘다", () => {
     expect(at("/ACT")?.name).toBe("act");
   });

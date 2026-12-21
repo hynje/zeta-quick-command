@@ -3,7 +3,7 @@ import type { Command } from "../shared/commands";
 export interface Token {
   /** `/` 의 위치 */
   start: number;
-  /** 토큰 끝(= 커서 위치) */
+  /** 토큰 끝: 이름 입력 중이면 커서 위치, 내용 단계면 그 줄 끝(내용 중간을 고치는 중이어도 내용 전체) */
   end: number;
   /** 소문자로 바꾼 명령어 이름 */
   name: string;
@@ -22,12 +22,22 @@ export function findToken(text: string, caret: number): Token | null {
   const line = text.slice(lineStart, caret);
   const m = line.match(TOKEN_RE);
   if (!m || m.index == null) return null;
+  const nameDone = m[3] != null;
+  // 내용 단계에서 커서를 내용 중간으로 옮겨 고치는 중이면, 커서 뒤 같은 줄 내용까지 포함해야
+  // 변환·미리보기가 커서 위치에서 잘리지 않는다
+  let end = caret;
+  let input = m[4] ?? "";
+  if (nameDone) {
+    const nl = text.indexOf("\n", caret);
+    end = nl < 0 ? text.length : nl;
+    input += text.slice(caret, end);
+  }
   return {
     start: lineStart + m.index + m[1].length,
-    end: caret,
+    end,
     name: m[2].toLowerCase(),
-    input: m[4] ?? "",
-    nameDone: m[3] != null,
+    input,
+    nameDone,
   };
 }
 
