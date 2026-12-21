@@ -123,17 +123,23 @@ describe("Toolbar", () => {
 
 describe("Toolbar 위치", () => {
   afterEach(() => (document.body.innerHTML = ""));
-  it("zeta 아이콘 줄이 있으면 그 줄과 같은 높이, 입력창 왼쪽 끝에", () => {
+  it("입력 상자 왼쪽 끝, 입력 상자 top 에서 28px 위에 가운데 (멀리 있는 아이콘 줄은 따라가지 않음)", () => {
+    document.body.innerHTML =
+      '<div class="box"><button class="free"></button><textarea></textarea><button data-testid="chat-send-button"></button></div>';
+    const r = (top: number, left: number, w: number, h: number) =>
+      () => ({ top, bottom: top + h, left, right: left + w, width: w, height: h }) as DOMRect;
+    document.querySelector<HTMLElement>(".box")!.getBoundingClientRect = r(480, 50, 430, 80);
+    document.querySelector<HTMLElement>(".free")!.getBoundingClientRect = r(500, 60, 60, 32);
     const row = document.createElement("div");
     row.innerHTML = '<button aria-label="Regenerate answers"></button>';
-    row.getBoundingClientRect = () => ({ top: 440, bottom: 472, left: 330, right: 480, width: 150, height: 32 }) as DOMRect;
+    row.getBoundingClientRect = r(200, 330, 150, 32); // 대화 초반: 답변 바로 아래(화면 중간)
     document.body.appendChild(row);
-    const ta = input(500);
-    ta.getBoundingClientRect = () => ({ top: 500, bottom: 540, left: 100, right: 300, width: 200, height: 40 }) as DOMRect;
+    const ta = document.querySelector("textarea")!;
+    ta.getBoundingClientRect = r(500, 100, 200, 40);
     const tb = new Toolbar();
     tb.showFor(ta);
-    expect(tb.root.style.left).toBe("100px");
-    expect(tb.root.style.top).toBe(`${Math.round(456 - tb.root.offsetHeight / 2)}px`);
+    expect(tb.root.style.left).toBe("60px");
+    expect(tb.root.style.top).toBe(`${Math.round(452 - tb.root.offsetHeight / 2)}px`);
   });
 
   it("출력 중(아이콘 줄 없음)에도 마지막으로 잰 아이콘 줄 높이를 유지한다", () => {

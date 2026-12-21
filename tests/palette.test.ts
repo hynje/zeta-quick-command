@@ -87,12 +87,14 @@ describe("toolbarTop", () => {
 });
 
 describe("hideForOutput", () => {
-  it("출력 중(아이콘 줄 없음)이고 입력창이 비어 있으면 숨김", () =>
-    expect(hideForOutput({ hasActionRow: false, hasText: false })).toBe(true));
+  it("출력 중(보내기 버튼 비활성)이고 입력창이 비어 있으면 숨김", () =>
+    expect(hideForOutput({ sendDisabled: true, hasText: false })).toBe(true));
   it("출력 중이라도 입력을 시작하면 보임", () =>
-    expect(hideForOutput({ hasActionRow: false, hasText: true })).toBe(false));
-  it("출력이 끝났으면(아이콘 줄 있음) 보임", () =>
-    expect(hideForOutput({ hasActionRow: true, hasText: false })).toBe(false));
+    expect(hideForOutput({ sendDisabled: true, hasText: true })).toBe(false));
+  it("보낼 수 있으면(대화가 하나도 없는 새 방 포함) 빈 입력창이어도 보임", () =>
+    expect(hideForOutput({ sendDisabled: false, hasText: false })).toBe(false));
+  it("보내기 버튼을 못 찾으면 숨기지 않는다", () =>
+    expect(hideForOutput({ sendDisabled: null, hasText: false })).toBe(false));
 });
 
 describe("paletteBox", () => {

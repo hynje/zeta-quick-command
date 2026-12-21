@@ -2,7 +2,7 @@ import { Command, DEFAULT_COMMANDS, expand } from "../shared/commands";
 import { insertAtSelection, sanitizeEmojis } from "../shared/emoji";
 import { applyFormat } from "../shared/format";
 import { DEFAULT_SETTINGS, loadCommands, loadSettings, onCommandsChanged, onSettingsChanged, Settings } from "../shared/storage";
-import { Editable, findActionRow, getCaret, getSelection, getText, isChatHost, isEditable, replaceText } from "./editor";
+import { Editable, getCaret, getSelection, getText, isChatHost, isEditable, isSendDisabled, replaceText } from "./editor";
 import { Palette } from "./palette";
 import { hideForOutput, Toolbar } from "./toolbar";
 import { completeName, findToken, isMentionAtCaret, matchCommands, shouldComplete, Token } from "./token";
@@ -38,7 +38,7 @@ function refreshToolbar(): void {
   const el = focused;
   if (!el || !chatFrame || !settings.toolbar || palette.isOpen) return toolbar.hide();
   const text = getText(el);
-  if (hideForOutput({ hasActionRow: !!findActionRow(el), hasText: text.length > 0 }) || isMentionAtCaret(text, getCaret(el))) {
+  if (hideForOutput({ sendDisabled: isSendDisabled(), hasText: text.length > 0 }) || isMentionAtCaret(text, getCaret(el))) {
     toolbar.hide();
     return;
   }
@@ -157,7 +157,7 @@ window.addEventListener("scroll", reposition, true);
 document.addEventListener("transitionend", reposition, true);
 document.addEventListener("animationend", reposition, true);
 
-// zeta 가 출력을 시작·끝내면(아이콘 줄이 생기거나 사라지거나 class·style 로 보이고 숨겨짐) 입력하지 않고 있어도 바로 반영.
+// zeta 가 출력을 시작·끝내면(보내기 버튼 disabled 변화, 아이콘 줄 생김·사라짐) 입력하지 않고 있어도 바로 반영.
 // 출력 중엔 변화가 잦으므로 한 프레임에 한 번만 다시 판단. 확장 자체 UI 의 변화는 무시(배치 → 변화 → 배치 반복 방지)
 const ownUi = (n: Node) => toolbar.root.contains(n) || palette.root.contains(n);
 if (chatFrame && typeof MutationObserver === "function") {

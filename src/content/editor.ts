@@ -90,6 +90,12 @@ export function findActionRow(input: Element): Element | null {
   return best;
 }
 
+/** 보내기 버튼(`data-testid="chat-send-button"`)이 비활성인지 = zeta 가 답을 출력하는 중. 버튼을 못 찾으면 null */
+export function isSendDisabled(): boolean | null {
+  const b = document.querySelector<HTMLButtonElement>('[data-testid="chat-send-button"]');
+  return b ? b.disabled : null;
+}
+
 /** 입력 상자: 입력창에서 위로 올라가며 보내기 버튼도 감싼 첫 요소. 못 찾으면 null */
 export function findInputBox(input: Element): Element | null {
   let box = input.parentElement;
@@ -114,43 +120,41 @@ export function inputBoxLeft(input: Element): number | null {
   return left;
 }
 
-/** 서식 버튼 줄·`/` 팝업이 놓일 자리 (입력창 위, zeta 아이콘 줄과 같은 줄) */
+/** 서식 버튼 줄·`/` 팝업이 놓일 자리 (입력 상자 바로 위 고정 줄) */
 export interface Slot {
   /** 입력 상자 안쪽 왼쪽 끝 x (못 찾으면 입력창 왼쪽) */
   anchorLeft: number;
-  /** zeta 아이콘 줄 왼쪽 x (지금 없으면 마지막으로 잰 값, 한 번도 못 쟀으면 null) */
+  /** zeta 아이콘 줄 왼쪽 x — 오른쪽 끝을 여기 앞까지로 (지금 없으면 마지막으로 잰 값, 한 번도 못 쟀으면 null) */
   rowLeft: number | null;
-  /** 맞출 세로 가운데 = zeta 아이콘 줄 가운데 (지금 없으면 마지막으로 잰 입력 상자와의 거리로 계산) */
+  /** 맞출 세로 가운데 = 입력 상자 top 에서 SLOT_OFFSET 위 (입력 상자를 못 찾으면 null → 입력창 바로 위) */
   centerY: number | null;
   /** 입력창 위치 */
   input: DOMRect;
 }
 
-/**
- * 입력 상자 top 에서 zeta 아이콘 줄 가운데까지의 거리, 아이콘 줄 왼쪽 x (마지막으로 잰 값).
- * zeta 가 출력하는 동안엔 아이콘 줄이 사라지므로 그 사이에도 같은 자리를 쓰려고 기억해 둔다.
- */
-let lastRowOffset: number | null = null;
+/** 아이콘 줄 왼쪽 x (마지막으로 잰 값) — 출력 중·새 대화방처럼 아이콘 줄이 없을 때도 폭을 유지 */
 let lastRowLeft: number | null = null;
+
+/**
+ * 세로 위치는 입력 상자 top 에서 이만큼 위에 고정 (2026-12-21 캡처에서 입력 상자 바로 위 zeta 아이콘 줄 가운데 위치).
+ * 아이콘 줄은 입력창이 아니라 마지막 답변 아래에 붙어 대화 초반엔 화면 중간에 있으므로 세로 기준으로 쓰지 않는다.
+ * 입력 상자는 여러 줄이면 위로 커지므로 화면 좌표가 아니라 상자 기준으로 고정.
+ */
+const SLOT_OFFSET = 28;
 
 export function measureSlot(input: Element): Slot {
   const r = input.getBoundingClientRect();
   const row = findActionRow(input);
-  const rowRect = row?.getBoundingClientRect() ?? null;
-  const boxTop = findInputBox(input)?.getBoundingClientRect().top ?? null;
-  let centerY: number | null = null;
-  if (rowRect) {
-    centerY = rowRect.top + rowRect.height / 2;
-    // 아이콘 줄 요소가 넓게 잡혀 있어도(오른쪽 정렬된 가로 전체 줄 등) 실제 아이콘의 가장 왼쪽을 쓴다
+  if (row) {
+    // 아이콘 줄 요소가 넓게 잡혀 있어도(오른쪽 정렬된 가로 전체 줄 등) 실제 아이콘의 가장 왼쪽을 쓴다 (가로 위치는 멀리 있어도 같음)
     let left = Infinity;
-    for (const b of row!.querySelectorAll("button")) {
+    for (const b of row.querySelectorAll("button")) {
       const br = b.getBoundingClientRect();
       if (br.width && br.height) left = Math.min(left, br.left);
     }
-    lastRowLeft = Number.isFinite(left) ? left : rowRect.left;
-    if (boxTop !== null) lastRowOffset = boxTop - centerY;
-  } else if (boxTop !== null && lastRowOffset !== null) {
-    centerY = boxTop - lastRowOffset;
+    lastRowLeft = Number.isFinite(left) ? left : row.getBoundingClientRect().left;
   }
+  const boxTop = findInputBox(input)?.getBoundingClientRect().top ?? null;
+  const centerY = boxTop === null ? null : boxTop - SLOT_OFFSET;
   return { anchorLeft: inputBoxLeft(input) ?? r.left, rowLeft: lastRowLeft, centerY, input: r };
 }

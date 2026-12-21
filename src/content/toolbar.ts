@@ -44,11 +44,13 @@ export function toolbarTop(height: number, centerY: number | null, input: { top:
 }
 
 /**
- * 출력 중이라 버튼 줄을 숨길지: zeta 가 답을 출력하는 동안(입력창 오른쪽 위 아이콘 줄이 사라짐) 숨기되,
+ * 출력 중이라 버튼 줄을 숨길지: zeta 가 답을 출력하는 동안(보내기 버튼이 비활성) 숨기되,
  * 그 사이에 입력을 시작하면(입력창에 글이 있으면) 다시 보인다.
+ * 보내기 버튼은 빈 입력창에서도 활성이고 출력 중에만 비활성 (2026-12-21 사용자 확인).
+ * 아이콘 줄은 대화가 하나도 없으면 없어서 출력 판단에 쓰지 않는다. 보내기 버튼을 못 찾으면(null) 숨기지 않음.
  */
-export function hideForOutput(s: { hasActionRow: boolean; hasText: boolean }): boolean {
-  return !s.hasActionRow && !s.hasText;
+export function hideForOutput(s: { sendDisabled: boolean | null; hasText: boolean }): boolean {
+  return s.sendDisabled === true && !s.hasText;
 }
 
 /** 서식 페이지는 폭이 넉넉해도 버튼 줄에 앞 8개까지만, 나머지는 `⋯` 메뉴로 */

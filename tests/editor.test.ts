@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { findActionRow, inputBoxLeft, isChatHost, replaceText } from "../src/content/editor";
+import { findActionRow, inputBoxLeft, isChatHost, isSendDisabled, measureSlot, replaceText } from "../src/content/editor";
 
 describe("isChatHost", () => {
   it("zeta 채팅 iframe 호스트에서만 서식 버튼", () => {
@@ -98,5 +98,39 @@ describe("inputBoxLeft", () => {
     const ta = document.createElement("textarea");
     document.body.appendChild(ta);
     expect(inputBoxLeft(ta)).toBeNull();
+  });
+});
+
+describe("measureSlot", () => {
+  afterEach(() => (document.body.innerHTML = ""));
+  /** 입력 상자(top 500) + 아이콘 줄(top 지정) */
+  function scene(rowTop: number): HTMLTextAreaElement {
+    document.body.innerHTML =
+      '<div class="box"><textarea></textarea><button data-testid="chat-send-button"></button></div>';
+    document.querySelector<HTMLElement>(".box")!.getBoundingClientRect = rect(500, 80, 20, 600);
+    document.querySelector<HTMLElement>("[data-testid]")!.getBoundingClientRect = rect(520, 32, 580, 32);
+    const ta = document.querySelector("textarea")!;
+    ta.getBoundingClientRect = rect(520, 40, 100, 300);
+    actionRow(rowTop);
+    return ta;
+  }
+
+  it("세로 가운데는 입력 상자 top 에서 28px 위에 고정", () => {
+    expect(measureSlot(scene(456)).centerY).toBe(472);
+  });
+
+  it("대화 초반처럼 아이콘 줄이 멀리(답변 바로 아래) 있어도 따라가지 않는다", () => {
+    expect(measureSlot(scene(200)).centerY).toBe(472);
+  });
+});
+
+describe("isSendDisabled", () => {
+  afterEach(() => (document.body.innerHTML = ""));
+  it("보내기 버튼의 disabled 상태, 없으면 null", () => {
+    expect(isSendDisabled()).toBeNull();
+    document.body.innerHTML = '<button data-testid="chat-send-button" disabled></button>';
+    expect(isSendDisabled()).toBe(true);
+    document.querySelector("button")!.disabled = false;
+    expect(isSendDisabled()).toBe(false);
   });
 });
