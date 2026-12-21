@@ -83,3 +83,13 @@
 ## 2026-12-11
 1. 크롬 웹 스토어 게시 확인(사용자): https://chromewebstore.google.com/detail/jllplkpfmbfmhjljdkcglfddbmagpdhl . README 설치를 스토어 우선(zip 직접 설치는 보조, 둘 다 켜면 중복 동작 주의)으로, ROADMAP 방침·스토어 항목 체크, listing.md 에 주소·업데이트 절차, 새 버전 절차에 스토어 제출 추가, 설명서 설치 항목 갱신.
 2. 사용자 요청: `/ooc` 템플릿을 `(OOC: {input})` → `*(OOC: {input})*` 로(대화 밖 명령임을 `*` 로 표시). README·listing.md 예시, 테스트, CHANGELOG 반영. 이어서 `/cont` 도 같은 형태로(사용자 요청). v1.0.1 로 커밋·태그·GitHub 릴리스. 스토어 제출은 사용자가 할 일(업데이트 설명에 "기본값으로 → 저장" 안내 넣기). 이어서 설명서(Claude Docs)도 v1.0.1 반영(명령어 표·소개 문장·버전·zip 이름·수정 과정).
+
+## 2026-12-21
+1. 사용자 불편 2가지(①보낸 뒤 서식바가 출력 중인 글 가림 ②미리보기 팝업이 글 가림) 아이디어 정리. 사용자 선택: ①-A(빈 입력창이면 서식바 숨김)만 먼저 + 서식바를 커서 위치에 맞춤. ②는 보류(추천: 넓은 화면은 바깥 페이지가 옆 여백에 그림, 좁으면 좌우 배치).
+2. 구현: `index.ts` `refreshToolbar` 에 빈 입력창 조건, `editor.ts` `caretX`(거울 div 로 textarea 커서 x), `toolbar.ts` `toolbarLeft`(커서-16px, 왼쪽 12px·오른쪽 zeta 아이콘 162px 안으로 제한), CSS `transition: left`. 테스트 111개, check 통과. CHANGELOG 미출시. 실제 zeta 확인 대기, 커밋 전.
+3. 사용자 수정 요청: 빈 입력창 숨김·커서 따라가기 취소 → ①zeta 출력 중일 때만 숨김 ②가로 위치는 `/` 팝업과 같게 ③높이는 zeta 아이콘 줄에 맞춤. 사용자가 아이콘 줄·보내기 버튼 outerHTML 제공(`button[aria-label="Report message"|"Edit message"|"Regenerate with a request"|"Regenerate answers"]` 의 부모 div, `[data-testid="chat-send-button"]` disabled). 사용자 설명: 출력 중엔 아이콘 줄 없음, 보내기 버튼 비활성.
+4. 구현: 지난 코드 되돌리고 `editor.ts` `findActionRow`·`isSendDisabled`, `toolbar.ts` `toolbarBox(inputLeft,rowLeft,vw)`·`toolbarTop`·`isGenerating`, `index.ts` MutationObserver(childList+disabled, rAF 1회)로 입력 없이도 반영. 테스트 120개 check 통과. 실제 zeta 확인 대기, 커밋 전.
+5. 사용자 실제 확인: 출력 중 숨김 작동, 아이콘과 겹침 없음, 좁은 창에서 ⋯·이모지 포함 7개만 보임. 추가 요청 → 출력 중에도 입력 시작하면 다시 보이게(`hideForOutput` = 아이콘 줄 없음 && 빈 입력창, 보내기 버튼 판단 `isSendDisabled` 은 필요 없어져 제거), 좁으면 오른쪽 끝 고정하고 왼쪽("무료" 버튼 위)으로 넓힘(`toolbarBox(rowLeft,vw)`→right·maxWidth, `toolbarLeft`). 테스트 120개 check 통과. 재확인 대기, 커밋 전.
+6. 사용자 확인: 출력 중 입력 시 다시 보임·왼쪽으로 넓히기 작동. 두 줄 이상이면 zeta 가 "무료"를 아래로 내리고 입력창을 왼쪽 끝까지 넓혀 서식바가 따라 움직임 → 사용자 결정: **입력 상자 왼쪽 끝에 고정**(`/` 팝업 위치는 그대로). `editor.ts` `inputBoxLeft`(보내기 버튼을 감싼 조상 = 입력 상자, 그 안 보이는 버튼·입력창 중 가장 왼쪽). 테스트 122개 check 통과. 재확인 대기, 커밋 전.
+7. 사용자 버그: 출력 중 입력 시작해 다시 나타난 서식바 높이가 아이콘 줄과 안 맞음. 원인: 출력 중엔 아이콘 줄이 없어 "입력창 6px 위"로 대체됨. 수정: 입력 상자 top→아이콘 줄 가운데 거리·아이콘 줄 left 를 기억(`rowOffset`·`rowLeft`)해 없을 때도 같은 높이·폭. 아이콘 줄이 class·style 로 나타나거나 애니메이션일 때 대비해 MutationObserver 에 class·style·hidden·disabled 속성 추가(자체 UI 변화 무시), transitionend·animationend 에 재배치. `editor.ts` `findInputBox` 분리. 테스트 123개 check 통과. 재확인 대기, 커밋 전.
+8. 사용자 실제 zeta 확인 완료(출력 중 입력 시 높이 맞음) → 커밋(main). push 는 요청 없어 안 함.

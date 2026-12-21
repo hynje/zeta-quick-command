@@ -64,3 +64,52 @@ export function replaceText(el: Editable, next: string, caret: number, caretEnd 
     document.execCommand("insertText", false, next);
   }
 }
+
+/** 입력창 오른쪽 위 zeta 아이콘(신고·수정·요청 재생성·재생성) 버튼 이름 — 2026-12-21 사용자 제공 HTML 기준 */
+const ACTION_LABELS = ["Report message", "Edit message", "Regenerate with a request", "Regenerate answers"];
+
+/**
+ * zeta 아이콘 4개를 감싼 줄. 화면에 보이는 것 중 입력창 위에서 가장 가까운 것.
+ * zeta 가 답을 출력하는 동안엔 이 줄이 사라진다 → 없으면 null.
+ */
+export function findActionRow(input: Element): Element | null {
+  const inputTop = input.getBoundingClientRect().top;
+  const sel = ACTION_LABELS.map((l) => `button[aria-label="${l}"]`).join(",");
+  let best: Element | null = null;
+  let bestBottom = -Infinity;
+  for (const b of document.querySelectorAll(sel)) {
+    const row = b.parentElement;
+    if (!row) continue;
+    const r = row.getBoundingClientRect();
+    if (!r.width || !r.height || r.bottom > inputTop + 4) continue;
+    if (r.bottom > bestBottom) {
+      best = row;
+      bestBottom = r.bottom;
+    }
+  }
+  return best;
+}
+
+/** 입력 상자: 입력창에서 위로 올라가며 보내기 버튼도 감싼 첫 요소. 못 찾으면 null */
+export function findInputBox(input: Element): Element | null {
+  let box = input.parentElement;
+  while (box && !box.querySelector('[data-testid="chat-send-button"]')) box = box.parentElement;
+  return box;
+}
+
+/**
+ * 입력 상자(입력창·"무료"·보내기 버튼을 감싼 둥근 상자) 안쪽 왼쪽 끝 x.
+ * 입력창에서 위로 올라가며 보내기 버튼도 감싼 첫 요소를 상자로 보고, 그 안 버튼·입력창 중 가장 왼쪽.
+ * zeta 는 두 줄 이상이면 "무료" 버튼을 아래로 내리고 입력창을 왼쪽 끝까지 넓히는데, 이 값은 줄 수와 상관없이 같다.
+ * 상자를 못 찾으면 null.
+ */
+export function inputBoxLeft(input: Element): number | null {
+  const box = findInputBox(input);
+  if (!box) return null;
+  let left = input.getBoundingClientRect().left;
+  for (const b of box.querySelectorAll("button")) {
+    const r = b.getBoundingClientRect();
+    if (r.width && r.height) left = Math.min(left, r.left);
+  }
+  return left;
+}

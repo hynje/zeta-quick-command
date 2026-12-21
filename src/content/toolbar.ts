@@ -2,23 +2,55 @@
 import { FORMAT_BUTTONS, FormatKind } from "../shared/format";
 import { DEFAULT_EMOJIS } from "../shared/emoji";
 import { escapeHtml } from "../shared/render";
+import { findActionRow, findInputBox, inputBoxLeft } from "./editor";
 
 /**
- * 입력창 오른쪽 위 zeta 아이콘 4개(신고·수정·마법봉·되돌리기) 자리.
+ * zeta 아이콘 줄을 못 찾았을 때 오른쪽에 비워 둘 자리.
  * 2026-12-07 실제 화면(채팅 폭 485px) 캡처 기준: 아이콘 줄이 오른쪽 끝에서 156px 차지 + 여유 6px
  */
 const RIGHT_RESERVED = 162;
 /** 버튼 사이 간격 (content.css 의 gap 과 같게) */
 const GAP = 2;
-const LEFT = 12;
+/** 화면 왼쪽 끝 최소 여백 (`/` 팝업과 같게) */
+const MIN_LEFT = 8;
+/** zeta 아이콘 줄과 버튼 줄 사이 간격 */
+const ROW_GAP = 8;
 
 /**
- * 버튼 줄 위치·최대 폭. zeta 입력창(textarea)은 비어 있으면 아주 좁아지므로 입력창 폭이 아니라
- * 채팅 프레임(뷰포트) 폭 기준으로 왼쪽 끝에 붙인다.
+ * 버튼 줄 오른쪽 끝·최대 폭. 오른쪽 끝은 zeta 아이콘 줄 왼쪽(못 찾으면 프레임 오른쪽에서 162px),
+ * 최대 폭은 화면 왼쪽 끝(8px)까지 — 좁은 화면에선 입력창 왼쪽 버튼("무료") 위로 넘어가도 된다.
  */
-export function toolbarBox(viewportWidth: number): { left: number; maxWidth: number } {
-  return { left: LEFT, maxWidth: Math.max(120, viewportWidth - LEFT - RIGHT_RESERVED) };
+export function toolbarBox(rowLeft: number | null, viewportWidth: number): { right: number; maxWidth: number } {
+  const right = rowLeft !== null ? rowLeft - ROW_GAP : viewportWidth - RIGHT_RESERVED;
+  return { right, maxWidth: Math.max(120, right - MIN_LEFT) };
 }
+
+/**
+ * 버튼 줄 왼쪽: 보통은 입력 상자 안쪽 왼쪽 끝("무료" 버튼 왼쪽과 같은 선, 줄 수가 바뀌어도 고정). 그 자리에서 다 안 들어가면
+ * 오른쪽 끝은 그대로 두고 왼쪽으로 넓힌다(최소 8px).
+ */
+export function toolbarLeft(anchorLeft: number, right: number, width: number): number {
+  return Math.max(MIN_LEFT, Math.min(anchorLeft, right - width));
+}
+
+/**
+ * 버튼 줄 top: 맞출 세로 가운데(zeta 아이콘 줄 가운데)가 있으면 거기에 가운데를 맞추고,
+ * 없으면 입력창 바로 위(위쪽 자리가 없으면 아래).
+ */
+export function toolbarTop(height: number, centerY: number | null, input: { top: number; bottom: number }): number {
+  if (centerY !== null) return Math.round(centerY - height / 2);
+  const top = input.top - height - 6;
+  return top < 4 ? input.bottom + 6 : top;
+}
+
+/**
+ * 출력 중이라 버튼 줄을 숨길지: zeta 가 답을 출력하는 동안(입력창 오른쪽 위 아이콘 줄이 사라짐) 숨기되,
+ * 그 사이에 입력을 시작하면(입력창에 글이 있으면) 다시 보인다.
+ */
+export function hideForOutput(s: { hasActionRow: boolean; hasText: boolean }): boolean {
+  return !s.hasActionRow && !s.hasText;
+}
+
 /** 서식 페이지는 폭이 넉넉해도 버튼 줄에 앞 8개까지만, 나머지는 `⋯` 메뉴로 */
 const FIXED_COUNT = 8;
 
@@ -43,6 +75,13 @@ export class Toolbar {
   private more: HTMLDivElement;
   private pageBtn: HTMLButtonElement;
   private target: Element | null = null;
+  /**
+   * 입력 상자 top 에서 zeta 아이콘 줄 가운데까지의 거리(마지막으로 잰 값).
+   * zeta 가 출력하는 동안엔 아이콘 줄이 없으므로, 그 사이 입력을 시작해 버튼 줄이 보일 때 이 값으로 같은 높이를 유지
+   */
+  private rowOffset: number | null = null;
+  /** 마지막으로 잰 zeta 아이콘 줄 왼쪽 x — 출력 중에도 버튼 줄 오른쪽 끝(폭)을 그대로 유지 */
+  private rowLeft: number | null = null;
   private frame = 0;
   /** 입력창이 여러 줄로 커지거나 줄어들면 위치를 다시 잡는다 (zeta 는 입력 후 비동기로 크기를 바꿈) */
   private resizeObs: ResizeObserver | null =
@@ -138,7 +177,7 @@ export class Toolbar {
     return this.root.classList.contains("zqc-open");
   }
 
-  /** 입력창 바로 위, 채팅 프레임 왼쪽 끝에 붙인다. 폭은 오른쪽 zeta 아이콘 자리를 비운 만큼 */
+  /** 입력 상자 왼쪽 끝(줄 수와 상관없이 고정, 좁으면 왼쪽으로 넓힘), 오른쪽 zeta 아이콘 줄과 같은 높이에 붙인다 */
   showFor(target: Element): void {
     this.root.classList.add("zqc-open");
     if (this.target !== target) {
@@ -151,13 +190,21 @@ export class Toolbar {
 
   private place(target: Element): void {
     const r = target.getBoundingClientRect();
-    const { left, maxWidth } = toolbarBox(window.innerWidth);
-    Object.assign(this.root.style, { left: `${left}px`, maxWidth: `${maxWidth}px` });
+    const rowRect = findActionRow(target)?.getBoundingClientRect() ?? null;
+    if (rowRect) this.rowLeft = rowRect.left;
+    const { right, maxWidth } = toolbarBox(this.rowLeft, window.innerWidth);
+    Object.assign(this.root.style, { left: "0px", maxWidth: `${maxWidth}px` });
     this.fit(maxWidth);
-    const h = this.root.offsetHeight;
-    let top = r.top - h - 6;
-    if (top < 4) top = r.bottom + 6;
-    this.root.style.top = `${top}px`;
+    this.root.style.left = `${toolbarLeft(inputBoxLeft(target) ?? r.left, right, this.root.offsetWidth)}px`;
+    const boxTop = findInputBox(target)?.getBoundingClientRect().top ?? null;
+    let centerY: number | null = null;
+    if (rowRect) {
+      centerY = rowRect.top + rowRect.height / 2;
+      if (boxTop !== null) this.rowOffset = boxTop - centerY;
+    } else if (boxTop !== null && this.rowOffset !== null) {
+      centerY = boxTop - this.rowOffset;
+    }
+    this.root.style.top = `${toolbarTop(this.root.offsetHeight, centerY, r)}px`;
   }
 
   /** 폭을 넘는 버튼은 버튼 줄에서 숨기고 메뉴에서 보이게 */

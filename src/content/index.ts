@@ -2,9 +2,9 @@ import { Command, DEFAULT_COMMANDS, expand } from "../shared/commands";
 import { insertAtSelection, sanitizeEmojis } from "../shared/emoji";
 import { applyFormat } from "../shared/format";
 import { DEFAULT_SETTINGS, loadCommands, loadSettings, onCommandsChanged, onSettingsChanged, Settings } from "../shared/storage";
-import { Editable, getCaret, getSelection, getText, isChatHost, isEditable, replaceText } from "./editor";
+import { Editable, findActionRow, getCaret, getSelection, getText, isChatHost, isEditable, replaceText } from "./editor";
 import { Palette } from "./palette";
-import { Toolbar } from "./toolbar";
+import { hideForOutput, Toolbar } from "./toolbar";
 import { completeName, findToken, isMentionAtCaret, matchCommands, shouldComplete, Token } from "./token";
 
 let commands: Command[] = DEFAULT_COMMANDS.slice();
@@ -30,10 +30,15 @@ let focused: Editable | null = null;
 /** 채팅 입력창(zeta 채팅 iframe 안)에서만 — 검색창·프로필 폼 등엔 띄우지 않음 */
 const chatFrame = isChatHost(location.hostname);
 
-/** 버튼 줄 표시 여부: 채팅 iframe 이고, 설정이 켜져 있고, `/` 팝업이 닫혀 있고, zeta 의 `@` 서술자 선택 중이 아닐 때 */
+/**
+ * 버튼 줄 표시 여부: 채팅 iframe 이고, 설정이 켜져 있고, `/` 팝업이 닫혀 있고, zeta 의 `@` 서술자 선택 중이 아니고,
+ * zeta 가 답을 출력하는 중이 아닐 때 (출력 중엔 숨겨 새로 나오는 글을 가리지 않게. 단 그 사이 입력을 시작하면 보임)
+ */
 function refreshToolbar(): void {
   const el = focused;
-  if (!el || !chatFrame || !settings.toolbar || palette.isOpen || isMentionAtCaret(getText(el), getCaret(el))) {
+  if (!el || !chatFrame || !settings.toolbar || palette.isOpen) return toolbar.hide();
+  const text = getText(el);
+  if (hideForOutput({ hasActionRow: !!findActionRow(el), hasText: text.length > 0 }) || isMentionAtCaret(text, getCaret(el))) {
     toolbar.hide();
     return;
   }
@@ -148,3 +153,22 @@ const reposition = () => {
 };
 window.addEventListener("resize", reposition);
 window.addEventListener("scroll", reposition, true);
+// zeta 아이콘 줄이 애니메이션으로 나타나면 다 나타난 뒤 위치를 다시 잰다
+document.addEventListener("transitionend", reposition, true);
+document.addEventListener("animationend", reposition, true);
+
+// zeta 가 출력을 시작·끝내면(아이콘 줄이 생기거나 사라지거나 class·style 로 보이고 숨겨짐) 입력하지 않고 있어도 바로 반영.
+// 출력 중엔 변화가 잦으므로 한 프레임에 한 번만 다시 판단. 확장 자체 UI 의 변화는 무시(배치 → 변화 → 배치 반복 방지)
+const ownUi = (n: Node) => toolbar.root.contains(n) || palette.root.contains(n);
+if (chatFrame && typeof MutationObserver === "function") {
+  let pending = 0;
+  new MutationObserver((list) => {
+    if (pending || !focused || list.every((m) => ownUi(m.target))) return;
+    pending = requestAnimationFrame(() => {
+      pending = 0;
+      refreshToolbar();
+    });
+  }).observe(document.documentElement, {
+    childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style", "hidden", "disabled"],
+  });
+}

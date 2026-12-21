@@ -120,3 +120,40 @@ describe("Toolbar", () => {
     expect(tb.root.querySelector(".zqc-tb-menu")!.classList.contains("zqc-open")).toBe(false);
   });
 });
+
+describe("Toolbar 위치", () => {
+  afterEach(() => (document.body.innerHTML = ""));
+  it("zeta 아이콘 줄이 있으면 그 줄과 같은 높이, 입력창 왼쪽 끝에", () => {
+    const row = document.createElement("div");
+    row.innerHTML = '<button aria-label="Regenerate answers"></button>';
+    row.getBoundingClientRect = () => ({ top: 440, bottom: 472, left: 330, right: 480, width: 150, height: 32 }) as DOMRect;
+    document.body.appendChild(row);
+    const ta = input(500);
+    ta.getBoundingClientRect = () => ({ top: 500, bottom: 540, left: 100, right: 300, width: 200, height: 40 }) as DOMRect;
+    const tb = new Toolbar();
+    tb.showFor(ta);
+    expect(tb.root.style.left).toBe("100px");
+    expect(tb.root.style.top).toBe(`${Math.round(456 - tb.root.offsetHeight / 2)}px`);
+  });
+
+  it("출력 중(아이콘 줄 없음)에도 마지막으로 잰 아이콘 줄 높이를 유지한다", () => {
+    document.body.innerHTML =
+      '<div class="box"><textarea></textarea><button data-testid="chat-send-button"></button></div>';
+    const box = document.querySelector<HTMLElement>(".box")!;
+    box.getBoundingClientRect = () => ({ top: 480, bottom: 560, left: 50, right: 480, width: 430, height: 80 }) as DOMRect;
+    const ta = document.querySelector("textarea")!;
+    ta.getBoundingClientRect = () => ({ top: 500, bottom: 540, left: 100, right: 300, width: 200, height: 40 }) as DOMRect;
+    const row = document.createElement("div");
+    row.innerHTML = '<button aria-label="Regenerate answers"></button>';
+    row.getBoundingClientRect = () => ({ top: 440, bottom: 472, left: 330, right: 480, width: 150, height: 32 }) as DOMRect;
+    document.body.appendChild(row);
+    const tb = new Toolbar();
+    tb.showFor(ta);
+    const withRow = tb.root.style.top;
+    row.remove(); // 출력 시작 → 아이콘 줄 사라짐
+    tb.hide();
+    tb.showFor(ta); // 출력 중 입력 시작
+    expect(tb.root.style.top).toBe(withRow);
+  });
+});
+
