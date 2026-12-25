@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "빠른 명령어 for zeta"
+  },
+  "appDesc": {
+    "message": "zeta 채팅창에서 /명령어와 서식 버튼으로 빠르게 입력하고, 보내기 전에 zeta 화면 그대로 미리 봅니다. (비공식 확장)"
+  },
+  "settingsTitle": {
+    "message": "빠른 명령어 for zeta 설정"
+  }
+}

@@ -1,4 +1,5 @@
 import { Command, expand } from "../shared/commands";
+import { getLang, t } from "../shared/i18n";
 import { escapeHtml, renderPreview } from "../shared/render";
 import { measureSlot } from "./editor";
 import { toolbarBox } from "./toolbar";
@@ -9,9 +10,6 @@ const MIN_LEFT = 8;
 const ONE_LINE = 40;
 /** 이름 고르는 단계의 목록 최소 폭 — 작은 미리보기는 폭을 넓히지 않고 이 안의 남는 자리만 쓴다 */
 const LIST_MIN_WIDTH = 300;
-/** 변환 키 안내 (Tab·Enter 둘 다 됨) */
-const KEY_LABEL = "↵ 변환";
-const KEY_TITLE = "Tab 또는 Enter 로 변환 · Esc 닫기";
 
 /**
  * 팝업 가로 위치·최대 폭: 서식 버튼 줄과 같은 자리(입력 상자 왼쪽 끝 ~ zeta 아이콘 줄 앞).
@@ -65,14 +63,24 @@ export class Palette {
       '<div class="zqc-list"></div>' +
       '<div class="zqc-one"><span class="zqc-tag"></span>' +
       '<div class="zqc-preview-body zqc-bubble"></div>' +
-      `<span class="zqc-key" title="${KEY_TITLE}">${KEY_LABEL}</span></div>`;
+      '<span class="zqc-key"></span></div>';
     this.list = this.root.querySelector(".zqc-list")!;
     this.one = this.root.querySelector(".zqc-one")!;
     this.tag = this.root.querySelector(".zqc-tag")!;
     this.preview = this.root.querySelector(".zqc-preview-body")!;
+    this.refreshLang();
     // 카드를 눌러도 입력창 포커스 유지
     this.one.addEventListener("mousedown", (e) => e.preventDefault());
     document.documentElement.appendChild(this.root);
+  }
+
+  /** 현재 언어로 문구를 다시 넣는다 (Tab·Enter 둘 다 변환). 고른 항목은 그대로 */
+  refreshLang(): void {
+    this.root.lang = getLang();
+    const key = this.root.querySelector<HTMLElement>(".zqc-key")!;
+    key.textContent = t("keyLabel");
+    key.title = t("keyTitle");
+    if (this.isOpen) this.draw();
   }
 
   get isOpen(): boolean {

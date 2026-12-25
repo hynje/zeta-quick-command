@@ -15,7 +15,9 @@
 ### 이름 · 요약
 manifest 에서 자동으로 들어간다. 대시보드에서 따로 고칠 수 없다.
 
-- 이름: `빠른 명령어 for zeta`
+다음 버전부터 이름·요약은 `public/_locales/<언어>/messages.json` 에서 언어별로 들어간다. 기본 언어(`default_locale`)는 영어.
+
+- 이름: `빠른 명령어 for zeta` / `Quick Commands for zeta` / `クイックコマンド for zeta`
 - 요약(132자 이하): `zeta 채팅창에서 /명령어와 서식 버튼으로 빠르게 입력하고, 보내기 전에 zeta 화면 그대로 미리 봅니다. (비공식 확장)`
 
 ### 설명 (Description)
@@ -45,7 +47,7 @@ zeta 와 같은 방식(마크다운)으로 그린 미리보기를 보여 줍니�
 버튼 줄 오른쪽 아이콘을 누르면 자주 쓰는 이모지 줄로 바뀝니다. 누르면 커서 위치에 바로 들어갑니다. 이모지 목록은 설정에서 바꿀 수 있습니다.
 
 ■ 나만의 명령어
-툴바의 확장 아이콘을 누르면 설정이 열립니다. 명령어를 추가·수정·삭제할 수 있고, 템플릿 아래에 미리보기가 바로 보입니다. 설정은 같은 구글 계정의 크롬끼리 동기화됩니다.
+툴바의 확장 아이콘을 누르면 설정이 열립니다. 명령어를 직접 만들거나 기본 명령어를 복사해서 고칠 수 있고, 미리보기가 바로 보입니다. 화면 언어는 한국어·영어·일본어 중에서 고를 수 있습니다. 설정은 같은 구글 계정의 크롬끼리 동기화됩니다.
 
 ■ 개인정보
 · 요청 권한은 storage(설정 저장) 하나뿐입니다.
@@ -56,9 +58,84 @@ zeta 와 같은 방식(마크다운)으로 그린 미리보기를 보여 줍니�
 문의·버그 제보: https://github.com/hynje/zeta-quick-command/issues
 ```
 
+### 영어·일본어 설명 (다음 버전 제출 때)
+새 zip 을 올린 뒤 대시보드 스토어 등록정보에서 언어를 바꿔 가며 각각 붙여 넣는다. 한국어 설명도 한국어 칸에 있는지 확인한다. 스크린샷은 한국어 화면 그대로다.
+
+**English**
+```text
+Quick Commands for zeta helps you write in zeta (zeta-ai.io) chat without typing the symbols for narration, dialogue, thoughts and OOC by hand. You can preview how a message will look before you send it.
+
+* This is an unofficial extension made by an individual. It is not affiliated with zeta.
+
+■ Type faster with /commands
+Type / in the chat box to open a small command list just above it.
+· /act smiles → *smiles*
+· /say Hello → "Hello"
+· /think I knew it → *('I knew it')*
+· /ooc make it longer → *(OOC: make it longer)*
+· /time, /scene, /cont: time skip, scene change, continue the scene
+Pick a command with the arrow keys and press Tab/Enter to fill in its name. Write your text, then press Tab/Enter again to convert it. Nothing is sent until you send it. Undo with Ctrl/Cmd+Z.
+
+■ Preview before you send
+See italics, bold, headings, quotes, InfoBox status cards and {{user}} in a chat-style preview.
+
+■ Formatting buttons
+Bold, italic, strikethrough, heading, divider, quote and more sit above the chat box. Select text and press a button to format just that part. The buttons hide while zeta is writing a reply.
+
+■ Emoji buttons
+Switch the button row to your favorite emoji and insert them with one click. You can edit the list in settings.
+
+■ Your own commands
+Click the extension icon to open settings. Create your own commands, or copy a built-in one and edit it. The interface is available in English, Korean and Japanese. Settings sync between Chrome browsers signed in to the same Google account.
+
+■ Privacy
+· The only permission requested is storage, for saving your settings.
+· It runs only on zeta and inside the zeta chat box.
+· Your chats are never sent anywhere or saved. Only your commands and settings are stored.
+
+Source code and guide (Korean): https://github.com/hynje/zeta-quick-command
+Questions and bug reports: https://github.com/hynje/zeta-quick-command/issues
+```
+
+**日本語**
+```text
+zeta（zeta-ai.io）のチャットで、地の文・セリフ・心の声・OOCの記号を毎回手で入力しなくて済むようにする拡張機能です。送信前に、メッセージの見た目を確認できます。
+
+※ 個人が作成した非公式の拡張機能です。zetaの公式プログラムではありません。
+
+■ /コマンドですばやく入力
+入力欄に / を入力すると、すぐ上に小さなコマンド一覧が表示されます。
+· /act 微笑む → *微笑む*
+· /say こんにちは → 「こんにちは」
+· /think やっぱり → *（やっぱり）*
+· /ooc もう少し長く → *(OOC: もう少し長く)*
+· /time、/scene、/cont：時間経過、場面転換、続きを進める
+矢印キーで選んで Tab/Enter を押すとコマンド名が入ります。内容を書いてもう一度 Tab/Enter を押すと変換されます。自分で送信するまでメッセージは送られません。Ctrl/Cmd+Z で元に戻せます。
+
+■ 送信前にプレビュー
+斜体・太字・見出し・引用・InfoBoxのステータス・{{user}} を、チャットに近い見た目で確認できます。
+
+■ 書式ボタン
+太字・斜体・取り消し線・見出し・区切り線・引用などのボタンが入力欄の上に表示されます。文字を選択して押すと、その部分だけに書式が付きます。zetaが返信を書いている間は隠れます。
+
+■ 絵文字ボタン
+ボタンの列を絵文字に切り替えて、ワンクリックで入力できます。絵文字の一覧は設定で変更できます。
+
+■ 自分だけのコマンド
+拡張機能のアイコンを押すと設定が開きます。コマンドを新しく作ったり、基本コマンドをコピーして編集したりできます。表示言語は日本語・英語・韓国語から選べます。設定は同じGoogleアカウントのChrome間で同期されます。
+
+■ プライバシー
+· 必要な権限は storage（設定の保存）だけです。
+· zetaの画面とzetaのチャット欄でのみ動作します。
+· チャットの内容を送信・保存することはありません。保存するのはコマンドと設定だけです。
+
+ソースコードと使い方（韓国語）：https://github.com/hynje/zeta-quick-command
+お問い合わせ・不具合の報告：https://github.com/hynje/zeta-quick-command/issues
+```
+
 ### 카테고리 · 언어
 - 카테고리: **생산성 → 도구** (Productivity → Tools)
-- 언어: **한국어**
+- 언어: **한국어** (다음 버전부터 영어·일본어 소개 글도 추가)
 
 ### 그래픽 자료
 | 칸 | 크기 | 파일 | 필수 |
@@ -90,7 +167,7 @@ zeta(zeta-ai.io) 채팅 입력창에서 /명령어와 서식·이모지 버튼�
 
 **storage**
 ```text
-사용자가 만든 명령어 목록과 설정(서식 버튼 표시 여부, 이모지 목록)을 chrome.storage.sync 에 저장해, 다시 열어도 유지되고 사용자의 크롬끼리 동기화되게 하기 위해 사용합니다. 그 밖의 데이터는 저장하지 않습니다.
+사용자가 만든 명령어 목록과 설정(언어, 서식 버튼 표시 여부, 이모지 목록)을 chrome.storage.sync 에 저장해, 다시 열어도 유지되고 사용자의 크롬끼리 동기화되게 하기 위해 사용합니다. 그 밖의 데이터는 저장하지 않습니다.
 ```
 
 **호스트 권한** (content script 가 실행되는 주소: `zeta-ai.io`, `*.zeta-ai.io`, `frame.pingpong.ai`)

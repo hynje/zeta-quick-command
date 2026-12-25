@@ -1,6 +1,7 @@
 // zeta 와 같은 방식(micromark + GFM)으로 메시지를 HTML 로 바꿔 미리보기에 쓴다.
 import { micromark } from "micromark";
 import { gfm, gfmHtml } from "micromark-extension-gfm";
+import { t } from "./i18n";
 
 export function escapeHtml(s: string): string {
   return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
@@ -37,7 +38,7 @@ function renderInfoBox(body: string): string {
       const value = line.slice(i + 1).trim();
       return `<div class="zqc-ib-row"><span class="zqc-ib-label">${label}</span> <span class="zqc-ib-value">${value}</span></div>`;
     });
-  return `<details class="zqc-infobox" open><summary class="zqc-infobox-title">${BOARD_ICON}상태창</summary>${rows.join("")}</details>`;
+  return `<details class="zqc-infobox" open><summary class="zqc-infobox-title">${BOARD_ICON}${escapeHtml(t("infobox"))}</summary>${rows.join("")}</details>`;
 }
 
 export function renderPreview(text: string): string {

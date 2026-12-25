@@ -1,6 +1,6 @@
 # 프로젝트 현황 — 빠른 명령어 for zeta (구 Zeta 빠른 명령어)
 
-_마지막 갱신: 2026-12-21 (v1.1.0 GitHub 릴리스·스토어 제출 완료, 검토 대기)_
+_마지막 갱신: 2026-12-25 (다국어·기본/내 명령어 분리 구현·실제 zeta 확인·커밋, 미출시)_
 
 ## 목표
 AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그램.
@@ -22,7 +22,9 @@ AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그�
 
 ## 기술 구조
 - Manifest V3, TypeScript + esbuild(`scripts/build.mjs`, 배포는 minify) → `dist/`, vitest(happy-dom) 테스트 85개
-- 저장: `chrome.storage.sync` — `zqcCommands`(명령어), `zqcSettings`(`{ toolbar, emojis? }`)
+- **(미출시, 2026-12-25) 다국어 ko·en·ja**: `src/shared/i18n.ts`(`t`·`setLang`·`resolveLang`), `zqcSettings.lang`(없으면 자동 = 크롬 언어, 그 외 영어). 이름·소개는 `public/_locales`(`default_locale: en`).
+- **(미출시, 2026-12-25) 기본/내 명령어 분리**: 기본은 잠금 + 켜고 끄기 + 복사해서 수정, 중복·빈칸은 저장 막음. `commands.ts` `activeCommands`·`findProblems`·`migrateLegacy`. 기본 템플릿을 바꿀 때는 예전 문장을 `OLD_TEMPLATES` 에 넣어야 예전 목록이 제대로 변환됨.
+- 저장: `chrome.storage.sync` — `zqcUserCommands`(`{ custom, off }`), `zqcSettings`(`{ toolbar, emojis?, lang? }`), 예전 `zqcCommands` 는 새 키가 없을 때만 읽고 지우지 않음
 - 주요 파일
   - `src/shared/render.ts` 미리보기 (micromark + 후처리: softBreaks, InfoBox, `{{user}}`)
   - `src/shared/format.ts` 서식 버튼 순수 로직 `applyFormat`, `FORMAT_BUTTONS`
@@ -51,6 +53,7 @@ AI 채팅 사이트 zeta(zeta-ai.io)에서 동작하는 크롬 확장 프로그�
 - 기존 사용자의 저장된 명령어 목록엔 `/both` 가 남을 수 있음 → 설정에서 **기본값으로** → **저장** 안내(README 에도 있음)
 
 ## 다음 할 일 (후보)
+00000. **다국어·명령어 분리 출시** — (실제 zeta 확인·커밋 완료 2026-12-25) 버전 결정 → 릴리스·스토어 제출. 스토어엔 영어·일본어 소개 글을 언어별로 추가(`listing.md`). 설정 화면이 바뀌어 스토어 스크린샷 ⑤·설명서 사진 교체 필요. zeta 영어·일본어 화면의 상태창 제목은 미확인(`Status`·`ステータス` 는 임의 번역).
 0000. **[진행 중] v1.1.0 릴리스·문서 갱신** (2026-12-21). 1·2번 완료(버전 1.1.0, README·listing.md 갱신, zip `release/zeta-quick-command-v1.1.0.zip`, 커밋). 3번 push·태그·GitHub 릴리스 완료(2026-12-21). 스토어 제출 완료(사용자, 2026-12-21) — 검토 대기. 게시되면 특별히 할 일 없음(README·설명서는 이미 1.1.0 기준). 2026-12-21 사용자 캡처 3장으로 스토어 스크린샷 5장(① 목록 ② 한 줄 카드 ③ 서식 ④ 이모지 ⑤ 설정 — 번호 하나씩 밀림)·마키(좁은 목록 캡처 `src/popup-narrow.png`) 다시 만듦, 설명서도 v1.1.0 반영(버전·zip 이름·날짜·/명령어·서식 버튼 줄·수정 과정 여덟 번·1.1.0 행·알려진 제한·테스트 136, 사진 4장 교체: 소개=서식 줄, /명령어=목록·카드, 미리보기=카드 확대). 코드는 모두 커밋됨(`7898a56`·`dc913d1`·`ed9436d` + 출력 판단을 보내기 버튼으로·세로 위치 입력 상자 기준 고정, main, **push 안 함**), 사용자 실제 zeta 확인 완료. 바뀐 내용은 CHANGELOG "다음 버전 (미출시)" 에 전부 있음. 할 일:
    1. **버전 정하기(사용자 확인)**: 기능 변화가 커서 `1.1.0` 추천. `package.json`(+lock)만 수정. CHANGELOG 제목을 `## 1.1.0 — 날짜`, ROADMAP 의 `(미출시)` 2곳을 버전으로.
    2. **README**: `/명령어` 사용법(39~43행 — 팝업이 서식 버튼 줄 자리의 한 줄 카드, "미리보기" 제목·안내 줄 없음, `↵ 변환` 에 마우스 올리면 안내, 이름 단계 고른 줄 작은 미리보기, 내용 중간 수정해도 줄 끝까지 변환), 서식 버튼 줄(60행~ — 출력 중엔 숨김·입력 시작하면 보임, 입력 상자 왼쪽·zeta 아이콘 줄 높이), 알려진 제한(128행 "zeta 화면 구조가 바뀌면 위치가 어긋날 수 있음"에 아이콘 줄·보내기 버튼 셀렉터 의존 추가 검토, 새 대화방처럼 아이콘 줄이 없으면 서식 버튼 줄이 안 보임).

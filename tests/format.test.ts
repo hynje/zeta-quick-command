@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyFormat, FORMAT_BUTTONS } from "../src/shared/format";
+import { applyFormat, formatButtons } from "../src/shared/format";
 
 describe("applyFormat — 감싸기", () => {
   it("선택한 글자를 볼드로 감싸고 선택 유지", () =>
@@ -38,17 +38,17 @@ describe("applyFormat — 블록·삽입", () => {
     expect(applyFormat("", 0, 0, "codeBlock")).toEqual({ text: "```\n\n```", selStart: 4, selEnd: 4 }));
 });
 
-describe("FORMAT_BUTTONS", () => {
+describe("formatButtons", () => {
   it("고정 노출 순서", () =>
-    expect(FORMAT_BUTTONS.slice(0, 8).map((b) => b.kind)).toEqual([
+    expect(formatButtons().slice(0, 8).map((b) => b.kind)).toEqual([
       "bold", "italic", "strike", "heading", "divider", "quote", "boldItalic", "enlarge",
     ]));
   it("11개 모두 있음 (InfoBox·{{user}} 버튼 없음)", () => {
-    expect(FORMAT_BUTTONS).toHaveLength(11);
-    expect(FORMAT_BUTTONS.map((b) => b.label)).not.toContain("InfoBox");
-    expect(FORMAT_BUTTONS.map((b) => b.label)).not.toContain("{{user}}");
+    expect(formatButtons()).toHaveLength(11);
+    expect(formatButtons().map((b) => b.label)).not.toContain("InfoBox");
+    expect(formatButtons().map((b) => b.label)).not.toContain("{{user}}");
   });
-  it("코드 블록 버튼 이름은 ```", () => expect(FORMAT_BUTTONS.find((b) => b.kind === "codeBlock")?.label).toBe("```"));
+  it("코드 블록 버튼 이름은 ```", () => expect(formatButtons().find((b) => b.kind === "codeBlock")?.label).toBe("```"));
 });
 
 describe("applyFormat — 리뷰 수정", () => {

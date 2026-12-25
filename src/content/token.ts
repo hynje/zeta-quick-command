@@ -14,7 +14,7 @@ export interface Token {
 }
 
 // 줄 시작, 공백, 또는 기호(*, ", ) 등) 뒤의 "/" 만 명령어로 인식 (URL·분수 등은 무시)
-const TOKEN_RE = /(^|[^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ/:])\/([^\s/]*)(?:(\s)(.*))?$/;
+const TOKEN_RE = /(^|[^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣぁ-ゖァ-ヺー々一-龯/:])\/([^\s/]*)(?:(\s)(.*))?$/;
 
 /** 커서가 있는 줄에서 `/명령어 내용` 토큰을 찾는다 */
 export function findToken(text: string, caret: number): Token | null {

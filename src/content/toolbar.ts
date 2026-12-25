@@ -1,6 +1,7 @@
 // 입력창 위 서식 바로가기 버튼 줄 (UI 전용) — 서식 페이지 ↔ 이모지 페이지
-import { FORMAT_BUTTONS, FormatKind } from "../shared/format";
+import { formatButtons, FormatKind } from "../shared/format";
 import { DEFAULT_EMOJIS } from "../shared/emoji";
+import { getLang, t } from "../shared/i18n";
 import { escapeHtml } from "../shared/render";
 import { measureSlot } from "./editor";
 
@@ -88,13 +89,13 @@ export class Toolbar {
     // 줄 | ⋯ | 페이지 전환(맨 오른쪽 고정) | 메뉴(위로 띄움)
     this.root.innerHTML =
       '<div class="zqc-tb-bar"></div>' +
-      '<button type="button" class="zqc-tb-btn zqc-tb-more" title="더보기">⋯</button>' +
+      '<button type="button" class="zqc-tb-btn zqc-tb-more">⋯</button>' +
       '<button type="button" class="zqc-tb-btn zqc-tb-page"></button>' +
       '<div class="zqc-tb-menu"></div>';
     this.bar = this.root.querySelector(".zqc-tb-bar")!;
     this.more = this.root.querySelector(".zqc-tb-menu")!;
     this.pageBtn = this.root.querySelector(".zqc-tb-page")!;
-    this.render();
+    this.refreshLang();
     // 버튼을 눌러도 입력창 포커스·선택이 유지되게
     this.root.addEventListener("mousedown", (e) => e.preventDefault());
     this.root.addEventListener("click", (e) => {
@@ -125,6 +126,14 @@ export class Toolbar {
     if (this.page === "emoji") this.render();
   }
 
+  /** 현재 언어로 문구를 다시 넣는다. 보고 있던 페이지는 그대로 */
+  refreshLang(): void {
+    this.root.lang = getLang();
+    this.root.querySelector<HTMLElement>(".zqc-tb-more")!.title = t("more");
+    this.render();
+    if (this.target && this.isOpen) this.place(this.target);
+  }
+
   private setPage(page: ToolbarPage): void {
     this.page = page;
     this.render();
@@ -144,15 +153,15 @@ export class Toolbar {
     let btns: string[];
     let barCount: number;
     if (this.page === "format") {
-      btns = FORMAT_BUTTONS.map((b, i) =>
+      btns = formatButtons().map((b, i) =>
         `<button type="button" class="zqc-tb-btn" data-i="${i}" data-kind="${b.kind}" title="${escapeHtml(b.title)}">${escapeHtml(b.label)}</button>`);
       barCount = FIXED_COUNT;
-      this.setPageButton(EMOJI_ICON, "이모지");
+      this.setPageButton(EMOJI_ICON, t("pageEmoji"));
     } else {
       btns = this.emojis.map((c, i) =>
         `<button type="button" class="zqc-tb-btn zqc-tb-emoji" data-i="${i}" data-emoji="${escapeHtml(c)}">${escapeHtml(c)}</button>`);
       barCount = btns.length;
-      this.setPageButton(FORMAT_ICON, "서식");
+      this.setPageButton(FORMAT_ICON, t("pageFormat"));
     }
     this.bar.innerHTML = btns.slice(0, barCount).join("");
     this.more.innerHTML = btns.join("");

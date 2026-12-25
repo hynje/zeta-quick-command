@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Quick Commands for zeta"
+  },
+  "appDesc": {
+    "message": "Type faster in zeta chat with /commands and formatting buttons, and preview messages before you send them. (Unofficial)"
+  },
+  "settingsTitle": {
+    "message": "Quick Commands for zeta settings"
+  }
+}

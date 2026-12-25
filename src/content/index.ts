@@ -1,19 +1,37 @@
-import { Command, DEFAULT_COMMANDS, expand } from "../shared/commands";
+import { activeCommands, Command, expand, UserCommands } from "../shared/commands";
 import { insertAtSelection, sanitizeEmojis } from "../shared/emoji";
 import { applyFormat } from "../shared/format";
-import { DEFAULT_SETTINGS, loadCommands, loadSettings, onCommandsChanged, onSettingsChanged, Settings } from "../shared/storage";
+import { browserLang, getLang, resolveLang, setLang } from "../shared/i18n";
+import { DEFAULT_SETTINGS, loadSettings, loadUserCommands, onSettingsChanged, onUserCommandsChanged, Settings } from "../shared/storage";
 import { Editable, getCaret, getSelection, getText, isChatHost, isEditable, isSendDisabled, replaceText } from "./editor";
 import { Palette } from "./palette";
 import { hideForOutput, Toolbar } from "./toolbar";
 import { completeName, findToken, isMentionAtCaret, matchCommands, shouldComplete, Token } from "./token";
 
-let commands: Command[] = DEFAULT_COMMANDS.slice();
-loadCommands().then((list) => (commands = list));
-onCommandsChanged((list) => (commands = list));
+// 화면을 만들기 전에 크롬 언어로 시작하고, 설정을 읽으면 고른 언어로 바꾼다
+setLang(resolveLang("auto", browserLang()));
+
+let user: UserCommands = { custom: [], off: [] };
+let commands: Command[] = activeCommands(user, getLang());
+function useCommands(u: UserCommands): void {
+  user = u;
+  commands = activeCommands(user, getLang());
+}
+loadUserCommands().then(useCommands);
+onUserCommandsChanged(useCommands);
 
 let settings: Settings = { ...DEFAULT_SETTINGS };
 function useSettings(s: Settings): void {
   settings = s;
+  const lang = resolveLang(s.lang, browserLang());
+  if (lang !== getLang()) {
+    setLang(lang);
+    useCommands(user);
+    toolbar.refreshLang();
+    palette.refreshLang();
+    // 열려 있는 팝업의 명령어 설명·미리보기도 새 언어로
+    if (palette.isOpen && target) update(target);
+  }
   toolbar.setEmojis(sanitizeEmojis(s.emojis));
   refreshToolbar();
 }

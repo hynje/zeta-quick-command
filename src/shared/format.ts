@@ -1,4 +1,5 @@
 // 서식 바로가기 버튼: 입력값과 선택 범위를 받아 서식을 넣은 결과를 돌려준다 (순수 함수)
+import { t } from "./i18n";
 
 export type FormatKind =
   | "bold" | "italic" | "boldItalic" | "strike" | "heading" | "enlarge" | "divider"
@@ -10,20 +11,17 @@ export interface Edit {
   selEnd: number;
 }
 
-/** 앞 8개는 버튼 줄에 항상 보이고, 나머지는 `⋯ 더보기` 로 */
-export const FORMAT_BUTTONS: { kind: FormatKind; label: string; title: string }[] = [
-  { kind: "bold", label: "B", title: "볼드 **텍스트**" },
-  { kind: "italic", label: "I", title: "상황 설명(기울임) *텍스트*" },
-  { kind: "strike", label: "S", title: "취소선 ~텍스트~" },
-  { kind: "heading", label: "H", title: "제목 # (누를 때마다 # → ## → ### → 없음)" },
-  { kind: "divider", label: "─", title: "구분선 ***" },
-  { kind: "quote", label: "❝", title: "인용 >텍스트" },
-  { kind: "boldItalic", label: "BI", title: "볼드+기울임 ***텍스트***" },
-  { kind: "enlarge", label: "확대", title: "확대체 (다음 줄에 ---)" },
-  { kind: "list", label: "•", title: "목록 * 텍스트" },
-  { kind: "inlineCode", label: "`", title: "사각형 칸 `텍스트`" },
-  { kind: "codeBlock", label: "```", title: "둥근 사각형 ```텍스트```" },
+/** 버튼 순서와 기호. 앞 8개는 버튼 줄에 항상 보이고, 나머지는 `⋯ 더보기` 로 */
+const BUTTONS: [FormatKind, string][] = [
+  ["bold", "B"], ["italic", "I"], ["strike", "S"], ["heading", "H"],
+  ["divider", "─"], ["quote", "❝"], ["boldItalic", "BI"], ["enlarge", ""],
+  ["list", "•"], ["inlineCode", "`"], ["codeBlock", "```"],
 ];
+
+/** 현재 언어의 버튼 목록 (이름이 글자인 것은 확대뿐) */
+export function formatButtons(): { kind: FormatKind; label: string; title: string }[] {
+  return BUTTONS.map(([kind, label]) => ({ kind, label: label || t("enlargeLabel"), title: t(kind) }));
+}
 
 const WRAP: Partial<Record<FormatKind, string>> = {
   bold: "**", italic: "*", boldItalic: "***", strike: "~", inlineCode: "`",

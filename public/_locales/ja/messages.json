@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "クイックコマンド for zeta"
+  },
+  "appDesc": {
+    "message": "zetaのチャットで/コマンドと書式ボタンを使ってすばやく入力し、送信前に表示を確認できます。（非公式）"
+  },
+  "settingsTitle": {
+    "message": "クイックコマンド for zeta 設定"
+  }
+}

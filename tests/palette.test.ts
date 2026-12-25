@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { DEFAULT_COMMANDS } from "../src/shared/commands";
+import { defaultCommands } from "../src/shared/commands";
 import { Palette, paletteBox, paletteTop } from "../src/content/palette";
 import { hideForOutput, toolbarBox, toolbarLeft, toolbarTop } from "../src/content/toolbar";
 
@@ -12,7 +12,7 @@ describe("Palette", () => {
     const spy = vi.fn();
     HTMLElement.prototype.scrollIntoView = spy;
     const p = new Palette();
-    p.show(DEFAULT_COMMANDS, "", true);
+    p.show(defaultCommands("ko"), "", true);
     p.move(1);
     p.move(1);
     expect(spy).toHaveBeenCalled();
@@ -22,7 +22,7 @@ describe("Palette", () => {
   it("다시 그린 항목에 마우스가 들어와도(mouseenter) 방향키 선택을 빼앗지 않는다", () => {
     HTMLElement.prototype.scrollIntoView = () => {};
     const p = new Palette();
-    p.show(DEFAULT_COMMANDS, "", true);
+    p.show(defaultCommands("ko"), "", true);
     p.move(1);
     p.move(1);
     items(p)[0].dispatchEvent(new MouseEvent("mouseenter"));
@@ -33,7 +33,7 @@ describe("Palette", () => {
   it("마우스를 실제로 움직이면 그 항목을 선택", () => {
     HTMLElement.prototype.scrollIntoView = () => {};
     const p = new Palette();
-    p.show(DEFAULT_COMMANDS, "", true);
+    p.show(defaultCommands("ko"), "", true);
     items(p)[3].dispatchEvent(new MouseEvent("mousemove", { bubbles: true }));
     expect(p.selected).toBe(3);
   });
@@ -45,7 +45,7 @@ describe("Palette 단계별 모양", () => {
   it("이름 단계: 목록, 고른 줄에만 작은 미리보기", () => {
     HTMLElement.prototype.scrollIntoView = () => {};
     const p = new Palette();
-    p.show(DEFAULT_COMMANDS, "", true, "name");
+    p.show(defaultCommands("ko"), "", true, "name");
     expect(p.root.classList.contains("zqc-stage-name")).toBe(true);
     expect(items(p)[0].querySelector(".zqc-mini")).not.toBeNull();
     expect(items(p)[1].querySelector(".zqc-mini")).toBeNull();
@@ -55,7 +55,7 @@ describe("Palette 단계별 모양", () => {
 
   it("내용 단계: 한 줄 카드 [/이름] [말풍선] [↵ 변환], 목록은 비움", () => {
     const p = new Palette();
-    const think = DEFAULT_COMMANDS.find((c) => c.name === "think")!;
+    const think = defaultCommands("ko").find((c) => c.name === "think")!;
     p.show([think], "속마음", true, "input");
     expect(p.root.classList.contains("zqc-stage-input")).toBe(true);
     expect(p.root.querySelector(".zqc-tag")!.textContent).toBe("/think");
@@ -140,7 +140,7 @@ describe("Palette 위치", () => {
     const ta = box.querySelector("textarea")!;
     ta.getBoundingClientRect = r(500, 40, 600, 80); // 여러 줄: 왼쪽 끝까지
     const p = new Palette();
-    p.show(DEFAULT_COMMANDS.slice(0, 1), "", true);
+    p.show(defaultCommands("ko").slice(0, 1), "", true);
     p.placeNear(ta);
     expect(p.root.style.left).toBe("30px");
     ta.getBoundingClientRect = r(540, 110, 200, 40); // 한 줄로 돌아옴: "무료" 오른쪽

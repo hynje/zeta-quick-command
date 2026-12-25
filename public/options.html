@@ -2,17 +2,31 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>빠른 명령어 for zeta 설정</title>
+<title>zeta</title>
 <link rel="stylesheet" href="content.css">
 <style>
   body { margin: 0; min-width: 460px; padding: 16px; background: #17171b; color: #eee;
-         font: 14px/1.5 -apple-system, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
-  h1 { font-size: 16px; margin: 0 0 4px; }
+         font: 14px/1.5 -apple-system, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Hiragino Sans", "Yu Gothic UI", sans-serif; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .top label { display: flex; gap: 6px; align-items: center; font-size: 12px; flex: none; }
+  h1 { font-size: 16px; margin: 0; }
+  h2 { font-size: 13px; margin: 18px 0 8px; }
   p.desc { margin: 0 0 12px; opacity: .65; font-size: 12px; }
   code { background: #2a2a31; padding: 1px 5px; border-radius: 4px; }
   .row { display: grid; grid-template-columns: 80px 110px 1fr 28px; gap: 6px; margin-bottom: 4px; }
   .pv { grid-column: 3 / 4; font-size: 12px; padding: 6px 10px; margin-bottom: 8px; }
-  input { background: #24242b; color: #eee; border: 1px solid #3a3a44; border-radius: 6px; padding: 6px 8px; font: inherit; min-width: 0; }
+  .err { grid-column: 1 / -1; color: #ff9c9c; font-size: 12px; margin-bottom: 8px; }
+  .err:empty { display: none; }
+  .row.bad .n { border-color: #ff7b7b; }
+  /* 기본 명령어: 고칠 수 없으므로 입력칸 대신 글로 */
+  .def { display: grid; grid-template-columns: 82px 108px 1fr auto; gap: 6px; align-items: center; padding: 5px 0; border-top: 1px solid #2a2a31; font-size: 13px; }
+  .def label { display: flex; gap: 6px; align-items: center; font: 600 12px/1.4 ui-monospace, Menlo, Consolas, monospace; cursor: pointer; }
+  .def .pv { grid-column: auto; margin: 0; justify-self: start; min-width: 0; overflow-wrap: anywhere; }
+  .def .lb { opacity: .75; font-size: 12px; }
+  .def .copy { font-size: 12px; padding: 4px 8px; }
+  .def.off .lb, .def.off .pv { opacity: .35; }
+  input, select { background: #24242b; color: #eee; border: 1px solid #3a3a44; border-radius: 6px; padding: 6px 8px; font: inherit; min-width: 0; }
   button { background: #2f2f38; color: #eee; border: 1px solid #3a3a44; border-radius: 6px; padding: 6px 10px; cursor: pointer; font: inherit; }
   button.primary { background: #6b4dff; border-color: #6b4dff; }
   .bar { display: flex; gap: 8px; margin-top: 12px; align-items: center; }
@@ -23,25 +37,38 @@
 </style>
 </head>
 <body>
-  <h1>빠른 명령어 for zeta</h1>
-  <p class="desc">채팅창에 <code>/act 웃는다</code>처럼 입력 → Tab/Enter로 변환.
-    템플릿에서 <code>{input}</code>은 명령어 뒤 내용, <code>{cursor}</code>는 변환 후 커서 위치입니다.</p>
-  <label class="opt"><input type="checkbox" id="opt-toolbar"> 입력창 위 서식 버튼 표시</label>
-  <div class="opt emoji-opt">
-    <span>버튼 줄 이모지</span>
-    <input id="opt-emojis" placeholder="😊 😂 ❤️">
-    <button id="emoji-save">저장</button>
-    <button id="emoji-reset">기본값</button>
+  <!-- 저장된 내용을 다 읽을 때까지 잠가 둔다 (읽기 전에 저장하면 덮어쓰므로) -->
+  <fieldset id="controls" disabled>
+  <!-- 문구는 src/shared/i18n.ts 에서 넣는다 (data-i18n = 글자, data-i18n-html = HTML) -->
+  <div class="top">
+    <h1 data-i18n="appName"></h1>
+    <label><span data-i18n="optLang"></span>
+      <select id="opt-lang">
+        <option value="auto" data-i18n="optLangAuto"></option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="en" lang="en">English</option>
+        <option value="ja" lang="ja">日本語</option>
+      </select>
+    </label>
   </div>
+  <p class="desc" data-i18n-html="optDesc"></p>
+  <label class="opt"><input type="checkbox" id="opt-toolbar"> <span data-i18n="optToolbar"></span></label>
+  <div class="opt emoji-opt">
+    <span data-i18n="optEmojis"></span>
+    <input id="opt-emojis" placeholder="😊 😂 ❤️">
+    <button id="emoji-save" data-i18n="save"></button>
+    <button id="emoji-reset" data-i18n="emojiReset"></button>
+  </div>
+  <h2 data-i18n="secDefault"></h2>
+  <div id="defaults"></div>
+  <h2 data-i18n="secCustom"></h2>
   <div id="list"></div>
   <div class="bar">
-    <button id="add">+ 명령어 추가</button>
-    <button id="reset">기본값으로</button>
-    <button id="save" class="primary">저장</button>
-    <span id="status"></span>
+    <button id="add" data-i18n="add"></button>
+    <button id="save" class="primary" data-i18n="save"></button>
+    <span id="status" role="status"></span>
   </div>
-  
-  
+  </fieldset>
   <script src="options.js"></script>
 </body>
 </html>

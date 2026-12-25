@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_COMMANDS } from "../src/shared/commands";
+import { defaultCommands } from "../src/shared/commands";
 import { completeName, findToken, isMentionAtCaret, matchCommands, shouldComplete } from "../src/content/token";
 
 const at = (text: string) => findToken(text, text.length);
@@ -50,12 +50,12 @@ describe("findToken", () => {
 
 describe("matchCommands", () => {
   it("이름 입력 중엔 접두어 일치", () => {
-    expect(matchCommands(DEFAULT_COMMANDS, at("/s")!).map((c) => c.name)).toEqual(["say", "scene"]);
+    expect(matchCommands(defaultCommands("ko"), at("/s")!).map((c) => c.name)).toEqual(["say", "scene"]);
   });
 
   it("이름 입력이 끝나면 정확히 일치만", () => {
-    expect(matchCommands(DEFAULT_COMMANDS, at("/s ")!)).toEqual([]);
-    expect(matchCommands(DEFAULT_COMMANDS, at("/say 안녕")!).map((c) => c.name)).toEqual(["say"]);
+    expect(matchCommands(defaultCommands("ko"), at("/s ")!)).toEqual([]);
+    expect(matchCommands(defaultCommands("ko"), at("/say 안녕")!).map((c) => c.name)).toEqual(["say"]);
   });
 });
 
@@ -68,7 +68,7 @@ describe("isMentionAtCaret (zeta @ 서술자 선택 중인지)", () => {
 });
 
 describe("completeName", () => {
-  const think = DEFAULT_COMMANDS.find((c) => c.name === "think")!;
+  const think = defaultCommands("ko").find((c) => c.name === "think")!;
 
   it("입력 중인 이름을 /이름 + 공백으로 완성하고 커서는 공백 뒤", () => {
     const text = "안녕 /t";
@@ -93,7 +93,7 @@ describe("completeName", () => {
 });
 
 describe("shouldComplete", () => {
-  const think = DEFAULT_COMMANDS.find((c) => c.name === "think")!;
+  const think = defaultCommands("ko").find((c) => c.name === "think")!;
   const fixed = { name: "hi", label: "", template: "안녕하세요{cursor}" };
 
   it("이름 입력 중이면 이름 완성", () => expect(shouldComplete(at("/th")!, think)).toBe(true));
